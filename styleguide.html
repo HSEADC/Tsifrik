@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>стайлгайд · цифрик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/styleguide.css">
+</head>
+<body class="SG_Page">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 38 21">
+      <path fill="currentColor" d="M24.3748 20.7393C23.5566 20.7393 22.8928 20.4465 22.8928 19.6283C22.8928 18.8102 23.1857 17.7766 24.0038 17.7766C24.8219 17.7766 25.8555 17.4837 25.8555 16.6655C25.8555 15.8474 26.1484 14.8138 26.9666 14.8138C27.7847 14.8138 28.8183 14.5209 28.8183 13.7028C28.8183 12.8846 29.1112 11.8511 29.9293 11.8511C30.7475 11.8511 31.7811 11.5582 31.7811 10.74C31.7811 9.92188 31.4882 8.88829 30.67 8.88829C29.8519 8.88829 28.8183 8.5954 28.8183 7.77726C28.8183 6.95911 28.5254 5.92553 27.7073 5.92553C26.8891 5.92553 25.8555 5.63264 25.8555 4.81449C25.8555 3.99635 25.5626 2.96276 24.7445 2.96276C23.9263 2.96276 22.8928 2.66987 22.8928 1.85173C22.8928 1.03358 23.5554 0 24.3735 0C25.155 0 26.1425 0 27.3363 0C28.1544 0 28.8183 0.292892 28.8183 1.11104C28.8183 1.92918 29.1112 2.96276 29.9293 2.96276C30.7475 2.96276 31.7811 3.25566 31.7811 4.0738C31.7811 4.89195 32.0739 5.92553 32.8921 5.92553C33.7102 5.92553 34.7438 6.21842 34.7438 7.03656C34.7438 7.85471 35.0367 8.88829 35.8549 8.88829C36.673 8.88829 37.7066 9.18119 37.7066 9.99933C37.7066 10.8175 37.4137 11.8511 36.5955 11.8511C35.7774 11.8511 34.7438 12.144 34.7438 12.9621C34.7438 13.7802 34.4509 14.8138 33.6328 14.8138C32.8146 14.8138 31.7811 15.1067 31.7811 15.9249C31.7811 16.743 31.4882 17.7766 30.67 17.7766C29.8519 17.7766 28.8183 18.0695 28.8183 18.8876C28.8183 19.7058 28.1557 20.7393 27.3375 20.7393C26.5561 20.7393 25.5685 20.7393 24.3748 20.7393Z"/>
+      <path fill="currentColor" d="M1.48389 11.8514C0.665743 11.8514 0 11.5585 0 10.7404C0 9.92225 0.662704 8.88867 1.48085 8.88867C5.05439 8.88867 10.9793 8.88867 19.2555 8.88867C20.0736 8.88867 20.7394 9.18156 20.7394 9.99971C20.7394 10.8179 20.0766 11.8514 19.2585 11.8514C15.685 11.8514 9.76009 11.8514 1.48389 11.8514Z"/>
+    </symbol>
+  </svg>
+
+  <header class="SG_Header">
+    <a class="A_Logo" href="index.html" aria-label="цифрик — на главную"><img src="assets/img/logo.svg" alt="цифрик" width="125" height="35"></a>
+    <span class="SG_Header__title">стайлгайд · UI-кит по UDF</span>
+    <label class="SG_Switch">
+      <input type="checkbox" id="udf-outline">
+      <span>показать уровни UDF</span>
+    </label>
+    <a class="A_Button A_Button--dark A_Button--s" href="index.html">← на главную</a>
+  </header>
+
+  <div class="SG_Layout">
+    <nav class="SG_Sidebar" aria-label="Разделы стайлгайда">
+      <a class="SG_Sidebar__link" href="#udf">как устроено</a>
+      <a class="SG_Sidebar__link" href="#tokens">T · токены</a>
+      <a class="SG_Sidebar__link" href="#atoms">A · атомы</a>
+      <a class="SG_Sidebar__link" href="#molecules">M · молекулы</a>
+      <a class="SG_Sidebar__link" href="#organisms">O · организмы</a>
+      <a class="SG_Sidebar__link" href="#wrappers">W · обёртки</a>
+      <a class="SG_Sidebar__link" href="#sections">P · секции</a>
+    </nav>
+
+    <main class="SG_Main">
+
+      <!-- Как устроено -->
+      <section class="SG_Section" id="udf">
+        <h1 class="A_PixelTitle A_PixelTitle--section">стайлгайд</h1>
+        <p class="SG_Lead">Каждый элемент интерфейса цифрика относится к одному уровню UDF. Имя слоя в Figma совпадает с классом в вёрстке — так дизайн и код говорят на одном языке.</p>
+        <div class="SG_Levels">
+          <div class="SG_Level"><b>T</b><span>токены</span><p>цвета, шрифты, радиусы, отступы — CSS-переменные</p></div>
+          <div class="SG_Level SG_Level--a"><b>A_</b><span>атом</span><p>неделимый элемент с одной задачей: кнопка, метка, поле</p></div>
+          <div class="SG_Level SG_Level--m"><b>M_</b><span>молекула</span><p>группа атомов с общей функцией и контентом: карточка, меню, поле с кнопкой</p></div>
+          <div class="SG_Level SG_Level--o"><b>O_</b><span>организм</span><p>самостоятельный блок: шапка, футер, форма, список карточек</p></div>
+          <div class="SG_Level SG_Level--w"><b>W_</b><span>обёртка</span><p>форма, сетка или фон без собственного смысла: окно, ряд, контейнер</p></div>
+          <div class="SG_Level"><b>P_</b><span>секция</span><p>кусок конкретной страницы из организмов и декора</p></div>
+        </div>
+        <div class="SG_Note">
+          <p><b>Модификатор</b> — через два дефиса: <code class="SG_Code">.A_Button--dark</code>. <b>Часть компонента</b> — через два подчёркивания: <code class="SG_Code">.M_FeatureCard__title</code>. Обёртку можно повесить на тот же тег, что и организм: <code class="SG_Code">ul.O_FeatureList.W_Row</code> — организм отвечает за смысл, обёртка за раскладку.</p>
+        </div>
+      </section>
+
+      <!-- T · Токены -->
+      <section class="SG_Section" id="tokens">
+        <h2 class="SG_Title">T · токены</h2>
+        <h3 class="SG_Subtitle">цвета</h3>
+        <p class="SG_Hint">Нажми на образец, чтобы скопировать переменную.</p>
+        <div class="SG_Swatches" data-tokens="ink paper milk gray field sky sky-deep sky-soft sky-light sky-pale blue pink pink-band pink-deep green green-deep violet violet-soft"></div>
+
+        <h3 class="SG_Subtitle">типографика</h3>
+        <table class="SG_Table">
+          <thead><tr><th>образец</th><th>шрифт</th><th>где</th></tr></thead>
+          <tbody>
+            <tr><td><span class="A_PixelTitle A_PixelTitle--section">интерактивы</span></td><td>Pixel Ultima Bold 96/74</td><td>заголовок секции</td></tr>
+            <tr><td><span class="A_PixelTitle A_PixelTitle--card">истории</span></td><td>Pixel Ultima Bold 40/35</td><td>заголовок карточки</td></tr>
+            <tr><td><span style="font-size:52px;line-height:60px;font-weight:300">давай дружить!</span></td><td>Onest Light 52/60</td><td>заголовок окна</td></tr>
+            <tr><td><span style="font-size:36px;line-height:39px;font-weight:400">медиа цифровой безопасности</span></td><td>Onest Regular 36/39</td><td>подзаголовок первого экрана</td></tr>
+            <tr><td>научим проверять информацию</td><td>Onest Light 22/30</td><td>основной текст</td></tr>
+            <tr><td><span style="font-size:16px;line-height:22px;font-weight:400">ссылки футера, подписи</span></td><td>Onest Regular 16/22</td><td>мелкий текст</td></tr>
+            <tr><td><span style="font-size:14px;line-height:18px;font-weight:400">читать</span></td><td>Onest Regular 14/18</td><td>кнопка S</td></tr>
+          </tbody>
+        </table>
+        <p class="SG_Hint">Если файла Pixel Ultima нет в папке <code class="SG_Code">fonts/</code>, пиксельные надписи показываются запасным Pixelify Sans.</p>
+
+        <h3 class="SG_Subtitle">радиусы и отступы</h3>
+        <div class="SG_Radii" data-radii="s m l xl pill"></div>
+        <div class="SG_Spaces" data-spaces="2xs xs s m l xl 2xl 3xl"></div>
+      </section>
+
+      <!-- A · Атомы -->
+      <section class="SG_Section" id="atoms">
+        <h2 class="SG_Title">A · атомы</h2>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.A_Button</code><span>кнопка-«пилюля»</span></header>
+          <div class="SG_Demo">
+            <a class="A_Button A_Button--dark" href="#atoms">в список ожидания</a>
+            <a class="A_Button A_Button--light A_Button--l" href="#atoms">войти</a>
+            <a class="A_Button A_Button--dark A_Button--s" href="#atoms">читать</a>
+          </div>
+          <div class="SG_Demo SG_Demo--sky">
+            <a class="A_Button A_Button--white" href="#atoms">давай дружить! →</a>
+          </div>
+          <p class="SG_Mods">модификаторы: <code class="SG_Code">--dark</code> <code class="SG_Code">--light</code> <code class="SG_Code">--white</code> <code class="SG_Code">--s</code> <code class="SG_Code">--l</code></p>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.A_NavItem</code><span>пункт меню</span></header>
+          <div class="SG_Demo">
+            <a class="A_NavItem A_NavItem--active" href="#atoms">главная</a>
+            <a class="A_NavItem" href="#atoms">о нас</a>
+          </div>
+          <p class="SG_Mods">модификатор: <code class="SG_Code">--active</code></p>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.A_IconButton</code> <code class="SG_Code">.A_Arrow</code><span>кнопки-иконки и пиксельная стрелка</span></header>
+          <div class="SG_Demo">
+            <button class="A_IconButton A_IconButton--plus" type="button" aria-label="плюс">+</button>
+            <button class="A_IconButton A_IconButton--send" type="button" aria-label="отправить"><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <svg class="A_Arrow" aria-hidden="true" style="height:21px"><use href="#arrow"/></svg>
+          </div>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.A_Tag</code><span>метка-хэштег, цвет = цвет раздела</span></header>
+          <div class="SG_Demo">
+            <span class="A_Tag A_Tag--sky">#мошенники_в_играх</span>
+            <span class="A_Tag A_Tag--violet">#фейки</span>
+            <span class="A_Tag A_Tag--pink">#5_минут</span>
+            <span class="A_Tag A_Tag--green">#найди_фишинг</span>
+          </div>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.A_Sticker</code><span>наклейка поверх графики</span></header>
+          <div class="SG_Demo SG_Demo--sky">
+            <span class="A_Sticker">#твой_друг</span>
+            <span class="A_Sticker A_Sticker--l">#тесты</span>
+            <span class="A_Sticker A_Sticker--l A_Sticker--pink">#форма</span>
+            <span class="A_Sticker A_Sticker--l A_Sticker--violet">#игры</span>
+          </div>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.A_Input</code> <code class="SG_Code">.A_WindowDots</code> <code class="SG_Code">.A_SocialIcon</code></header>
+          <div class="SG_Demo">
+            <span style="background:var(--color-field);border-radius:999px;padding:16px 28px;width:320px"><input class="A_Input" placeholder="почта" aria-label="почта"></span>
+            <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <div class="SG_Demo SG_Demo--sky">
+            <a class="A_SocialIcon" href="#atoms" aria-label="вконтакте"><img src="assets/img/vk.svg" alt=""></a>
+            <a class="A_SocialIcon" href="#atoms" aria-label="телеграм"><img src="assets/img/tg.svg" alt=""></a>
+            <span class="A_WindowDots" style="color:#fff" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.A_Character</code> <code class="SG_Code">.A_Decor</code> <code class="SG_Code">.A_Wordmark</code><span>фирменная графика, всегда alt=""</span></header>
+          <div class="SG_Demo SG_Demo--gallery">
+            <img src="assets/img/char-pink.png" alt="" height="160">
+            <img src="assets/img/char-blue.png" alt="" height="160">
+            <img src="assets/img/char-green.png" alt="" height="160">
+            <img src="assets/img/arrow-violet.svg" alt="" height="60">
+            <img src="assets/img/arrow-blue.svg" alt="" height="60">
+            <img src="assets/img/exclaim.svg" alt="" height="80">
+            <img src="assets/img/quotes.svg" alt="" height="40">
+            <img src="assets/img/cursor-pink.svg" alt="" height="50">
+            <img src="assets/img/squares-green.svg" alt="" height="80">
+          </div>
+          <div class="SG_Demo"><img src="assets/img/wordmark.svg" alt="цифрик" width="400"></div>
+        </article>
+      </section>
+
+      <!-- M · Молекулы -->
+      <section class="SG_Section" id="molecules">
+        <h2 class="SG_Title">M · молекулы</h2>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.M_Nav</code><span>A_NavItem × 5</span></header>
+          <div class="SG_Demo">
+            <nav class="M_Nav" aria-label="пример меню"><ul class="M_Nav__list">
+              <li><a class="A_NavItem A_NavItem--active" href="#molecules">главная</a></li>
+              <li><a class="A_NavItem" href="#molecules">о нас</a></li>
+              <li><a class="A_NavItem" href="#molecules">истории</a></li>
+              <li><a class="A_NavItem" href="#molecules">тесты</a></li>
+              <li><a class="A_NavItem" href="#molecules">игры</a></li>
+            </ul></nav>
+          </div>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.M_WindowBar</code><span>A_WindowDots + адрес + A_Arrow</span></header>
+          <div class="SG_Demo SG_Demo--column">
+            <div class="M_WindowBar W_Window" style="width:420px">
+              <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="M_WindowBar__address">tsifrik.media.adc</span>
+              <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
+            </div>
+          </div>
+          <div class="SG_Demo SG_Demo--sky">
+            <div class="M_WindowBar M_WindowBar--on-sky" style="width:420px">
+              <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="M_WindowBar__address">tsifrik.media.adc</span>
+            </div>
+          </div>
+          <p class="SG_Mods">модификатор: <code class="SG_Code">--on-sky</code></p>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.M_SubscribeField</code><span>A_Input + A_IconButton--send</span></header>
+          <div class="SG_Demo">
+            <div class="M_SubscribeField" style="width:480px">
+              <input class="A_Input" type="email" placeholder="почта" aria-label="почта">
+              <button class="A_IconButton A_IconButton--send" type="button" aria-label="отправить"><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <p class="SG_Mods">состояние ошибки: <code class="SG_Code">--error</code></p>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.M_FeatureCard</code><span>внутри обёртки W_Window</span></header>
+          <div class="SG_Demo">
+            <article class="M_FeatureCard W_Window" style="width:396px">
+              <div class="M_WindowBar">
+                <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="M_WindowBar__address">tsifrik.media.adc</span>
+                <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
+              </div>
+              <h3 class="M_FeatureCard__title">
+                <span class="M_FeatureCard__line">реальные<svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+                <span class="M_FeatureCard__line M_FeatureCard__line--indent"><span class="M_FeatureCard__pixel">(</span>ситуации<span class="M_FeatureCard__pixel">)</span></span>
+              </h3>
+              <p class="M_FeatureCard__text">разбираем то, что правда может встретиться в играх, чатах и соцсетях</p>
+            </article>
+          </div>
+          <p class="SG_Mods">части: <code class="SG_Code">__title</code> <code class="SG_Code">__line</code> <code class="SG_Code">__pixel</code> <code class="SG_Code">__text</code></p>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.M_InteractiveCard</code><span>A_PixelTitle + A_IconButton + A_Tag + A_Button</span></header>
+          <div class="SG_Demo">
+            <article class="M_InteractiveCard" style="width:616px">
+              <div class="M_InteractiveCard__head">
+                <h3 class="A_PixelTitle A_PixelTitle--card">тесты</h3>
+                <button class="A_IconButton A_IconButton--plus" type="button" aria-expanded="false" aria-controls="sg-more" aria-label="подробнее">+</button>
+              </div>
+              <p class="M_InteractiveCard__text">короткие вопросы про знакомые ситуации: переписки, личные данные</p>
+              <div class="M_InteractiveCard__more" id="sg-more"><div><ul><li>какой пароль надёжный</li><li>что безопасно рассказывать о себе</li></ul></div></div>
+              <div class="M_InteractiveCard__footer">
+                <ul class="M_InteractiveCard__tags"><li class="A_Tag A_Tag--pink">#5_минут</li><li class="A_Tag A_Tag--pink">#10_вопросов</li></ul>
+                <a class="A_Button A_Button--dark A_Button--s" href="#molecules">пройти</a>
+              </div>
+            </article>
+          </div>
+          <p class="SG_Mods">состояние: <code class="SG_Code">--open</code> (включается кнопкой «+»)</p>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">.M_FooterLinks</code> <code class="SG_Code">.M_Socials</code></header>
+          <div class="SG_Demo SG_Demo--sky" style="color:#fff">
+            <div class="M_FooterLinks">
+              <p class="M_FooterLinks__title">навигация</p>
+              <a class="M_FooterLinks__link" href="#molecules">о нас</a>
+              <a class="M_FooterLinks__link" href="#molecules">истории</a>
+              <a class="M_FooterLinks__link M_FooterLinks__link--accent" href="styleguide.html">стайлгайд</a>
+            </div>
+            <ul class="M_Socials">
+              <li><a class="A_SocialIcon" href="#molecules" aria-label="вконтакте"><img src="assets/img/vk.svg" alt=""></a></li>
+              <li><a class="A_SocialIcon" href="#molecules" aria-label="телеграм"><img src="assets/img/tg.svg" alt=""></a></li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- O · Организмы -->
+      <section class="SG_Section" id="organisms">
+        <h2 class="SG_Title">O · организмы</h2>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">header.O_Header</code><span>A_Logo + M_Nav + A_Button</span></header>
+          <div class="SG_Demo SG_Demo--wide">
+            <div class="O_Header" style="width:100%">
+              <div class="O_Header__inner" style="padding-inline:24px">
+                <a class="A_Logo" href="index.html"><img src="assets/img/logo.svg" alt="цифрик" width="125" height="35"></a>
+                <nav class="M_Nav" aria-label="пример шапки"><ul class="M_Nav__list">
+                  <li><a class="A_NavItem A_NavItem--active" href="#organisms">главная</a></li>
+                  <li><a class="A_NavItem" href="#organisms">о нас</a></li>
+                  <li><a class="A_NavItem" href="#organisms">истории</a></li>
+                </ul></nav>
+                <a class="A_Button A_Button--dark" href="#organisms">в список ожидания</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">form.O_SubscribeForm.W_Window</code><span>M_WindowBar + текст + M_SubscribeField</span></header>
+          <div class="SG_Demo SG_Demo--pink">
+            <form class="O_SubscribeForm W_Window" novalidate>
+              <div class="M_WindowBar">
+                <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="M_WindowBar__address">tsifrik.media.adc</span>
+              </div>
+              <div class="O_SubscribeForm__body">
+                <h3 class="O_SubscribeForm__title">давай дружить!</h3>
+                <p class="O_SubscribeForm__text">оставь почту, чтобы получать новости о нашем медиа!</p>
+                <div class="M_SubscribeField">
+                  <input class="A_Input" type="email" placeholder="почта" aria-label="почта">
+                  <button class="A_IconButton A_IconButton--send" type="button" aria-label="отправить"><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </article>
+
+        <article class="SG_Item">
+          <header class="SG_Item__head"><code class="SG_Code">ul.O_FeatureList.W_Row</code> <code class="SG_Code">ul.O_InteractiveList.W_Stack</code> <code class="SG_Code">footer.O_Footer</code> <code class="SG_Code">.O_Marquee</code></header>
+          <p class="SG_Hint">Эти организмы целиком живут на <a href="index.html">главной</a>: включи «показать уровни UDF» там же — переключатель запоминается.</p>
+        </article>
+      </section>
+
+      <!-- W · Обёртки -->
+      <section class="SG_Section" id="wrappers">
+        <h2 class="SG_Title">W · обёртки</h2>
+        <p class="SG_Lead">Обёртка не несёт контента: она даёт форму, сетку, отступы или фон. Её можно убрать, и смысл останется — поменяется только раскладка.</p>
+
+        <div class="SG_Grid">
+          <article class="SG_Item">
+            <header class="SG_Item__head"><code class="SG_Code">.W_Window</code><span>белое окно: обводка 2px, радиус 30</span></header>
+            <div class="SG_Demo"><div class="W_Window SG_Slot" style="width:280px;height:140px">слот</div></div>
+          </article>
+          <article class="SG_Item">
+            <header class="SG_Item__head"><code class="SG_Code">.W_Band</code><span>градиентная полоса за секцией</span></header>
+            <div class="SG_Demo SG_Demo--column">
+              <div class="SG_BandDemo"><div class="W_Band W_Band--sky"></div></div>
+              <div class="SG_BandDemo"><div class="W_Band W_Band--pink"></div></div>
+            </div>
+          </article>
+          <article class="SG_Item">
+            <header class="SG_Item__head"><code class="SG_Code">.W_Row</code><span>ряд, gap 40</span></header>
+            <div class="SG_Demo"><div class="W_Row" style="width:100%"><div class="SG_Slot">1</div><div class="SG_Slot">2</div><div class="SG_Slot">3</div></div></div>
+          </article>
+          <article class="SG_Item">
+            <header class="SG_Item__head"><code class="SG_Code">.W_Stack</code><span>столбик, gap 16</span></header>
+            <div class="SG_Demo"><div class="W_Stack" style="width:100%"><div class="SG_Slot">1</div><div class="SG_Slot">2</div><div class="SG_Slot">3</div></div></div>
+          </article>
+          <article class="SG_Item">
+            <header class="SG_Item__head"><code class="SG_Code">.W_Container</code> <code class="SG_Code">.W_Section</code><span>1280 по центру + поля; отступы секции 120/80</span></header>
+            <div class="SG_Demo"><div class="SG_Slot" style="width:100%">контент 1280</div></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- P · Секции -->
+      <section class="SG_Section" id="sections">
+        <h2 class="SG_Title">P · секции главной</h2>
+        <table class="SG_Table">
+          <thead><tr><th>секция</th><th>из чего собрана</th></tr></thead>
+          <tbody>
+            <tr><td><code class="SG_Code">.P_Hero</code></td><td>W_Band--sky + A_Wordmark + A_Character ×2 + A_Decor + A_Button--light--l</td></tr>
+            <tr><td><code class="SG_Code">.P_Features</code></td><td>O_FeatureList.W_Row (3 × M_FeatureCard.W_Window) + A_Decor</td></tr>
+            <tr><td><code class="SG_Code">.P_Interactives</code></td><td>A_PixelTitle + текст + A_Character + O_InteractiveList.W_Stack (3 × M_InteractiveCard)</td></tr>
+            <tr><td><code class="SG_Code">.P_Subscribe</code></td><td>W_Band--pink + O_SubscribeForm.W_Window + A_Sticker + A_Character + A_Decor</td></tr>
+            <tr><td><code class="SG_Code">.O_Marquee</code></td><td>бегущая строка «цифрик медиа»</td></tr>
+            <tr><td><code class="SG_Code">.O_Footer</code></td><td>M_WindowBar--on-sky + M_Socials + M_FooterLinks ×2 + A_Button--white + A_Wordmark + A_Sticker ×5</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="SG_Toast" role="status" aria-live="polite"></div>
+
+  <script src="js/styleguide.js"></script>
+</body>
+</html>

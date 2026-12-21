@@ -1,0 +1,124 @@
+/* ==========================================================================
+   цифрик · стили страницы стайлгайда
+   Подключается после style.css. Префикс SG_ — служебная разметка самой
+   страницы-документации, не часть UI-кита.
+   ========================================================================== */
+
+.SG_Page { background: var(--color-milk); font-size: 18px; line-height: 26px; }
+
+/* шапка */
+.SG_Header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 24px;
+  padding: 16px 40px;
+  background: var(--color-paper);
+  border-bottom: var(--stroke);
+}
+.SG_Header__title { flex: 1; font-size: 18px; font-weight: 400; }
+
+.SG_Switch { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 400; cursor: pointer; }
+.SG_Switch input { appearance: none; width: 40px; height: 22px; margin: 0; border-radius: 999px; background: var(--color-sky-light); position: relative; cursor: pointer; transition: background-color .2s; }
+.SG_Switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-ink); transition: transform .2s; }
+.SG_Switch input:checked { background: var(--color-violet-soft); }
+.SG_Switch input:checked::after { transform: translateX(18px); }
+
+/* раскладка */
+.SG_Layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; max-width: 1440px; margin: 0 auto; padding: 40px; }
+.SG_Sidebar { position: sticky; top: 110px; align-self: start; display: flex; flex-direction: column; gap: 4px; }
+.SG_Sidebar__link { padding: 8px 16px; border-radius: 999px; font-size: 15px; line-height: 19px; font-weight: 400; text-decoration: none; }
+.SG_Sidebar__link:hover { background: var(--color-sky-light); }
+.SG_Sidebar__link--active { background: var(--color-ink); color: var(--color-milk); }
+.SG_Main { min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+
+/* секции */
+.SG_Section { padding: 40px; background: var(--color-paper); border: var(--stroke); border-radius: var(--radius-l); scroll-margin-top: 110px; }
+.SG_Title { margin-bottom: 24px; font-family: var(--font-pixel); font-weight: 700; font-size: 56px; line-height: 52px; letter-spacing: -1px; }
+.SG_Subtitle { margin: 32px 0 12px; font-size: 24px; line-height: 30px; font-weight: 500; }
+.SG_Lead { max-width: 820px; margin: 16px 0 24px; font-size: 22px; line-height: 30px; }
+.SG_Hint { margin: 8px 0 16px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--color-gray); }
+.SG_Note { margin-top: 24px; padding: 20px 24px; border-radius: var(--radius-m); background: var(--color-sky-pale); font-size: 16px; line-height: 24px; font-weight: 400; }
+.SG_Code {
+  display: inline-block; padding: 1px 8px; border-radius: 6px;
+  background: var(--color-sky-pale); color: var(--color-ink);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .8em; line-height: 1.5;
+  cursor: copy;
+}
+
+/* уровни UDF */
+.SG_Levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.SG_Level { padding: 20px; border: var(--stroke); border-radius: var(--radius-m); }
+.SG_Level b { font-family: var(--font-pixel); font-size: 40px; line-height: 36px; }
+.SG_Level span { margin-left: 8px; font-size: 18px; font-weight: 500; }
+.SG_Level p { margin-top: 8px; font-size: 15px; line-height: 21px; font-weight: 400; color: var(--color-gray); }
+.SG_Level--a { background: #fde7fb; }
+.SG_Level--m { background: #efe8ff; }
+.SG_Level--o { background: var(--color-sky-pale); }
+.SG_Level--w { background: #e9fbe6; border-style: dashed; }
+
+/* образцы цвета */
+.SG_Swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.SG_Swatch { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; text-align: left; cursor: copy; }
+.SG_Swatch__color { height: 90px; border-radius: var(--radius-m); border: 1px solid rgb(22 10 10 / .15); transition: transform .2s; }
+.SG_Swatch:hover .SG_Swatch__color { transform: translateY(-3px); }
+.SG_Swatch__name { font-size: 14px; line-height: 18px; font-weight: 500; }
+.SG_Swatch__value { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--color-gray); text-transform: uppercase; }
+
+/* таблицы */
+.SG_Table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 22px; font-weight: 400; }
+.SG_Table th { padding: 8px 12px; text-align: left; font-weight: 500; border-bottom: var(--stroke); }
+.SG_Table td { padding: 14px 12px; vertical-align: middle; border-bottom: 1px solid rgb(22 10 10 / .12); }
+
+/* радиусы, отступы */
+.SG_Radii, .SG_Spaces { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; margin-top: 16px; }
+.SG_Radius, .SG_Space { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 17px; font-weight: 400; }
+.SG_Radius div { width: 110px; height: 72px; background: var(--color-sky-light); border: var(--stroke); }
+.SG_Space div { background: var(--color-pink); }
+
+/* карточка компонента */
+.SG_Item { padding: 24px 0; border-top: 1px solid rgb(22 10 10 / .12); }
+.SG_Item:first-of-type { border-top: 0; }
+.SG_Item__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+.SG_Item__head .SG_Code { font-size: 15px; }
+.SG_Item__head span { font-size: 15px; line-height: 20px; font-weight: 400; color: var(--color-gray); }
+.SG_Demo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+  padding: 32px; margin-bottom: 12px;
+  border-radius: var(--radius-m);
+  background: repeating-conic-gradient(#fbfaf6 0 25%, #f4f2ec 0 50%) 0 0 / 20px 20px;
+}
+.SG_Demo--sky { background: linear-gradient(180deg, var(--color-sky-deep), var(--color-sky-soft)); }
+.SG_Demo--pink { background: linear-gradient(180deg, var(--color-pink-band), var(--color-paper)); }
+.SG_Demo--column { flex-direction: column; align-items: flex-start; }
+.SG_Demo--wide { padding: 16px 0; }
+.SG_Demo--gallery img { width: auto; }
+.SG_Mods { font-size: 14px; line-height: 22px; font-weight: 400; color: var(--color-gray); }
+
+.SG_Grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.SG_Grid .SG_Item:nth-child(2) { border-top: 0; }
+.SG_Slot {
+  display: grid; place-items: center; flex: 1; min-height: 60px;
+  border: 1px dashed var(--color-violet); border-radius: 12px;
+  background: #f3eeff; color: var(--color-violet);
+  font-size: 14px; font-weight: 400;
+}
+.SG_BandDemo { position: relative; width: 100%; height: 70px; }
+.SG_BandDemo .W_Band { top: 0; bottom: 0; border-radius: 24px; }
+
+/* уведомление о копировании */
+.SG_Toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50;
+  padding: 10px 20px; border-radius: 999px;
+  background: var(--color-ink); color: var(--color-milk);
+  font-size: 14px; font-weight: 400;
+  transform: translate(-50%, 120%); opacity: 0;
+  transition: transform .25s, opacity .25s;
+}
+.SG_Toast--visible { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 960px) {
+  .SG_Layout { grid-template-columns: 1fr; padding: 16px; }
+  .SG_Sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+  .SG_Levels, .SG_Grid { grid-template-columns: 1fr; }
+  .SG_Header { flex-wrap: wrap; padding: 12px 16px; }
+  .SG_Section { padding: 24px 16px; }
+}
