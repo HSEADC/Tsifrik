@@ -1,279 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>цифрик — медиа цифровой безопасности для детей</title>
-  <meta name="description" content="цифрик — медиа цифровой безопасности для детей: истории, тесты и игры про жизнь в интернете.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body id="top">
-
-  <!-- спрайт: пиксельная стрелка A_Arrow -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 38 21">
-      <path fill="currentColor" d="M24.3748 20.7393C23.5566 20.7393 22.8928 20.4465 22.8928 19.6283C22.8928 18.8102 23.1857 17.7766 24.0038 17.7766C24.8219 17.7766 25.8555 17.4837 25.8555 16.6655C25.8555 15.8474 26.1484 14.8138 26.9666 14.8138C27.7847 14.8138 28.8183 14.5209 28.8183 13.7028C28.8183 12.8846 29.1112 11.8511 29.9293 11.8511C30.7475 11.8511 31.7811 11.5582 31.7811 10.74C31.7811 9.92188 31.4882 8.88829 30.67 8.88829C29.8519 8.88829 28.8183 8.5954 28.8183 7.77726C28.8183 6.95911 28.5254 5.92553 27.7073 5.92553C26.8891 5.92553 25.8555 5.63264 25.8555 4.81449C25.8555 3.99635 25.5626 2.96276 24.7445 2.96276C23.9263 2.96276 22.8928 2.66987 22.8928 1.85173C22.8928 1.03358 23.5554 0 24.3735 0C25.155 0 26.1425 0 27.3363 0C28.1544 0 28.8183 0.292892 28.8183 1.11104C28.8183 1.92918 29.1112 2.96276 29.9293 2.96276C30.7475 2.96276 31.7811 3.25566 31.7811 4.0738C31.7811 4.89195 32.0739 5.92553 32.8921 5.92553C33.7102 5.92553 34.7438 6.21842 34.7438 7.03656C34.7438 7.85471 35.0367 8.88829 35.8549 8.88829C36.673 8.88829 37.7066 9.18119 37.7066 9.99933C37.7066 10.8175 37.4137 11.8511 36.5955 11.8511C35.7774 11.8511 34.7438 12.144 34.7438 12.9621C34.7438 13.7802 34.4509 14.8138 33.6328 14.8138C32.8146 14.8138 31.7811 15.1067 31.7811 15.9249C31.7811 16.743 31.4882 17.7766 30.67 17.7766C29.8519 17.7766 28.8183 18.0695 28.8183 18.8876C28.8183 19.7058 28.1557 20.7393 27.3375 20.7393C26.5561 20.7393 25.5685 20.7393 24.3748 20.7393Z"/>
-      <path fill="currentColor" d="M1.48389 11.8514C0.665743 11.8514 0 11.5585 0 10.7404C0 9.92225 0.662704 8.88867 1.48085 8.88867C5.05439 8.88867 10.9793 8.88867 19.2555 8.88867C20.0736 8.88867 20.7394 9.18156 20.7394 9.99971C20.7394 10.8179 20.0766 11.8514 19.2585 11.8514C15.685 11.8514 9.76009 11.8514 1.48389 11.8514Z"/>
-    </symbol>
-  </svg>
-
-  <!-- O_Header -->
-  <header class="O_Header">
-    <div class="O_Header__inner W_Container">
-      <a class="A_Logo" href="#top" aria-label="цифрик — на главную">
-        <img src="assets/img/logo.svg" alt="цифрик" width="125" height="35">
-      </a>
-      <nav class="M_Nav" aria-label="Основная навигация">
-        <ul class="M_Nav__list">
-          <li><a class="A_NavItem A_NavItem--active" href="#top" aria-current="page">главная</a></li>
-          <li><a class="A_NavItem" href="#about">о нас</a></li>
-          <li><a class="A_NavItem" href="#stories">истории</a></li>
-          <li><a class="A_NavItem" href="#tests">тесты</a></li>
-          <li><a class="A_NavItem" href="#games">игры</a></li>
-        </ul>
-      </nav>
-      <a class="A_Button A_Button--dark" href="#subscribe">в список ожидания</a>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- P_Hero -->
-    <section class="P_Hero" aria-labelledby="hero-title">
-      <div class="W_Band W_Band--sky" aria-hidden="true"></div>
-      <img class="A_Character A_Character--pink" src="assets/img/char-pink.png" alt="" width="430" height="494">
-      <img class="A_Character A_Character--blue" src="assets/img/char-blue.png" alt="" width="476" height="654">
-      <img class="A_Decor A_Decor--arrow" src="assets/img/arrow-violet.svg" alt="" width="101" height="84">
-
-      <h1 class="P_Hero__title" id="hero-title">
-        <img class="A_Wordmark" src="assets/img/wordmark.svg" alt="цифрик" width="798" height="220">
-      </h1>
-      <p class="P_Hero__subtitle">медиа цифровой безопасности<br>для детей</p>
-      <div class="P_Hero__actions">
-        <a class="A_Button A_Button--light A_Button--l" href="#interactives">войти</a>
-      </div>
-    </section>
-
-    <!-- P_Features -->
-    <section class="P_Features" id="about" aria-label="О медиа">
-      <img class="A_Decor A_Decor--squares-pink" src="assets/img/squares-pink.svg" alt="" width="266" height="199">
-      <img class="A_Decor A_Decor--squares-green" src="assets/img/squares-green.svg" alt="" width="266" height="199">
-
-      <ul class="O_FeatureList W_Row W_Container">
-        <li>
-          <article class="M_FeatureCard W_Window">
-            <div class="M_WindowBar">
-              <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="M_WindowBar__address">tsifrik.media.adc</span>
-              <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
-            </div>
-            <h2 class="M_FeatureCard__title">
-              <span class="M_FeatureCard__line">реальные<svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
-              <span class="M_FeatureCard__line M_FeatureCard__line--indent"><span class="M_FeatureCard__pixel">(</span>ситуации<span class="M_FeatureCard__pixel">)</span></span>
-            </h2>
-            <p class="M_FeatureCard__text">разбираем то, что правда может встретиться в играх, чатах и соцсетях</p>
-          </article>
-        </li>
-        <li>
-          <article class="M_FeatureCard W_Window">
-            <div class="M_WindowBar">
-              <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="M_WindowBar__address">tsifrik.media.adc</span>
-              <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
-            </div>
-            <h2 class="M_FeatureCard__title">
-              <span class="M_FeatureCard__line"><span class="M_FeatureCard__pixel">(</span>без<span class="M_FeatureCard__pixel">)</span><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
-              <span class="M_FeatureCard__line">нравоучений</span>
-            </h2>
-            <p class="M_FeatureCard__text">доносим материал в легком игровом формате</p>
-          </article>
-        </li>
-        <li>
-          <article class="M_FeatureCard W_Window">
-            <div class="M_WindowBar">
-              <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="M_WindowBar__address">tsifrik.media.adc</span>
-              <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
-            </div>
-            <h2 class="M_FeatureCard__title">
-              <span class="M_FeatureCard__line">для реальной</span>
-              <span class="M_FeatureCard__line"><span class="M_FeatureCard__pixel">(</span>жизни<span class="M_FeatureCard__pixel">)</span><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
-            </h2>
-            <p class="M_FeatureCard__text">научим проверять информацию и защищать свои данные</p>
-          </article>
-        </li>
-      </ul>
-    </section>
-
-    <!-- P_Interactives -->
-    <section class="P_Interactives" id="interactives" aria-labelledby="interactives-title">
-      <div class="P_Interactives__inner W_Container">
-        <div class="P_Interactives__intro">
-          <h2 class="A_PixelTitle A_PixelTitle--section" id="interactives-title">интерактивы</h2>
-          <p class="P_Interactives__lead">учись на ситуациях, которые могут случиться с каждым!</p>
-          <img class="A_Decor A_Decor--exclaim" src="assets/img/exclaim.svg" alt="" width="77" height="137">
-          <img class="A_Character A_Character--green" src="assets/img/char-green.png" alt="" width="477" height="518">
-          <img class="A_Decor A_Decor--arrow-blue" src="assets/img/arrow-blue.svg" alt="" width="125" height="90">
-          <p class="P_Interactives__note">выбирай тему, проходи 3 уровня сложности и тренируйся действовать уверенно в интернете.</p>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Цифрик — медиа о цифровой безопасности для детей</title>
+    <meta name="description" content="Статьи, тесты и игры о безопасности в интернете для детей.">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/check.css">
+    <link rel="stylesheet" href="css/index.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="js/main.js" defer></script>
+    <script src="js/index.js" defer></script>
+  </head>
+  <body class="P_Page">
+    <svg class="visually-hidden" aria-hidden="true">
+      <defs>
+        <path id="logo-shape" d="M380.52 81.7143C378.655 81.7143 377.143 80.2021 377.143 78.3367V15.949C377.143 14.0836 378.655 12.5714 380.52 12.5714H386.337C388.202 12.5714 389.714 14.0836 389.714 15.949V34.3367C389.714 36.2021 391.226 37.7143 393.092 37.7143H405.429C407.164 37.7143 408.571 36.3072 408.571 34.5714C408.571 32.8357 409.978 31.4286 411.714 31.4286C413.45 31.4286 414.857 30.0215 414.857 28.2857C414.857 26.55 416.264 25.1429 418 25.1429C419.736 25.1429 421.143 23.7357 421.143 22C421.143 20.2642 422.55 18.8571 424.286 18.8571C426.021 18.8571 427.429 17.45 427.429 15.7143C427.429 13.9785 428.836 12.5714 430.571 12.5714H436.622C438.488 12.5714 440 14.0836 440 15.949V22C440 23.7357 438.593 25.1429 436.857 25.1429C435.121 25.1429 433.714 26.55 433.714 28.2857C433.714 30.0215 432.307 31.4286 430.571 31.4286C428.836 31.4286 427.429 32.8357 427.429 34.5714C427.429 36.3072 426.021 37.7143 424.286 37.7143C422.55 37.7143 421.143 39.1214 421.143 40.8571V47.1428C421.143 48.8786 422.55 50.2857 424.286 50.2857C426.021 50.2857 427.429 51.6928 427.429 53.4286C427.429 55.1643 428.836 56.5714 430.571 56.5714C432.307 56.5714 433.714 57.9785 433.714 59.7143C433.714 61.45 435.121 62.8571 436.857 62.8571C438.593 62.8571 440 64.2642 440 66V78.3367C440 80.2021 438.488 81.7143 436.622 81.7143H430.806C428.941 81.7143 427.429 80.2021 427.429 78.3367V72.2857C427.429 70.55 426.021 69.1429 424.286 69.1429C422.55 69.1429 421.143 67.7357 421.143 66C421.143 64.2642 419.736 62.8571 418 62.8571C416.264 62.8571 414.857 61.45 414.857 59.7143C414.857 57.9785 413.45 56.5714 411.714 56.5714C409.978 56.5714 408.571 55.1643 408.571 53.4286C408.571 51.6928 407.164 50.2857 405.429 50.2857H393.092C391.226 50.2857 389.714 51.7979 389.714 53.6633V78.3367C389.714 80.2021 388.202 81.7143 386.337 81.7143H380.52Z M311.138 81.7143C309.402 81.7143 307.995 80.3072 307.995 78.5714C307.995 76.8357 306.588 75.4286 304.853 75.4286C303.117 75.4286 301.71 74.0215 301.71 72.2857V15.949C301.71 14.0836 303.222 12.5714 305.087 12.5714H310.904C312.769 12.5714 314.281 14.0836 314.281 15.949V65.7653C314.281 67.6307 315.793 69.1429 317.659 69.1429H329.995C331.731 69.1429 333.138 67.7357 333.138 66C333.138 64.2642 334.545 62.8571 336.281 62.8571C338.017 62.8571 339.424 61.45 339.424 59.7143C339.424 57.9785 340.831 56.5714 342.567 56.5714C344.303 56.5714 345.71 55.1643 345.71 53.4286C345.71 51.6928 347.117 50.2857 348.853 50.2857C350.588 50.2857 351.995 48.8786 351.995 47.1428V15.949C351.995 14.0836 353.508 12.5714 355.373 12.5714H361.189C363.055 12.5714 364.567 14.0836 364.567 15.949V78.3367C364.567 80.2021 363.055 81.7143 361.189 81.7143H355.373C353.508 81.7143 351.995 80.2021 351.995 78.3367V72.2857C351.995 70.55 350.588 69.1429 348.853 69.1429C347.117 69.1429 345.71 70.55 345.71 72.2857C345.71 74.0215 344.303 75.4286 342.567 75.4286C340.831 75.4286 339.424 76.8357 339.424 78.5714C339.424 80.3072 338.017 81.7143 336.281 81.7143H311.138Z M267.145 69.1429C268.881 69.1429 270.288 67.7357 270.288 66C270.288 64.2642 271.695 62.8571 273.431 62.8571C275.167 62.8571 276.574 61.45 276.574 59.7143V34.5714C276.574 32.8357 275.167 31.4286 273.431 31.4286C271.695 31.4286 270.288 30.0215 270.288 28.2857C270.288 26.55 268.881 25.1429 267.145 25.1429H248.288C246.552 25.1429 245.145 26.55 245.145 28.2857C245.145 30.0215 243.738 31.4286 242.002 31.4286C240.267 31.4286 238.859 32.8357 238.859 34.5714V59.7143C238.859 61.45 240.267 62.8571 242.002 62.8571C243.738 62.8571 245.145 64.2642 245.145 66C245.145 67.7357 246.552 69.1429 248.288 69.1429H267.145ZM229.666 94.2857C227.8 94.2857 226.288 92.7735 226.288 90.9082V15.949C226.288 14.0836 227.8 12.5714 229.666 12.5714H235.717C237.452 12.5714 238.859 13.9785 238.859 15.7143C238.859 17.45 240.267 18.8571 242.002 18.8571C243.738 18.8571 245.145 17.45 245.145 15.7143C245.145 13.9785 246.552 12.5714 248.288 12.5714H273.431C275.167 12.5714 276.574 13.9785 276.574 15.7143C276.574 17.45 277.981 18.8571 279.717 18.8571C281.452 18.8571 282.859 20.2642 282.859 22C282.859 23.7357 284.267 25.1429 286.002 25.1429C287.738 25.1429 289.145 26.55 289.145 28.2857V66C289.145 67.7357 287.738 69.1429 286.002 69.1429C284.267 69.1429 282.859 70.55 282.859 72.2857C282.859 74.0215 281.452 75.4286 279.717 75.4286C277.981 75.4286 276.574 76.8357 276.574 78.5714C276.574 80.3072 275.167 81.7143 273.431 81.7143H248.288C246.552 81.7143 245.145 80.3072 245.145 78.5714C245.145 76.8357 243.738 75.4286 242.002 75.4286C240.267 75.4286 238.859 76.8357 238.859 78.5714V90.9081C238.859 92.7735 237.347 94.2857 235.482 94.2857H229.666Z M172.855 69.1429C174.591 69.1429 175.998 67.7357 175.998 66V28.2857C175.998 26.55 174.591 25.1429 172.855 25.1429C171.119 25.1429 169.712 26.55 169.712 28.2857C169.712 30.0215 168.305 31.4286 166.569 31.4286C164.833 31.4286 163.426 32.8357 163.426 34.5714V59.7143C163.426 61.45 164.833 62.8571 166.569 62.8571C168.305 62.8571 169.712 64.2642 169.712 66C169.712 67.7357 171.119 69.1429 172.855 69.1429ZM191.712 69.1429C193.448 69.1429 194.855 67.7357 194.855 66C194.855 64.2642 196.262 62.8571 197.998 62.8571C199.733 62.8571 201.141 61.45 201.141 59.7143V34.5714C201.141 32.8357 199.733 31.4286 197.998 31.4286C196.262 31.4286 194.855 30.0215 194.855 28.2857C194.855 26.55 193.448 25.1429 191.712 25.1429C189.976 25.1429 188.569 26.55 188.569 28.2857V66C188.569 67.7357 189.976 69.1429 191.712 69.1429ZM179.375 94.2857C177.51 94.2857 175.998 92.7735 175.998 90.9081V85.0918C175.998 83.2265 174.485 81.7143 172.62 81.7143H166.569C164.833 81.7143 163.426 80.3072 163.426 78.5714C163.426 76.8357 162.019 75.4286 160.283 75.4286C158.548 75.4286 157.141 74.0215 157.141 72.2857C157.141 70.55 155.733 69.1429 153.998 69.1429C152.262 69.1429 150.855 67.7357 150.855 66V28.2857C150.855 26.55 152.262 25.1429 153.998 25.1429C155.733 25.1429 157.141 23.7357 157.141 22C157.141 20.2642 158.548 18.8571 160.283 18.8571C162.019 18.8571 163.426 17.45 163.426 15.7143C163.426 13.9785 164.833 12.5714 166.569 12.5714H172.62C174.485 12.5714 175.998 11.0592 175.998 9.19387V3.37755C175.998 1.51218 177.51 0 179.375 0H185.192C187.057 0 188.569 1.51218 188.569 3.37756V9.19387C188.569 11.0592 190.081 12.5714 191.947 12.5714H197.998C199.733 12.5714 201.141 13.9785 201.141 15.7143C201.141 17.45 202.548 18.8571 204.283 18.8571C206.019 18.8571 207.426 20.2642 207.426 22C207.426 23.7357 208.833 25.1429 210.569 25.1429C212.305 25.1429 213.712 26.55 213.712 28.2857V66C213.712 67.7357 212.305 69.1429 210.569 69.1429C208.833 69.1429 207.426 70.55 207.426 72.2857C207.426 74.0215 206.019 75.4286 204.283 75.4286C202.548 75.4286 201.141 76.8357 201.141 78.5714C201.141 80.3072 199.733 81.7143 197.998 81.7143H191.947C190.081 81.7143 188.569 83.2265 188.569 85.0918V90.9081C188.569 92.7735 187.057 94.2857 185.192 94.2857H179.375Z M84.8617 81.7143C83.126 81.7143 81.7189 80.3072 81.7189 78.5714C81.7189 76.8357 80.3118 75.4286 78.576 75.4286C76.8403 75.4286 75.4332 74.0215 75.4332 72.2857V15.949C75.4332 14.0836 76.9454 12.5714 78.8107 12.5714H84.627C86.4924 12.5714 88.0046 14.0836 88.0046 15.949V65.7653C88.0046 67.6307 89.5168 69.1429 91.3822 69.1429H103.719C105.455 69.1429 106.862 67.7357 106.862 66C106.862 64.2642 108.269 62.8571 110.005 62.8571C111.74 62.8571 113.147 61.45 113.147 59.7143C113.147 57.9785 114.555 56.5714 116.29 56.5714C118.026 56.5714 119.433 55.1643 119.433 53.4286C119.433 51.6928 120.84 50.2857 122.576 50.2857C124.312 50.2857 125.719 48.8786 125.719 47.1428V15.949C125.719 14.0836 127.231 12.5714 129.096 12.5714H134.913C136.778 12.5714 138.29 14.0836 138.29 15.949V78.3367C138.29 80.2021 136.778 81.7143 134.913 81.7143H129.096C127.231 81.7143 125.719 80.2021 125.719 78.3367V72.2857C125.719 70.55 124.312 69.1429 122.576 69.1429C120.84 69.1429 119.433 70.55 119.433 72.2857C119.433 74.0215 118.026 75.4286 116.29 75.4286C114.555 75.4286 113.147 76.8357 113.147 78.5714C113.147 80.3072 111.74 81.7143 110.005 81.7143H84.8617Z M53.6632 94.2857C51.7979 94.2857 50.2857 92.7735 50.2857 90.9082V85.0919C50.2857 83.2265 48.7735 81.7143 46.9081 81.7143H9.42856C7.69281 81.7143 6.28571 80.3072 6.28571 78.5714C6.28571 76.8357 4.87861 75.4286 3.14285 75.4286C1.4071 75.4286 0 74.0215 0 72.2857V15.949C0 14.0836 1.51218 12.5714 3.37756 12.5714H9.19386C11.0592 12.5714 12.5714 14.0836 12.5714 15.949V65.7653C12.5714 67.6307 14.0836 69.1429 15.949 69.1429H40.6224C42.4878 69.1429 44 67.6307 44 65.7653V15.949C44 14.0836 45.5122 12.5714 47.3775 12.5714H53.1938C55.0592 12.5714 56.5714 14.0836 56.5714 15.949V66C56.5714 67.7358 57.9785 69.1429 59.7142 69.1429C61.45 69.1429 62.8571 70.55 62.8571 72.2857V90.9082C62.8571 92.7736 61.3449 94.2857 59.4795 94.2857H53.6632Z"/>
+        <path id="sign-shape" d="M124.777 190C120.439 190 116.923 186.484 116.923 182.147V168.623C116.923 164.285 113.407 160.769 109.07 160.769H21.9231C17.8872 160.769 14.6154 157.497 14.6154 153.462C14.6154 149.426 11.3436 146.154 7.30769 146.154C3.27177 146.154 0 142.882 0 138.846V7.85341C0 3.51609 3.51609 0 7.85342 0H21.3774C25.7147 0 29.2308 3.51609 29.2308 7.85342V123.685C29.2308 128.022 32.7469 131.538 37.0842 131.538H94.4543C98.7916 131.538 102.308 128.022 102.308 123.685V7.85342C102.308 3.5161 105.824 0 110.161 0H123.685C128.022 0 131.539 3.51609 131.539 7.85342V124.231C131.539 128.267 134.81 131.538 138.846 131.538C142.882 131.538 146.154 134.81 146.154 138.846V182.147C146.154 186.484 142.638 190 138.3 190H124.777Z"/>
+        <g id="cloud-shape" transform="translate(-51.0 -51.0) scale(1.0000 0.9998)"><path d="M62.8919 269.234L51.001 147.203L152.099 225.072L123.853 90.7281L247.959 205.591L227.443 51.0001L357.133 145.198L354.173 64.2991L436.761 95.6972L520.549 90.3704L532.603 114.05" fill="none" stroke="currentColor" stroke-width="102" stroke-linejoin="round"/></g>
+      </defs>
+    </svg>
+    <header class="O_Header">
+      <div class="O_Header__bar">
+        <a class="O_Header__logo" href="index.html" aria-label="цифрик, на главную"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg></a>
+        <nav aria-label="Разделы сайта"><ul class="O_Header__nav">
+            <li><a class="O_Header__link" href="index.html" aria-current="page">главная</a></li>
+            <li><a class="O_Header__link" href="about.html">о нас</a></li>
+            <li><a class="O_Header__link" href="articles.html">статьи</a></li>
+            <li><a class="O_Header__link" href="tests.html">тесты</a></li>
+        </ul></nav>
+        <div class="O_Header__actions">
+          <button class="A_Button A_Button--px" type="button" data-dialog="subscribe">подписаться</button>
+          <button class="O_Header__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
         </div>
-
-        <ul class="O_InteractiveList W_Stack">
-          <li>
-            <article class="M_InteractiveCard" id="stories">
-              <div class="M_InteractiveCard__head">
-                <h3 class="A_PixelTitle A_PixelTitle--card">истории</h3>
-                <button class="A_IconButton A_IconButton--plus" type="button" aria-expanded="false" aria-controls="more-stories" aria-label="подробнее об историях">+</button>
-              </div>
-              <p class="M_InteractiveCard__text">прочитай истории других ребят, чтобы не повторить их ошибок</p>
-              <div class="M_InteractiveCard__more" id="more-stories"><div><ul>
-                <li>как мошенники выманивают скины в играх</li>
-                <li>что делать, если взломали аккаунт</li>
-                <li>как отличить фейк от новости</li>
-              </ul></div></div>
-              <div class="M_InteractiveCard__footer">
-                <ul class="M_InteractiveCard__tags">
-                  <li class="A_Tag A_Tag--sky">#мошенники_в_играх</li>
-                  <li class="A_Tag A_Tag--violet">#фейки</li>
-                </ul>
-                <a class="A_Button A_Button--dark A_Button--s" href="#stories">читать</a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="M_InteractiveCard" id="tests">
-              <div class="M_InteractiveCard__head">
-                <h3 class="A_PixelTitle A_PixelTitle--card">тесты</h3>
-                <button class="A_IconButton A_IconButton--plus" type="button" aria-expanded="false" aria-controls="more-tests" aria-label="подробнее о тестах">+</button>
-              </div>
-              <p class="M_InteractiveCard__text">короткие вопросы про знакомые ситуации: переписки, личные данные</p>
-              <div class="M_InteractiveCard__more" id="more-tests"><div><ul>
-                <li>можно ли отправлять фото документов в чат</li>
-                <li>какой пароль надёжный</li>
-                <li>что безопасно рассказывать о себе</li>
-              </ul></div></div>
-              <div class="M_InteractiveCard__footer">
-                <ul class="M_InteractiveCard__tags">
-                  <li class="A_Tag A_Tag--pink">#5_минут</li>
-                  <li class="A_Tag A_Tag--pink">#10_вопросов</li>
-                </ul>
-                <a class="A_Button A_Button--dark A_Button--s" href="#tests">пройти</a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="M_InteractiveCard" id="games">
-              <div class="M_InteractiveCard__head">
-                <h3 class="A_PixelTitle A_PixelTitle--card">игры</h3>
-                <button class="A_IconButton A_IconButton--plus" type="button" aria-expanded="false" aria-controls="more-games" aria-label="подробнее об играх">+</button>
-              </div>
-              <p class="M_InteractiveCard__text">мини-игры, в которых нужно замечать подозрительные детали</p>
-              <div class="M_InteractiveCard__more" id="more-games"><div><ul>
-                <li>найди фишинговое письмо среди обычных</li>
-                <li>собери пароль, который не взломают</li>
-                <li>проверь ссылку до того, как нажать</li>
-              </ul></div></div>
-              <div class="M_InteractiveCard__footer">
-                <ul class="M_InteractiveCard__tags">
-                  <li class="A_Tag A_Tag--green">#найди_фишинг</li>
-                  <li class="A_Tag A_Tag--green">#собери_пароль</li>
-                </ul>
-                <a class="A_Button A_Button--dark A_Button--s" href="#games">играть</a>
-              </div>
-            </article>
-          </li>
-        </ul>
       </div>
-    </section>
-
-    <!-- P_Subscribe -->
-    <section class="P_Subscribe" id="subscribe" aria-labelledby="subscribe-title">
-      <div class="W_Band W_Band--pink" aria-hidden="true"></div>
-      <img class="A_Decor A_Decor--quotes" src="assets/img/quotes.svg" alt="" width="83" height="46">
-      <img class="A_Decor A_Decor--cursor" src="assets/img/cursor-violet.svg" alt="" width="78" height="72">
-      <img class="A_Character A_Character--blue-small" src="assets/img/char-blue-small.png" alt="" width="498" height="493">
-      <span class="A_Sticker" aria-hidden="true">#твой_друг</span>
-
-      <form class="O_SubscribeForm W_Window" novalidate>
-        <div class="M_WindowBar">
-          <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="M_WindowBar__address">tsifrik.media.adc</span>
+      <div class="O_Menu" id="menu" hidden>
+        <ul>
+          <li><a href="index.html" aria-current="page">главная</a></li>
+          <li><a href="about.html">о нас</a></li>
+          <li><a href="articles.html">статьи</a></li>
+          <li><a href="tests.html">тесты</a></li>
+        </ul>
+        <button class="A_Button A_Button--px" type="button" data-dialog="subscribe">подписаться</button>
+      </div>
+    </header>
+    <main class="O_Body">
+      <section class="P_HomeHero M_Panel M_Panel--cover" data-scene="home">
+        <svg class="A_Cloud P_HomeHero__cloud" viewBox="0 0 481.6 218.2" aria-hidden="true"><use href="#cloud-shape"/></svg>
+        <div class="A_Hero P_HomeHero__hesha" data-hero="hesha" data-float style="--period: 6.8s">
+          <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-joy.webp" alt="" width="1120" height="1120"></div></div>
         </div>
-        <div class="O_SubscribeForm__body">
-          <h2 class="O_SubscribeForm__title" id="subscribe-title">давай дружить!</h2>
-          <p class="O_SubscribeForm__text">оставь почту, чтобы получать новости о нашем медиа!</p>
-          <div class="M_SubscribeField">
-            <label class="visually-hidden" for="email">почта</label>
-            <input class="A_Input" id="email" name="email" type="email" placeholder="почта" autocomplete="email" required>
-            <button class="A_IconButton A_IconButton--send" type="submit" aria-label="подписаться">
-              <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
-            </button>
+        <span class="A_Icon P_HomeHero__cursor" data-group="0" data-float="wide" style="--period: 8.4s; --lift: -5; --sway: 1deg"><img src="assets/img/icon-cursor-purple.svg" alt="" width="56" height="56"></span>
+        <div class="A_Hero P_HomeHero__zoya" data-hero="zoya" data-float style="--period: 5.6s">
+          <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-joy.webp" alt="" width="1120" height="1120"></div></div>
+        </div>
+        <span class="A_Icon P_HomeHero__chat" data-group="1" data-float="wide" style="--period: 7.2s; --lift: -4; --sway: 2deg"><img src="assets/img/icon-chat-blue.svg" alt="" width="56" height="56"></span>
+        <span class="A_Icon P_HomeHero__lock" data-group="2" data-float style="--period: 9.6s; --lift: -5; --sway: 1deg"><img src="assets/img/icon-lock-darkblue.svg" alt="" width="56" height="56"></span>
+        <span class="A_Icon P_HomeHero__chat-small" data-group="2"><img src="assets/img/icon-chat-blue.svg" alt="" width="56" height="56"></span>
+        <span class="A_Icon P_HomeHero__battery" data-group="2"><img src="assets/img/icon-battery-full-green.svg" alt="" width="56" height="56"></span>
+        <span class="A_Icon P_HomeHero__heart" data-group="1"><img src="assets/img/icon-heart-circle-yellow.svg" alt="" width="56" height="56"></span>
+        <span class="A_Icon P_HomeHero__bulb" data-group="0"><img src="assets/img/icon-bulb-yellow.svg" alt="" width="56" height="56"></span>
+        <span class="A_Icon P_HomeHero__globe" data-group="0"><img src="assets/img/icon-globe-green.svg" alt="" width="56" height="56"></span>
+        <h1 class="P_HomeHero__title" data-reveal><svg class="A_Logo" viewBox="0 0 440 94.3" role="img" aria-label="цифрик"><use href="#logo-shape"/></svg></h1>
+        <p class="P_HomeHero__lead">медиа цифровой безопасности для&nbsp;детей</p>
+        <div class="P_HomeHero__actions">
+          <button class="A_Button A_Button--white" type="button" data-dialog="subscribe">подписаться на рассылку</button>
+          <a class="A_Button A_Button--white" href="about.html">о нас</a>
+        </div>
+      </section>
+      <section class="P_HomeFresh M_Card" aria-labelledby="home-fresh" data-enter>
+        <div class="P_HomeFresh__text">
+          <p class="P_HomeTag P_HomeTag--grey">3 статьи · 5–7 минут</p>
+          <h2 id="home-fresh"><img src="assets/img/home-title-fresh.svg" alt="свежие статьи" width="210" height="83"></h2>
+          <p class="A_Text">короткие истории о том, что может случиться в сети, и что делать, если это случилось с тобой</p>
+          <div class="P_HomeFresh__nav" role="group" aria-label="Листать статьи">
+            <button class="A_Button A_Button--quiet A_Button--round" type="button" data-turn="-1" aria-label="Предыдущая статья">←</button>
+            <button class="A_Button A_Button--round" type="button" data-turn="1" aria-label="Следующая статья">→</button>
           </div>
-          <p class="O_SubscribeForm__status" role="status" aria-live="polite"></p>
+          <p class="visually-hidden" aria-live="polite" data-turn-status></p>
         </div>
+        <ul class="P_HomeStack">
+          <li class="P_HomeCard P_HomeCard--who M_Panel M_Panel--pink" data-pos="0">
+            <div class="A_Hero" data-hero="zoya"><div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-joy.webp" alt="" width="1120" height="1120" draggable="false"></div></div></div>
+            <img class="P_HomeCard__icon" src="assets/img/icon-chat-pink.svg" alt="" width="56" height="56" draggable="false">
+            <span class="P_HomeTag">6 минут</span>
+            <h3 class="P_HomeCard__title"><img src="assets/img/home-title-who.svg" alt="кто пишет тебе в личку?" width="250" height="51"></h3>
+            <a class="A_Button A_Button--white" href="article-chat.html" draggable="false">читать</a>
+          </li>
+          <li class="P_HomeCard P_HomeCard--password M_Panel M_Panel--green" data-pos="1" inert>
+            <div class="A_Hero" data-hero="hesha"><div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-joy.webp" alt="" width="1120" height="1120" draggable="false"></div></div></div>
+            <img class="P_HomeCard__icon" src="assets/img/icon-lock-green.svg" alt="" width="56" height="56" draggable="false">
+            <span class="P_HomeTag">5 минут</span>
+            <h3 class="P_HomeCard__title">пароль — это ключ</h3>
+            <a class="A_Button A_Button--white" href="article-password.html" draggable="false">читать</a>
+          </li>
+          <li class="P_HomeCard P_HomeCard--fake M_Panel M_Panel--sky-soft" data-pos="2" inert>
+            <div class="A_Hero" data-hero="senya"><div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-senya-joy.webp" alt="" width="1120" height="1120" draggable="false"></div></div></div>
+            <img class="P_HomeCard__icon" src="assets/img/icon-globe-blue.svg" alt="" width="56" height="56" draggable="false">
+            <span class="P_HomeTag">7 минут</span>
+            <h3 class="P_HomeCard__title">правда <br>или фейк?</h3>
+            <a class="A_Button A_Button--white" href="article-fake.html" draggable="false">читать</a>
+          </li>
+        </ul>
+      </section>
+      <section class="P_HomeHow M_Panel M_Panel--violet" aria-labelledby="home-how">
+        <h2 id="home-how"><img src="assets/img/home-title-how.svg" alt="как устроен цифрик" width="390" height="89" loading="lazy"></h2>
+        <ol class="P_HomeHow__steps">
+          <li class="P_HomeStep">
+            <p class="P_HomeStep__head"><img src="assets/img/icon-bulb-yellow.svg" alt="" width="48" height="48" loading="lazy"><img src="assets/img/home-num-01.svg" alt="01" width="52.5" height="35" loading="lazy"></p>
+            <h3>читаешь</h3>
+            <p>короткая история о ситуации <br>из жизни, без страшилок</p>
+          </li>
+          <li class="P_HomeStep">
+            <p class="P_HomeStep__head"><img src="assets/img/home-icon-pencil-green.svg" alt="" width="48" height="48" loading="lazy"><img src="assets/img/home-num-02.svg" alt="02" width="55" height="35" loading="lazy"></p>
+            <h3>проверяешь себя</h3>
+            <p>тест из 5 вопросов: герой <br>подскажет, если ошибёшься</p>
+          </li>
+          <li class="P_HomeStep">
+            <p class="P_HomeStep__head"><img src="assets/img/icon-chat-blue.svg" alt="" width="48" height="48" loading="lazy"><img src="assets/img/home-num-03.svg" alt="03" width="55" height="35" loading="lazy"></p>
+            <h3>обсуждаешь</h3>
+            <p>делишься с родителями <br>или друзьями тем, что узнал</p>
+          </li>
+        </ol>
+      </section>
+      <section class="O_Check" aria-labelledby="check-title">
+        <h2 class="O_Check__title" id="check-title"><img src="assets/img/check-title.svg" alt="проверь себя" width="426" height="48" loading="lazy"></h2>
+        <ul class="O_Check__list" data-enter data-stagger>
+          <li><a class="O_Check__card O_Check__card--zoya M_Lift" href="test-who.html">
+            <span class="A_Hero" data-hero="zoya"><span class="A_Hero__pose"><span class="A_Hero__gesture"><img src="assets/img/hero-zoya-joy.webp" alt="" width="1120" height="1120" loading="lazy"></span></span></span>
+            <span class="O_Check__tag">5 вопросов</span>
+            <span class="O_Check__kind">тест</span>
+            <h3 class="O_Check__name"><img src="assets/img/check-who.svg" alt="кто тебе пишет?" width="141" height="49" loading="lazy"></h3>
+            <span class="A_Button O_Check__button">начать</span>
+          </a></li>
+          <li><a class="O_Check__card O_Check__card--hesha M_Lift" href="test-password.html">
+            <span class="A_Hero" data-hero="hesha"><span class="A_Hero__pose"><span class="A_Hero__gesture"><img src="assets/img/hero-hesha-joy.webp" alt="" width="1120" height="1120" loading="lazy"></span></span></span>
+            <span class="O_Check__tag">5 вопросов</span>
+            <span class="O_Check__kind">тест</span>
+            <h3 class="O_Check__name"><img src="assets/img/check-password.svg" alt="собери пароль" width="105" height="52" loading="lazy"></h3>
+            <span class="A_Button O_Check__button">начать</span>
+          </a></li>
+          <li><a class="O_Check__card O_Check__card--senya M_Lift" href="test-fake.html">
+            <span class="A_Hero" data-hero="senya"><span class="A_Hero__pose"><span class="A_Hero__gesture"><img src="assets/img/hero-senya-joy.webp" alt="" width="1120" height="1120" loading="lazy"></span></span></span>
+            <span class="O_Check__tag">5 вопросов</span>
+            <span class="O_Check__kind">тест</span>
+            <h3 class="O_Check__name"><img src="assets/img/check-fake.svg" alt="правда или фейк" width="141" height="48" loading="lazy"></h3>
+            <span class="A_Button O_Check__button">начать</span>
+          </a></li>
+        </ul>
+      </section>
+      <section class="P_HomeLetter M_Panel" aria-labelledby="home-letter" data-enter>
+        <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true"><use href="#cloud-shape"/></svg>
+        <div class="A_Hero" data-hero="hesha"><div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-surprise.webp" alt="" width="1120" height="1120" loading="lazy"></div></div></div>
+        <h2 id="home-letter"><img src="assets/img/home-title-letter.svg" alt="письмо раз в месяц" width="345" height="82" loading="lazy"></h2>
+        <p class="A_Text">новые статьи и короткие советы для родителей. <br>без спама, отписаться можно в один клик</p>
+        <form class="P_HomeLetter__form" novalidate>
+          <div class="P_HomeLetter__field">
+            <input type="email" name="email" placeholder="почта родителя" aria-label="Почта родителя" aria-describedby="home-letter-status" autocomplete="email" required>
+            <button class="A_Button" type="submit">подписаться</button>
+          </div>
+          <p class="P_HomeLetter__status" id="home-letter-status" role="status"></p>
+        </form>
+      </section>
+      <section class="P_Idea M_Panel M_Panel--violet-deep" id="idea" data-peek data-scene="idea">
+        <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--rot: 2.2deg; --c: var(--cloud-idea)"><use href="#cloud-shape"/></svg>
+        <div class="A_Hero" data-hero="senya">
+          <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-senya-joy.webp" alt="Сеня радуется" width="1120" height="1120" loading="lazy"></div></div>
+        </div>
+        <h2><img src="assets/img/title-idea.svg" alt="есть идея?" width="354" height="48" loading="lazy"></h2>
+        <p class="A_Text">напиши нам в телеграм — разберём вместе <br>и, может быть, сделаем новую историю</p>
+        <button class="A_Button A_Button--white" type="button" data-dialog="idea-form">написать</button>
+      </section>
+      <footer class="O_Footer M_Panel M_Panel--footer">
+        <div class="O_Footer__cols">
+          <div><h2>разделы</h2><ul>
+              <li><a class="A_Link" href="index.html">главная</a></li>
+              <li><a class="A_Link" href="about.html">о нас</a></li>
+              <li><a class="A_Link" href="articles.html">статьи</a></li>
+              <li><a class="A_Link" href="tests.html">тесты</a></li>
+          </ul></div>
+          <div><h2>на связи</h2><ul>
+              <li><a class="A_Link" href="https://vk.ru/club242552787" target="_blank" rel="noopener">вконтакте</a></li>
+              <li><button class="A_Link" type="button" data-dialog="subscribe">рассылка</button></li>
+          </ul></div>
+          <div><h2>взрослым</h2><ul>
+              <li><a class="A_Link" href="styleguide.html">стайлгайд</a></li>
+          </ul></div>
+        </div>
+        <div class="O_Footer__friend">
+          <span class="O_Footer__icons" aria-hidden="true"><span class="A_Icon" style="--x: 39.95; --y: 39.95; --w: 64; --rot: 17deg"><img src="assets/img/icon-chat-pink.svg" alt="" width="56" height="56"></span><span class="A_Icon" style="--x: 95.1; --y: 39.15; --w: 64; --rot: -14.9deg"><img src="assets/img/icon-battery-full-green.svg" alt="" width="56" height="56"></span></span>
+          <button class="A_Button A_Button--white" type="button" data-dialog="idea-form">давай дружить</button>
+        </div>
+        <div class="O_Footer__logo"><svg class="A_Logo" viewBox="0 0 440 94.3" role="img" aria-label="цифрик"><use href="#logo-shape"/></svg></div>
+      </footer>
+    </main>
+    <dialog class="O_Dialog" id="subscribe" aria-labelledby="subscribe-title">
+      <form novalidate>
+        <h2 id="subscribe-title">Подписаться</h2>
+        <p>Новые статьи и короткие советы для родителей</p>
+        <input class="O_Dialog__field" type="email" name="email" placeholder="почта родителя" aria-label="Почта родителя" aria-describedby="subscribe-status" autocomplete="email" required>
+        <p class="O_Dialog__status" id="subscribe-status" role="status"></p>
+        <button class="A_Button A_Button--px" type="submit">подписаться</button>
+        <button class="A_Button A_Button--px A_Button--quiet" type="button" data-close>закрыть</button>
       </form>
-    </section>
-
-    <!-- O_Marquee -->
-    <div class="O_Marquee" aria-hidden="true">
-      <div class="O_Marquee__track">
-        <img src="assets/img/marquee.png" alt="" width="1350" height="167">
-      </div>
-    </div>
-
-  </main>
-
-  <!-- O_Footer -->
-  <footer class="O_Footer">
-    <div class="O_Footer__bar">
-      <div class="M_WindowBar M_WindowBar--on-sky">
-        <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="M_WindowBar__address">tsifrik.media.adc</span>
-      </div>
-      <ul class="M_Socials">
-        <li><a class="A_SocialIcon" href="https://vk.com" aria-label="вконтакте"><img src="assets/img/vk.svg" alt="" width="40" height="40"></a></li>
-        <li><a class="A_SocialIcon" href="https://t.me" aria-label="телеграм"><img src="assets/img/tg.svg" alt="" width="40" height="40"></a></li>
-      </ul>
-    </div>
-
-    <div class="O_Footer__columns W_Container">
-      <div class="O_Footer__links">
-        <nav class="M_FooterLinks" aria-label="Навигация в футере">
-          <p class="M_FooterLinks__title">навигация</p>
-          <a class="M_FooterLinks__link" href="#about">о нас</a>
-          <a class="M_FooterLinks__link" href="#stories">истории</a>
-          <a class="M_FooterLinks__link" href="#tests">тесты</a>
-          <a class="M_FooterLinks__link" href="#games">игры</a>
-          <a class="M_FooterLinks__link M_FooterLinks__link--accent" href="styleguide.html">стайлгайд</a>
-        </nav>
-        <div class="M_FooterLinks">
-          <p class="M_FooterLinks__title">соцсети</p>
-          <a class="M_FooterLinks__link" href="https://vk.com">вконтакте</a>
-          <a class="M_FooterLinks__link" href="https://instagram.com">инстаграм*</a>
-        </div>
-      </div>
-      <div class="O_Footer__aside">
-        <div class="O_Footer__decor" aria-hidden="true">
-          <img src="assets/img/cursor-pink.svg" alt="" width="77" height="72">
-          <img src="assets/img/quotes.svg" alt="" width="83" height="46">
-        </div>
-        <a class="A_Button A_Button--white" href="#subscribe">давай дружить! →</a>
-        <p class="O_Footer__disclaimer">*организация признана экстремистской на территории рф</p>
-      </div>
-    </div>
-
-    <div class="O_Footer__wordmark" aria-hidden="true">
-      <img class="A_Wordmark" src="assets/img/wordmark-white.svg" alt="" width="798" height="220">
-      <span class="A_Sticker A_Sticker--l" style="left: 6%; top: 62.12%; transform: rotate(4deg)">#истории</span>
-      <span class="A_Sticker A_Sticker--l A_Sticker--pink" style="left: 17%; top: 22.12%; transform: rotate(-6deg)">#о_нас</span>
-      <span class="A_Sticker A_Sticker--l" style="left: 38%; top: 5.15%; transform: rotate(3deg)">#тесты</span>
-      <span class="A_Sticker A_Sticker--l A_Sticker--violet" style="left: 60%; top: 50%; transform: rotate(-5deg)">#игры</span>
-      <span class="A_Sticker A_Sticker--l A_Sticker--pink" style="left: 84%; top: 30%; transform: rotate(7deg)">#форма</span>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
+    </dialog>
+    <dialog class="O_Dialog" id="idea-form" aria-labelledby="idea-form-title">
+      <form novalidate>
+        <h2 id="idea-form-title">Есть идея?</h2>
+        <p>Расскажи, какую тему стоит разобрать вместе с героями</p>
+        <textarea class="O_Dialog__field" name="message" placeholder="сообщение" aria-label="Сообщение" aria-describedby="idea-form-status" required></textarea>
+        <p class="O_Dialog__status" id="idea-form-status" role="status"></p>
+        <button class="A_Button A_Button--px" type="submit">отправить</button>
+        <button class="A_Button A_Button--px A_Button--quiet" type="button" data-close>закрыть</button>
+      </form>
+    </dialog>
+    <p class="O_Toast" role="status"></p>
+  </body>
 </html>

@@ -1,0 +1,146 @@
+/* цифрик · статья «правда или фейк?»: обложка, «найди подвох», баннер теста.
+   Общие стили — css/article.css. Координаты из макета, на каждой ширине свои. */
+
+/* ---------- Обложка и вступление ---------- */
+.P_ArticleLead { max-width: calc(var(--u) * 520); }
+.P_ArticleCover, .P_ArticleTest { color: var(--color-text-inverse); }
+.P_ArticleCover__text { top: calc(var(--u) * 95.8); width: calc(var(--u) * 560); }
+.P_ArticleCover__text .A_Text { width: calc(var(--u) * 460); }
+.P_ArticleCover h1 img { width: calc(var(--u) * 371); }
+.P_ArticleCover__hero { --x: 1099; --y: 270; --w: 460; --rot: 0deg; }
+.P_ArticleCover .is-5 { --x: 1004; --y: 466; }
+.P_ArticleCover .is-6 { --x: 1120; --y: 414; }
+.P_ArticleCover .is-7 { --x: 1089.5; --y: 474.5; }
+.P_ArticleCover .is-8 { --x: 1192; --y: 375; }
+
+/* ---------- Найди подвох ---------- */
+.P_ArticleFind__news {
+  --ink: calc(var(--u) * 3) solid var(--color-text-primary);
+  position: relative; width: 100%; height: calc(var(--u) * 300); padding: calc(var(--u) * 28); border-radius: calc(var(--u) * var(--radius-card)); background: var(--color-bg-surface);
+}
+.P_ArticleFind h3 { width: calc(var(--u) * 380); font-size: calc(var(--u) * 26); font-weight: var(--font-weight-bold); line-height: calc(var(--u) * 31); }
+.P_ArticleFind .is-source p { width: fit-content; margin-top: calc(var(--u) * 10); font-size: calc(var(--u) * var(--font-size-caption)); line-height: calc(var(--u) * 18); color: var(--color-text-muted); }
+.P_ArticleFind__text { width: calc(var(--u) * 380); margin-top: calc(var(--u) * 18); font-size: calc(var(--u) * var(--font-size-small)); line-height: calc(var(--u) * 21); color: var(--color-text-secondary); }
+.P_ArticleFind .is-photo { position: absolute; left: calc(var(--u) * 452); top: calc(var(--u) * 30); width: calc(var(--u) * 220); height: calc(var(--u) * 240); }
+.P_ArticleFind .is-photo img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--u) * var(--radius-inner));
+  outline: calc(var(--u) * 4) solid transparent; outline-offset: calc(var(--u) * 2); transition: outline-color var(--motion-duration-close) var(--motion-easing-out);
+}
+.P_ArticleFind .is-photo.is-found img { outline-color: var(--color-brand-leaf); }
+.P_ArticleFind mark {
+  color: inherit; border-radius: calc(var(--u) * 4); -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(var(--article-fake-marker) 0 0) no-repeat 0 0 / 0% 100%; transition: background-size var(--motion-duration-open) var(--motion-easing-travel), color var(--motion-duration-close);
+}
+.P_ArticleFind .is-found mark { background-size: 100% 100%; }
+.P_ArticleFind .is-source.is-found mark { color: var(--color-text-primary); }
+.P_ArticleFind__marker {
+  position: absolute; z-index: 1; display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border: var(--ink); border-radius: 50%;
+  font-size: calc(var(--u) * var(--font-size-control)); font-weight: var(--font-weight-bold); line-height: 1; color: var(--color-text-primary); background: var(--article-fake-marker);
+  transition: background-color var(--motion-duration-close) var(--motion-easing-out), transform var(--motion-duration-feedback) var(--motion-easing-out);
+}
+.P_ArticleFind__marker::before { content: ""; position: absolute; inset: calc(var(--px) * -5); }
+.P_ArticleFind__marker:active { transform: scale(.97); }
+.is-title .P_ArticleFind__marker { left: calc(var(--u) * 243); top: calc(var(--u) * 59); }
+.is-source .P_ArticleFind__marker { left: calc(var(--u) * 147); top: calc(var(--u) * 90); }
+.is-photo .P_ArticleFind__marker { right: calc(var(--u) * 12); top: calc(var(--u) * 29); }
+.is-found .P_ArticleFind__marker { background: var(--color-brand-leaf); }
+/* лупа: положение в процентах от новости, js/article-fake.js */
+.P_ArticleFind__lens {
+  position: absolute; z-index: 2; left: calc(var(--u) * 555); top: calc(var(--u) * 225); translate: -50% -50%; width: calc(var(--u) * 110); height: calc(var(--u) * 110);
+  border: calc(var(--u) * 6) solid var(--color-text-primary); border-radius: 50%; background: color-mix(in srgb, var(--color-bg-surface) 20%, transparent); pointer-events: none;
+  transition: left var(--motion-duration-close) var(--motion-easing-travel), top var(--motion-duration-close) var(--motion-easing-travel);
+}
+.P_ArticleFind__lens.is-led { transition: none; }
+/* на касании лупу можно вести пальцем, рядом с ней страница прокручивается */
+@media (any-pointer: coarse) { .P_ArticleFind__lens { pointer-events: auto; touch-action: none; } }
+.P_ArticleFind__found { display: flex; gap: calc(var(--u) * var(--space-xs)); min-height: calc(var(--u) * 34); }
+.P_ArticleFind__found li:not(.is-on) { visibility: hidden; }
+.P_ArticleFind__hint { color: var(--color-text-inverse); width: calc(var(--u) * 540); max-width: 100%; min-height: calc(var(--u) * 48); }
+/* значок детектива: место в углу плашки свободно с самого начала */
+.P_ArticleFind__badge {
+  position: absolute; right: calc(var(--u) * 32); top: calc(var(--u) * 28); width: calc(var(--u) * 124); height: calc(var(--u) * 124); border: calc(var(--u) * 5) solid var(--color-text-primary); border-radius: 50%;
+  background: linear-gradient(var(--panel-yellow-from), var(--panel-yellow-to)); visibility: hidden;
+}
+.P_ArticleFind__badge.is-on { visibility: visible; }
+.P_ArticleFind__badge .A_Hero { inset: 0; width: 100%; translate: none; overflow: hidden; border-radius: 50%; }
+.P_ArticleFind__badge .A_Hero__pose { scale: 1.45; translate: 0 26%; }
+.P_ArticleFind__glass { position: absolute; right: -6%; bottom: -4%; width: 34%; aspect-ratio: 1; border: calc(var(--u) * 5) solid var(--color-text-primary); border-radius: 50%; background: color-mix(in srgb, var(--color-bg-surface) 60%, transparent); }
+.P_ArticleFind__glass::after { content: ""; position: absolute; left: 88%; top: 82%; width: 60%; height: calc(var(--u) * 6); border-radius: calc(var(--px) * var(--radius-pill)); background: var(--color-text-primary); rotate: 45deg; transform-origin: 0 50%; }
+
+/* ---------- Тест: розовый, как сам тест ---------- */
+.P_ArticleTest {
+  --theme-from: var(--panel-pink-from); --theme-to: var(--panel-pink-to); --theme-text: var(--teaser-kind); --theme-cloud-light: var(--cloud-test-pink);
+  padding-top: calc(var(--u) * 15);
+}
+.P_ArticleTest .A_Hero { --x: 544.6; --y: 171.6; --w: 386; --rot: -14.2deg; }
+.P_ArticleTest .P_ArticleTitle { margin: calc(var(--u) * var(--space-l)) 0; }
+
+@media (max-width: 1419.98px) {
+  .P_ArticleCover__text { left: 50%; }
+  .P_ArticleCover__hero { --x: 864.6; --y: 319; --w: 361.9; }
+  .P_ArticleCover .is-5 { --x: 789.9; --y: 478.2; }
+  .P_ArticleCover .is-6 { --x: 881.1; --y: 435.1; }
+  .P_ArticleCover .is-7 { --x: 857.1; --y: 480.9; }
+  .P_ArticleCover .is-8 { --x: 937.6; --y: 379.2; }
+}
+@media (max-width: 768px) {
+  .P_ArticleCover { height: calc(var(--u) * 546.8); }
+  .P_ArticleCover__text { top: calc(var(--u) * var(--space-5xl)); }
+  .P_ArticleCover h1 img { width: calc(var(--u) * 315.4); }
+  .P_ArticleCover__cloud--left, .P_ArticleCover__cloud--right { --y: 568.8; }
+  .P_ArticleCover__hero { --x: 639; --y: 429.8; --w: 260; }
+  .P_ArticleCover .is-1 { --y: 493.8; }
+  .P_ArticleCover .is-2 { --y: 512.1; }
+  .P_ArticleCover .is-3 { --y: 499; }
+  .P_ArticleCover .is-4 { --y: 506.2; }
+  .P_ArticleCover .is-5 { --x: 589; --y: 493.8; }
+  .P_ArticleCover .is-6 { --x: 659.5; --y: 481; }
+  .P_ArticleCover .is-7 { --x: 637.7; --y: 513.4; }
+  .P_ArticleCover .is-8 { --x: 685.4; --y: 520.6; }
+  /* в макете фото выходит за край новости, здесь оно внутри */
+  .P_ArticleFind h3, .P_ArticleFind__text { width: calc(var(--u) * 340); }
+  .P_ArticleFind .is-photo { left: auto; right: calc(var(--u) * 28); }
+  .P_ArticleFind__lens { left: calc(var(--u) * 495); }
+  .P_ArticleTest { padding-inline: calc(var(--u) * 23.8); }
+  .P_ArticleTest .A_Hero { --x: 404.4; --y: 235; --w: 286.6; }
+}
+@media (max-width: 640px) {
+  .P_ArticleLead { max-width: none; }
+  .P_ArticleCover { height: calc(var(--u) * 587.9); }
+  .P_ArticleCover__text { left: calc(var(--u) * var(--space-2xl)); top: calc(var(--u) * 42); width: calc(var(--u) * 303); }
+  .P_ArticleCover__text .A_Text { width: 100%; }
+  .P_ArticleCover h1 img { width: calc(var(--u) * 241.1); }
+  .P_ArticleCover__cloud--left { --x: 264.5; --y: 710.1; --w: 468.8; }
+  .P_ArticleCover__cloud--right { --x: 735.6; --y: 710.1; --w: 468.8; }
+  .P_ArticleCover__hero { --x: 187; --y: 480.6; --w: 277.5; --rot: 0deg; z-index: 1; }
+  .P_ArticleCover .is-2 { --x: 318; --y: 417.9; --w: 81.4; --rot: 17deg; }
+  .P_ArticleCover .is-3 { --x: 50.1; --y: 411.9; --w: 42.3; --rot: -15deg; }
+  .P_ArticleCover .is-5 { --x: 12; --y: 554.9; --w: 62.7; }
+  .P_ArticleCover .is-8 { --x: 265; --y: 552.9; --w: 30.8; --rot: 21deg; }
+  .P_ArticleCover :is(.is-1, .is-4, .is-6, .is-7) { display: none; }
+  /* в макете заголовок вопроса обрезан краем карточки, здесь он помещается */
+  .P_ArticleQuiz .P_ArticleTitle { --title: .8; }
+
+  .P_ArticleFind__news { display: flex; flex-direction: column; gap: calc(var(--u) * 14); height: auto; padding: calc(var(--u) * 14); }
+  .P_ArticleFind :is(.is-title, .is-source) { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * var(--space-xs)); }
+  .P_ArticleFind h3 { width: calc(var(--u) * 203); font-size: calc(var(--u) * var(--font-size-title-s)); line-height: calc(var(--u) * 24); }
+  .P_ArticleFind .is-source p { margin: 0; }
+  .P_ArticleFind .P_ArticleFind__clue:not(.is-photo) .P_ArticleFind__marker { position: relative; left: auto; top: auto; flex: none; }
+  .P_ArticleFind .is-photo { position: relative; left: auto; right: auto; top: auto; width: 100%; height: calc(var(--u) * 210); }
+  .is-photo .P_ArticleFind__marker { top: calc(var(--u) * 12); }
+  .P_ArticleFind__text { width: 100%; margin: 0; }
+  .P_ArticleFind__lens { left: calc(var(--u) * 139.5); top: calc(var(--u) * 297); }
+  /* одна строка: видна последняя найденная примета */
+  .P_ArticleFind__found { display: grid; }
+  .P_ArticleFind__found li { grid-area: 1 / 1; }
+  .P_ArticleFind__found li:not(.is-last) { visibility: hidden; }
+  .P_ArticleFind__hint { min-height: calc(var(--u) * 96); }
+  .P_ArticleFind__badge { right: calc(var(--u) * 24); top: calc(var(--u) * 14); width: calc(var(--u) * 64); height: calc(var(--u) * 64); border-width: calc(var(--u) * 3); }
+  .P_ArticleFind__glass { border-width: calc(var(--u) * 3); }
+  .P_ArticleFind__glass::after { height: calc(var(--u) * 4); }
+
+  .P_ArticleTest { height: calc(var(--u) * 362.7); padding: calc(var(--u) * 15) calc(var(--u) * var(--space-2xl)); }
+  .P_ArticleTest .A_Cloud { --y: 325.8; }
+  .P_ArticleTest .A_Hero { --x: 203.6; --y: 245; --w: 200; }
+  .P_ArticleTest .A_Button { padding: 0 calc(var(--u) * var(--space-xl)); }
+}

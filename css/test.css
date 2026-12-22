@@ -1,0 +1,138 @@
+/* цифрик · тест
+   Общие стили трёх тестов: вход, вопросы, результат. Всё живёт на одной странице,
+   экраны переключает js/test.js. Цвет плашки задаёт класс M_Panel--…,
+   место героя и облака — css/test-<имя>.css.
+   Ниже экранов стоят общие блоки: css/story.css и css/check.css. */
+
+.P_Test { --pad: 36; --title: 1; --gap: calc(var(--u) * var(--space-3xl)); }
+.P_TestStart { --pad: 56; height: calc(var(--u) * 420); color: var(--color-text-inverse); }
+.P_TestStart > .A_Cloud, .P_TestResult > .A_Cloud { z-index: -1; }
+
+.P_TestTag {
+  width: fit-content; padding: calc(var(--u) * var(--space-xs)) calc(var(--u) * var(--space-xl)); border-radius: calc(var(--px) * var(--radius-pill));
+  font-size: calc(var(--u) * var(--font-size-caption)); font-weight: var(--font-weight-medium); line-height: calc(var(--u) * 18); white-space: nowrap;
+  color: var(--color-text-primary); background: var(--color-bg-surface);
+}
+
+/* ---------- Вход ---------- */
+.P_TestStart__text {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * var(--space-2xl));
+  width: calc(var(--u) * 420); margin: calc(var(--u) * var(--pad));
+}
+.P_TestStart__title img { width: auto; height: calc(var(--u) * var(--h) * var(--title)); }
+
+/* ---------- Вопрос ---------- */
+/* плашка занимает экран под шапкой, карточка стоит в ней по центру; если разбор не помещается, плашка растёт вместе с ним */
+.P_Test:has(> .P_TestQuestion:not([hidden])) { padding-bottom: var(--page-top); }
+.P_TestQuestion {
+  display: flex; min-height: calc(100vh - var(--px) * 72 - var(--page-top) * 2 - var(--body-gap)); min-height: calc(100svh - var(--px) * 72 - var(--page-top) * 2 - var(--body-gap));
+  padding: calc(var(--u) * var(--space-5xl)) calc(var(--u) * 28);
+}
+.P_TestCard {
+  display: flex; flex-direction: column; gap: calc(var(--u) * var(--space-2xl));
+  width: calc(var(--u) * 688); max-width: 100%; margin: auto; padding: calc(var(--u) * var(--space-5xl)); border-radius: calc(var(--u) * var(--radius-card));
+  color: var(--color-text-secondary); background: var(--color-bg-surface);
+}
+.P_TestCard__head { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * var(--space-l)); }
+.P_TestCard__head .P_TestTag { background: var(--color-bg-control); }
+.P_TestCard h2 { font-size: calc(var(--u) * var(--test-title-size)); font-weight: var(--font-weight-bold); line-height: 1.275; }
+.P_TestCard h2:focus, .P_TestResult__score:focus { outline: none; }
+.P_TestCard__body { display: flex; flex-direction: column; gap: inherit; }
+
+.P_TestBattery { display: flex; align-items: center; font-size: calc(var(--u) * var(--font-size-micro)); font-weight: var(--font-weight-medium); line-height: calc(var(--u) * 14); color: var(--color-text-primary); }
+.P_TestBattery ol {
+  position: relative; display: flex; gap: calc(var(--u) * 3.2); width: calc(var(--u) * 110.4); height: calc(var(--u) * 25.6); margin-right: calc(var(--u) * 15.2); padding: calc(var(--u) * 3.2);
+  border: calc(var(--u) * 1.6) solid var(--color-border-divider); border-radius: calc(var(--u) * 8);
+}
+.P_TestBattery ol::after {
+  content: ""; position: absolute; left: calc(100% + var(--u) * 3.2); top: 50%; translate: 0 -50%; width: calc(var(--u) * 4); height: calc(var(--u) * 9.6);
+  border-radius: calc(var(--u) * 2); background: var(--color-border-divider);
+}
+.P_TestBattery li { flex: 1; border-radius: calc(var(--u) * 3.2); background: var(--color-bg-disabled); transition: background-color var(--motion-duration-close) var(--motion-easing-out); }
+.P_TestBattery .is-current { background: var(--test-battery-current); }
+.P_TestBattery .is-right { background: var(--color-brand-leaf); }
+.P_TestBattery .is-wrong { background: var(--test-battery-wrong); }
+
+.P_TestAnswers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * var(--space-m)) calc(var(--u) * var(--space-xl)); }
+.P_TestAnswers button {
+  position: relative; min-height: calc(var(--u) * 54); padding: calc(var(--u) * var(--space-xl)) calc(var(--u) * 44) calc(var(--u) * var(--space-xl)) calc(var(--u) * var(--space-3xl)); border-radius: calc(var(--px) * var(--radius-pill));
+  font-weight: var(--font-weight-medium); line-height: calc(var(--u) * 22); text-align: left; color: var(--color-text-primary); background: var(--color-bg-surface);
+  box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) color-mix(in srgb, var(--color-text-primary) 8%, transparent), inset 0 0 0 calc(var(--u) * 2) var(--ring, transparent);
+  transition: box-shadow var(--motion-duration-feedback) var(--motion-easing-out), background-color var(--motion-duration-feedback) var(--motion-easing-out), opacity var(--motion-duration-feedback) var(--motion-easing-out);
+}
+.P_TestAnswers button[aria-disabled] { cursor: default; }
+.P_TestAnswers button[aria-disabled]:not(.is-chosen, .is-right) { opacity: .55; }
+.P_TestAnswers .is-chosen { --ring: var(--color-border-active); }
+.P_TestAnswers .is-right { --ring: var(--color-brand-leaf); }
+.P_TestAnswers .is-wrong { --ring: var(--color-feedback-error); }
+.P_TestAnswers :is(.is-right, .is-wrong)::after { position: absolute; right: calc(var(--u) * var(--space-2xl)); top: 50%; translate: 0 -50%; font-weight: var(--font-weight-bold); }
+.P_TestAnswers .is-right::after { content: "✓" / ""; color: var(--color-text-positive); }
+.P_TestAnswers .is-wrong::after { content: "✕" / ""; color: var(--color-text-error); }
+
+.P_TestFeedback { scroll-margin-bottom: calc(var(--px) * var(--space-6xl)); display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * var(--space-3xl)); padding: calc(var(--u) * var(--space-xl)) calc(var(--u) * var(--space-2xl)); border-radius: calc(var(--u) * var(--radius-inner)); background: var(--color-bg-positive); }
+.P_TestFeedback.is-bad { background: var(--color-bg-error); }
+.P_TestFeedback__text { font-size: calc(var(--u) * var(--font-size-small)); line-height: 1.4; color: var(--color-text-primary); }
+.P_TestFeedback__text b { display: block; font-weight: var(--font-weight-bold); }
+.P_TestFeedback mark {
+  color: inherit; font-weight: var(--font-weight-semibold);
+  background: linear-gradient(color-mix(in srgb, var(--color-text-primary) 14%, transparent) 0 0) no-repeat 0 0 / 0% 100%; border-radius: calc(var(--u) * 4);
+  transition: background-size var(--motion-duration-close) var(--motion-easing-travel);
+}
+.P_TestFeedback mark.is-on { background-size: 100% 100%; }
+
+/* ---------- Результат ---------- */
+.P_TestResult { height: calc(var(--u) * 380); color: var(--color-text-inverse); }
+.P_TestResult__text { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: calc(var(--u) * 360); margin: calc(var(--u) * var(--pad)); }
+.P_TestResult__score { margin-top: calc(var(--u) * 19); font-size: calc(var(--u) * var(--test-score-size)); font-weight: var(--font-weight-bold); line-height: 1.275; }
+.P_TestResult__score span { display: inline-block; }
+.P_TestResult__note { margin-top: calc(var(--u) * 19); font-size: calc(var(--u) * var(--font-size-small)); line-height: 1.4; }
+.P_TestResult__actions { display: flex; gap: calc(var(--u) * var(--space-s)); margin-top: calc(var(--u) * 19); }
+
+/* ---------- Ниже экранов ---------- */
+.P_TestStory { display: flex; flex-direction: column; gap: var(--gap); }
+.P_TestStory > h2 img { width: calc(var(--u) * 595); height: auto; }
+.P_TestStory + .O_Check { margin-top: calc(var(--gap) - var(--body-gap)); }
+.P_Test .O_Check { gap: var(--gap); }
+.P_Test .O_Check__title img { width: calc(var(--u) * 355); }
+
+@media (hover: hover) and (pointer: fine) {
+  .P_TestAnswers button:not([aria-disabled]):hover { background: var(--color-bg-field); }
+}
+
+@media (max-width: 1419.98px) {
+  .P_Test { --title: .92; --gap: calc(var(--u) * 22); }
+  .P_TestStory > h2 img { width: calc(var(--u) * 547.4); }
+  .P_Test .O_Check__title img { width: calc(var(--u) * 326.6); }
+}
+@media (max-width: 768px) {
+  .P_Test { --title: .85; --gap: calc(var(--u) * 19); }
+  .P_TestStart, .P_TestResult { --pad: 28; }
+  .P_TestStart { height: calc(var(--u) * 579.8); }
+  .P_TestStart__text, .P_TestResult__text { margin-top: calc(var(--u) * var(--space-5xl)); }
+  .P_TestCard { width: 100%; padding: calc(var(--u) * 26); }
+  .P_TestCard h2 { font-size: calc(var(--u) * var(--test-title-size-medium)); }
+  .P_TestAnswers { grid-template-columns: minmax(0, calc(var(--u) * 304)); gap: calc(var(--u) * var(--space-xl)); }
+  .P_TestResult { height: calc(var(--u) * 532); }
+  .P_TestResult__score { font-size: calc(var(--u) * var(--test-score-size-medium)); }
+  .P_TestStory > h2 img { width: calc(var(--u) * 505.8); }
+  .P_Test .O_Check__title img { width: calc(var(--u) * 301.8); }
+  .P_TestResult .A_Button { padding: 0 calc(var(--u) * var(--space-2xl)); }
+}
+@media (max-width: 640px) {
+  .P_Test { --title: .65; --gap: calc(var(--u) * var(--space-l)); }
+  .P_TestStart, .P_TestResult { --pad: 20; }
+  .P_TestStart { height: calc(var(--u) * 566.2); }
+  .P_TestStart__text, .P_TestResult__text { width: calc(var(--u) * 303); margin-top: calc(var(--u) * var(--space-3xl)); }
+  .P_Test .A_Text { font-size: calc(var(--u) * var(--font-size-body)); }
+  .P_TestQuestion { padding: calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-2xl)); }
+  .P_TestCard { padding: calc(var(--u) * 19); }
+  .P_TestCard h2 { font-size: calc(var(--u) * var(--test-title-size-compact)); }
+  .P_TestCard__head { flex-direction: column; align-items: flex-start; gap: calc(var(--u) * var(--space-m)); }
+  .P_TestAnswers { grid-template-columns: minmax(0, 1fr); }
+  .P_TestFeedback { flex-direction: column; align-items: flex-start; gap: calc(var(--u) * var(--space-xl)); }
+  .P_TestResult { height: calc(var(--u) * 486); }
+  .P_TestResult__score { font-size: calc(var(--u) * var(--test-score-size-compact)); }
+  .P_TestResult .A_Button { padding: 0 calc(var(--u) * var(--space-xl)); }
+  .P_TestStory > h2 img { width: calc(var(--u) * 289.3); }
+  .P_Test .O_Check__title img { width: calc(var(--u) * 230.8); }
+}

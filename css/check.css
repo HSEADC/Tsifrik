@@ -1,0 +1,64 @@
+/* ---------- O · Проверь себя ----------
+   Самостоятельный блок: главная и статьи. Нужны только tokens.css и style.css. */
+.O_Check { display: flex; flex-direction: column; gap: calc(var(--u) * var(--space-3xl)); }
+.O_Check__title img { width: calc(var(--u) * 426); height: auto; }
+.O_Check__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * var(--space-m)); }
+.O_Check__card {
+  position: relative; isolation: isolate; display: block; overflow: hidden; height: calc(var(--u) * 260); border-radius: calc(var(--u) * var(--radius-card));
+  background: color-mix(in srgb, var(--color-bg-surface) 40%, transparent); box-shadow: 0 0 calc(var(--u) * 5.7) color-mix(in srgb, var(--color-text-primary) 10%, transparent);
+}
+.O_Check__card > :not(.A_Hero) { position: absolute; left: calc(var(--u) * var(--space-3xl)); }
+.O_Check__card .A_Hero { z-index: -1; left: auto; right: calc(var(--u) * var(--right)); translate: 50% -50%; }
+.O_Check__card--zoya { --kind: var(--teaser-kind); --from: var(--panel-pink-from); --to: var(--panel-pink-to); }
+.O_Check__card--hesha { --kind: var(--color-text-positive); --from: var(--panel-green-from); --to: var(--panel-green-to); }
+.O_Check__card--senya { --kind: var(--color-text-info); --from: var(--panel-sky-soft-from); --to: var(--panel-sky-soft-to); }
+.O_Check__card--zoya .A_Hero { right: auto; left: calc(var(--u) * 277); --y: 115.4; --w: 305.4; --rot: -9.1deg; translate: -50% -50%; }
+.O_Check__card--hesha .A_Hero { --right: 57.5; --y: 130; --w: 270.9; }
+.O_Check__card--senya .A_Hero { right: auto; left: calc(var(--u) * 275.7); --y: 125.8; --w: 278.4; --rot: -45.8deg; translate: -50% -50%; }
+.O_Check__card .A_Hero span { display: block; }
+.O_Check__tag {
+  top: calc(var(--u) * var(--space-3xl)); padding: calc(var(--u) * var(--space-xs)) calc(var(--u) * var(--space-xl)); border-radius: calc(var(--px) * var(--radius-pill));
+  font-size: calc(var(--u) * var(--font-size-label)); font-weight: var(--font-weight-medium); line-height: calc(var(--u) * 17); background: var(--color-bg-control);
+}
+.O_Check__kind { top: calc(var(--u) * 65.4); font-size: calc(var(--u) * var(--font-size-caption)); font-weight: var(--font-weight-medium); line-height: calc(var(--u) * 18); color: var(--kind); }
+.O_Check__name { top: calc(var(--u) * 89.4); margin-left: calc(var(--u) * 1.5); }
+.O_Check__name img { width: calc(var(--u) * 141); height: auto; }
+.O_Check__card--hesha .O_Check__name img { width: calc(var(--u) * 105); }
+.O_Check__card--senya .O_Check__name { top: calc(var(--u) * 93.9); }
+.O_Check__button { bottom: calc(var(--u) * var(--space-3xl)); background: linear-gradient(var(--from), var(--to)); }
+
+/* две карточки: «другие тесты» на страницах тестов */
+.O_Check--pair .O_Check__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640.02px) {
+  .O_Check--pair .O_Check__button { background: linear-gradient(var(--button-primary-bg-from), var(--button-primary-bg-to)); }
+  .O_Check--pair .O_Check__card .A_Hero { left: auto; right: calc(var(--u) * var(--right)); translate: 50% -50%; }
+  .O_Check--pair .O_Check__card--hesha .A_Hero { --right: 61.6; --y: 155; --w: 262.1; --rot: -11.3deg; }
+  .O_Check--pair .O_Check__card--senya .A_Hero { --right: 67.4; --y: 154.9; --w: 231; --rot: 26.1deg; }
+  .O_Check--pair .O_Check__card--senya { --kind: var(--teaser-kind); }
+  .O_Check--pair .O_Check__card--zoya .A_Hero { --right: 114.2; }
+}
+
+.O_Check__card .A_Hero__gesture { transition: transform var(--motion-duration-peek) var(--motion-easing-enter); }
+.O_Check__card:focus-visible .A_Hero__gesture { transform: translateY(calc(var(--px) * -6)); }
+.O_Check__card:active { transform: scale(.98); transition-duration: var(--motion-duration-tap); }
+@media (hover: hover) and (pointer: fine) {
+  .O_Check__card:hover .A_Hero__gesture { transform: translateY(calc(var(--px) * -6)); }
+  .O_Check__card:active { transform: scale(.98); }
+}
+@media (max-width: 1419.98px) {
+  .O_Check { gap: calc(var(--u) * var(--space-2xl)); }
+  .O_Check__title img { width: calc(var(--u) * 391.9); }
+}
+@media (max-width: 768px) {
+  .O_Check__title img { width: calc(var(--u) * 362.1); }
+  .O_Check__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .O_Check--pair .O_Check__list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .O_Check { gap: calc(var(--u) * var(--space-l)); }
+  .O_Check__title img { width: calc(var(--u) * 276.9); }
+  .O_Check .O_Check__list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .O_Check__card .A_Hero__gesture, .O_Check__card:active { transform: none !important; }
+}

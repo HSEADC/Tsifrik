@@ -1,0 +1,220 @@
+/* ==========================================================================
+   цифрик · главная
+   Координаты --x и --y — центр иллюстрации в пикселях макета своей ширины.
+   Сцены: P_HomeHero, P_HomeFresh со стопкой P_HomeStack, P_HomeHow, P_HomeLetter
+   ========================================================================== */
+
+/* ---------- Первый экран ---------- */
+.P_HomeHero { height: calc(var(--u) * 600); }
+.P_HomeHero__title { position: absolute; left: calc(var(--u) * 295.2); top: calc(var(--u) * 155.7); }
+.P_HomeHero__title .A_Logo { width: calc(var(--u) * 609.6); color: var(--color-text-inverse); }
+.P_HomeHero__lead {
+  position: absolute; left: 50%; top: calc(var(--u) * 310.3); width: calc(var(--u) * 314); translate: -50% 0;
+  font-size: calc(var(--u) * var(--home-lead-size)); line-height: 1.35; text-align: center; color: var(--color-text-inverse);
+}
+.P_HomeHero__actions { position: absolute; left: 0; top: calc(var(--u) * 396.3); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * var(--space-m)); width: 100%; }
+.P_HomeHero__actions a { height: calc(var(--u) * 44); }
+
+.P_HomeHero__cloud { --x: 935.8; --y: 597; --w: 1272; --rot: 2.2deg; --c: var(--cloud-home); opacity: .55; }
+.P_HomeHero__hesha { --x: 1120.6; --y: 106.8; --w: 348.2; --rot: -19.3deg; }
+.P_HomeHero__zoya { --x: 102.5; --y: 456.5; --w: 484; --rot: -7.8deg; }
+.P_HomeHero__cursor { --x: 54.4; --y: 50.5; --w: 153.8; --rot: 30.4deg; }
+.P_HomeHero__chat { --x: 221.3; --y: 545.3; --w: 156.1; --rot: -19deg; }
+.P_HomeHero__lock { --x: 1134.3; --y: 525; --w: 214.3; --rot: 16deg; }
+.P_HomeHero__chat-small { --x: 970.3; --y: 567; --w: 113.9; --rot: 155.2deg; --flip: -1; }
+.P_HomeHero__battery { --x: 1038.5; --y: 569; --w: 97.1; --rot: -165.1deg; --flip: -1; }
+.P_HomeHero__heart { --x: 320.1; --y: 544.1; --w: 77; --rot: 16.4deg; }
+.P_HomeHero__bulb { --x: 148; --y: 74.7; --w: 67.1; --rot: -34.8deg; }
+.P_HomeHero__globe { --x: 53.9; --y: 166.4; --w: 56; --rot: -3deg; }
+
+/* ---------- Метка ---------- */
+.P_HomeTag {
+  display: inline-flex; align-items: center; height: calc(var(--u) * 34); padding: 0 calc(var(--u) * var(--space-xl)); border-radius: calc(var(--px) * var(--radius-pill));
+  font-size: calc(var(--u) * var(--font-size-caption)); font-weight: var(--font-weight-medium); line-height: 1; white-space: nowrap; color: var(--color-text-primary); background: var(--color-bg-surface);
+}
+.P_HomeTag--grey { background: var(--color-bg-control); }
+
+/* ---------- Свежие статьи ---------- */
+.P_HomeFresh { height: calc(var(--u) * 480); }
+.P_HomeFresh__text { position: absolute; left: calc(var(--u) * 56); top: calc(var(--u) * 64); width: calc(var(--u) * 340); }
+.P_HomeFresh h2 { margin-top: calc(var(--u) * var(--space-2xl)); }
+.P_HomeFresh h2 img { width: calc(var(--u) * 210); height: auto; }
+.P_HomeFresh .A_Text { margin-top: calc(var(--u) * var(--space-2xl)); color: var(--color-text-secondary); }
+.P_HomeFresh__nav .A_Button--quiet { background: var(--color-bg-control); }
+.P_HomeFresh__nav { display: flex; gap: calc(var(--u) * var(--space-m)); margin-top: calc(var(--u) * var(--space-2xl)); }
+
+/* стопка: передняя карточка в центре --x --y, соседи смещены и повёрнуты */
+.P_HomeStack { --x: 878.7; --y: 285.5; position: absolute; left: calc(var(--px) * var(--x)); top: calc(var(--px) * var(--y)); width: 0; height: 0; touch-action: pan-y; }
+.P_HomeCard {
+  position: absolute; left: calc(var(--u) * -160); top: calc(var(--u) * -150); width: calc(var(--u) * 320); height: calc(var(--u) * 300); border-radius: calc(var(--u) * var(--radius-card));
+  transform: translate(calc(var(--u) * var(--dx)), calc(var(--u) * var(--dy))) rotate(var(--turn)); touch-action: pan-y; user-select: none;
+}
+.P_HomeCard[data-pos="0"] { --dx: 0; --dy: 0; --turn: 2deg; z-index: 3; cursor: grab; }
+.P_HomeCard[data-pos="1"] { --dx: 53; --dy: -64; --turn: -3deg; z-index: 2; }
+.P_HomeCard[data-pos="2"] { --dx: 100.1; --dy: -113; --turn: -6deg; z-index: 1; }
+.P_HomeCard.is-dragged { cursor: grabbing; }
+.P_HomeCard__icon { position: absolute; left: calc(var(--u) * 24); top: calc(var(--u) * 24); width: calc(var(--u) * 56); height: calc(var(--u) * 56); }
+.P_HomeCard .P_HomeTag { position: absolute; right: calc(var(--u) * 24); top: calc(var(--u) * 36); }
+.P_HomeCard__title { position: absolute; left: calc(var(--u) * 24); top: calc(var(--u) * 100); width: calc(var(--u) * 200); font-size: calc(var(--u) * var(--font-size-title-l)); font-weight: var(--font-weight-bold); line-height: 1.2; color: var(--color-text-primary); }
+.P_HomeCard__title img { width: calc(var(--u) * 250.3); height: auto; margin-top: calc(var(--u) * 7); }
+.P_HomeCard .A_Button { position: absolute; left: calc(var(--u) * 25); top: calc(var(--u) * 218.8); }
+.P_HomeCard .A_Hero__gesture { transition: transform var(--motion-duration-peek) var(--motion-easing-enter); }
+.P_HomeCard--who .A_Hero { --x: 244.9; --y: 249.4; --w: 260.5; }
+.P_HomeCard--password .A_Hero { --x: 225; --y: 200.9; --w: 245.9; }
+.P_HomeCard--fake .A_Hero { --x: 275.7; --y: 227.9; --w: 225.2; --rot: -1.9deg; }
+
+/* ---------- Как устроен цифрик ---------- */
+.P_HomeHow { height: calc(var(--u) * 440); }
+.P_HomeHow h2 { position: absolute; left: calc(var(--u) * 59); top: calc(var(--u) * 51); }
+.P_HomeHow h2 img { width: calc(var(--u) * 390); height: auto; }
+.P_HomeHow__steps { position: absolute; left: calc(var(--u) * 56); top: calc(var(--u) * 170); display: flex; gap: calc(var(--u) * var(--space-m)); }
+.P_HomeStep { width: calc(var(--u) * 354.7); height: calc(var(--u) * 196); padding: calc(var(--u) * var(--space-4xl)); border-radius: calc(var(--u) * var(--radius-card)); color: var(--color-text-primary); background: var(--color-bg-surface); }
+.P_HomeStep__head { display: flex; align-items: center; gap: calc(var(--u) * var(--space-m)); }
+.P_HomeStep__head img { width: calc(var(--u) * 48); height: calc(var(--u) * 48); }
+.P_HomeStep__head img + img { width: auto; height: calc(var(--u) * 35); }
+.P_HomeStep h3 { margin-top: calc(var(--u) * var(--space-m)); font-size: calc(var(--u) * var(--font-size-title-m)); font-weight: var(--font-weight-bold); line-height: 1.2; }
+.P_HomeStep h3 + p { margin-top: calc(var(--u) * var(--space-m)); font-size: calc(var(--u) * var(--font-size-small)); line-height: 1.4; white-space: nowrap; color: var(--color-text-secondary); }
+
+/* ---------- Письмо раз в месяц ---------- */
+.P_HomeLetter { --bg: linear-gradient(var(--panel-yellow-warm-from), var(--panel-yellow-warm-to)); height: calc(var(--u) * 380); padding: calc(var(--u) * 56); }
+.P_HomeLetter h2 img { width: calc(var(--u) * 345); height: auto; }
+.P_HomeLetter > .A_Text { margin-top: calc(var(--u) * var(--space-2xl)); color: var(--color-text-secondary); }
+.P_HomeLetter__form { width: calc(var(--u) * 454); margin-top: calc(var(--u) * var(--space-2xl)); }
+.P_HomeLetter__field {
+  display: flex; height: calc(var(--u) * 56); padding: calc(var(--u) * 2); border: calc(var(--u) * 2) solid transparent; border-radius: calc(var(--px) * var(--radius-pill));
+  background: var(--color-bg-surface); transition: border-color var(--motion-duration-focus) var(--motion-easing-out);
+}
+.P_HomeLetter__field:has(input:focus) { border-color: var(--color-border-active); }
+.P_HomeLetter__field:has(input[aria-invalid="true"]) { border-color: var(--color-feedback-error); }
+.P_HomeLetter input { flex: 1; min-width: 0; padding: 0 calc(var(--u) * var(--space-xl)); font-size: calc(var(--u) * var(--font-size-small)); }
+.P_HomeLetter input:focus { outline: none; }
+.P_HomeLetter input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.P_HomeLetter__status { min-height: calc(var(--u) * 18); margin-top: calc(var(--u) * var(--space-xs)); padding-left: calc(var(--u) * var(--space-2xl)); font-size: calc(var(--u) * var(--font-size-caption)); font-weight: var(--font-weight-medium); line-height: 1.275; color: var(--color-text-primary); }
+.P_HomeLetter .A_Cloud { --x: 1056.2; --y: 371.3; --w: 606; --rot: 2.2deg; --c: var(--cloud-letter); z-index: -1; }
+.P_HomeLetter .A_Hero { --x: 983.7; --y: 248.3; --w: 477.2; --rot: 7.2deg; z-index: -1; }
+
+/* ---------- Наведение ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .P_HomeFresh__nav .A_Button--quiet:hover { background: var(--color-bg-disabled); }
+  .P_HomeCard[data-pos="0"]:hover .A_Hero__gesture { transform: translateY(calc(var(--px) * -6)); }
+}
+.P_HomeCard:focus-within .A_Hero__gesture { transform: translateY(calc(var(--px) * -6)); }
+
+/* ---------- 1024 ---------- */
+@media (max-width: 1419.98px) {
+  .P_HomeHero__title { left: calc(var(--u) * 167.2); top: calc(var(--u) * 156.7); }
+  .P_HomeHero__lead { top: calc(var(--u) * 311.3); font-size: calc(var(--u) * var(--font-size-title-m)); }
+  .P_HomeHero__actions { top: calc(var(--u) * 395.3); }
+  .P_HomeHero__cloud { --x: 736.2; --y: 654.6; --w: 1000; }
+  .P_HomeHero__hesha { --x: 881.5; --y: 84; --w: 274; }
+  .P_HomeHero__zoya { --x: 80.6; --y: 515.6; --w: 380.8; }
+  .P_HomeHero__cursor { --x: 42.8; --y: 39.7; --w: 121; }
+  .P_HomeHero__chat { --x: 174.1; --y: 568.3; --w: 122.8; }
+  .P_HomeHero__lock { --x: 892.3; --y: 542.5; --w: 168.6; }
+  .P_HomeHero__chat-small { --x: 763.3; --y: 575.2; --w: 89.6; }
+  .P_HomeHero__battery { --x: 816.9; --y: 582.3; --w: 76.4; }
+  .P_HomeHero__heart { --x: 251.8; --y: 550.3; --w: 60.6; }
+  .P_HomeHero__bulb { --x: 116.4; --y: 58.7; --w: 52.8; }
+  .P_HomeHero__globe { --x: 42.4; --y: 130.9; --w: 44.1; }
+
+  .P_HomeStack { --x: 622.7; }
+
+  .P_HomeHow h2 { left: calc(var(--u) * 46.4); }
+  .P_HomeHow__steps { left: calc(var(--u) * 44); gap: calc(var(--u) * 25); }
+  .P_HomeStep { width: calc(var(--u) * 274); }
+
+  .P_HomeLetter .A_Cloud { --x: 800.2; }
+  .P_HomeLetter .A_Hero { --x: 727.7; }
+}
+
+/* ---------- 768 ---------- */
+@media (max-width: 768px) {
+  .P_HomeHero { height: calc(var(--u) * 525); }
+  .P_HomeHero__title { left: calc(var(--u) * 92.9); top: calc(var(--u) * 137); }
+  .P_HomeHero__title .A_Logo { width: calc(var(--u) * 518.1); }
+  .P_HomeHero__lead { top: calc(var(--u) * 267); font-size: calc(var(--u) * var(--font-size-title-s)); }
+  .P_HomeHero__actions { top: calc(var(--u) * 340); }
+  .P_HomeHero__actions .A_Button { padding: 0 calc(var(--u) * var(--space-2xl)); }
+  .P_HomeHero__cloud { --x: 549; --y: 523.3; --w: 746; }
+  .P_HomeHero__hesha { --x: 642.8; --y: 363.7; --w: 250.7; }
+  .P_HomeHero__zoya { --x: 81.4; --y: 389.3; --w: 260; }
+  .P_HomeHero__cursor { --x: 25.3; --y: 495.6; --w: 110.7; }
+  .P_HomeHero__chat { --x: 132.6; --y: 453; --w: 112.4; }
+  .P_HomeHero__lock { --x: 641.2; --y: 473.9; --w: 154.3; }
+  .P_HomeHero__chat-small { --x: 558; --y: 485.4; --w: 82; }
+  .P_HomeHero__battery { --x: 594.8; --y: 467.9; --w: 69.9; }
+  .P_HomeHero__heart { --x: 186.1; --y: 492; --w: 55.4; }
+  .P_HomeHero__bulb { --x: 88.6; --y: 53.8; --w: 48.3; }
+  .P_HomeHero__globe { --x: 31.8; --y: 119.8; --w: 40.3; }
+
+  .P_HomeFresh { height: calc(var(--u) * 770.7); }
+  .P_HomeFresh__text { left: calc(var(--u) * 32); top: calc(var(--u) * 32); }
+  .P_HomeFresh h2 img { width: calc(var(--u) * 189); }
+  .P_HomeStack { --x: 306.7; --y: 594.2; }
+
+  .P_HomeHow { height: auto; padding: calc(var(--u) * var(--space-5xl)) calc(var(--u) * var(--space-4xl)); }
+  .P_HomeHow h2, .P_HomeHow__steps { position: static; }
+  .P_HomeHow h2 img { width: calc(var(--u) * 331.5); }
+  .P_HomeHow__steps { flex-direction: column; gap: calc(var(--u) * var(--space-2xl)); margin-top: calc(var(--u) * var(--space-2xl)); }
+  .P_HomeStep { width: calc(var(--u) * 354.7); }
+
+  .P_HomeLetter { height: calc(var(--u) * 487.7); padding: calc(var(--u) * var(--space-5xl)) calc(var(--u) * var(--space-4xl)); }
+  .P_HomeLetter h2 img { width: calc(var(--u) * 293.3); }
+  .P_HomeLetter .A_Button { padding: 0 calc(var(--u) * var(--space-2xl)); }
+  .P_HomeLetter .A_Cloud { --x: 620.6; --y: 439.7; --w: 254; }
+  .P_HomeLetter .A_Hero { --x: 578.4; --y: 385.9; --w: 260; }
+}
+
+/* ---------- 375 ---------- */
+@media (max-width: 640px) {
+  .P_HomeHero { height: calc(var(--u) * 582); }
+  .P_HomeHero__title { left: calc(var(--u) * 24.4); top: calc(var(--u) * 218.4); }
+  .P_HomeHero__title .A_Logo { width: calc(var(--u) * 302.1); }
+  .P_HomeHero__lead { top: calc(var(--u) * 297.3); width: calc(var(--u) * 303); font-size: calc(var(--u) * var(--font-size-body)); }
+  .P_HomeHero__actions { left: calc(var(--u) * 25.3); top: calc(var(--u) * 441.3); flex-direction: column-reverse; align-items: flex-start; width: auto; }
+  .P_HomeHero__actions .A_Button { padding: 0 calc(var(--u) * var(--space-xl)); }
+  .P_HomeHero__cloud { --x: 467.9; --y: 519.9; --w: 636; --rot: 3.1deg; }
+  .P_HomeHero__hesha { --x: 246; --y: 441.3; --w: 191.5; }
+  .P_HomeHero__zoya { --x: 62; --y: 114.5; --w: 200; }
+  .P_HomeHero__cursor { --x: 19.8; --y: 377.8; --w: 84.6; }
+  .P_HomeHero__lock { --x: 279; --y: 110.8; --w: 117.9; }
+  .P_HomeHero__chat-small { --x: 305.6; --y: 555.2; --w: 62.6; --rot: -154.3deg; }
+  .P_HomeHero__battery { --x: 326.5; --y: 347; --w: 53.4; }
+  .P_HomeHero__heart { --x: 28.3; --y: 569.9; --w: 68.1; }
+  .P_HomeHero__chat, .P_HomeHero__bulb, .P_HomeHero__globe { display: none; }
+  .P_HomeHero [data-float="wide"] { animation: none; }
+
+  .P_HomeFresh { height: calc(var(--u) * 544.3); }
+  .P_HomeFresh__text { left: calc(var(--u) * 17.6); top: calc(var(--u) * 17.6); width: calc(var(--u) * 267); }
+  .P_HomeFresh h2 { margin-top: calc(var(--u) * 17.6); }
+  .P_HomeFresh h2 img { width: calc(var(--u) * 129.4); }
+  .P_HomeFresh .A_Text { margin-top: calc(var(--u) * 17.6); font-size: calc(var(--u) * var(--font-size-label)); }
+  .P_HomeFresh__nav { gap: calc(var(--u) * var(--space-s)); margin-top: calc(var(--u) * 17.6); }
+  .P_HomeFresh__nav .A_Button { width: calc(var(--u) * 42.2); height: calc(var(--u) * 42.2); font-size: calc(var(--u) * var(--font-size-control)); }
+  .P_HomeTag { height: calc(var(--u) * 30); padding: 0 calc(var(--u) * var(--space-l)); font-size: calc(var(--u) * var(--font-size-note)); }
+
+  /* карточки уменьшены целиком, подписи на них остаются читаемыми */
+  .P_HomeStack { --u: calc(var(--px) * 2 / 3); --x: 120.7; --y: 430.4; }
+  .P_HomeCard .P_HomeTag { right: calc(var(--px) * 13); top: calc(var(--px) * 23); height: calc(var(--px) * 26); padding: 0 calc(var(--px) * var(--space-s)); font-size: calc(var(--px) * var(--font-size-note)); }
+  .P_HomeCard .A_Button { left: calc(var(--px) * 16.7); top: calc(var(--px) * 146); height: calc(var(--px) * 34); padding: 0 calc(var(--px) * var(--space-xl)); font-size: calc(var(--px) * var(--font-size-note)); }
+  .P_HomeCard .A_Button::after { content: ""; position: absolute; inset: calc(var(--px) * -6); }
+
+  .P_HomeHow { padding: calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-2xl)); }
+  .P_HomeHow h2 img { width: calc(var(--u) * 253.5); }
+  .P_HomeHow__steps { gap: calc(var(--u) * var(--space-xl)); margin-top: calc(var(--u) * var(--space-xl)); }
+  .P_HomeStep { width: auto; }
+
+  .P_HomeLetter { height: calc(var(--u) * 463.3); padding: calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-2xl)); }
+  .P_HomeLetter h2 img { width: calc(var(--u) * 224.3); }
+  .P_HomeLetter > .A_Text { font-size: calc(var(--u) * var(--font-size-body)); line-height: 1.4; }
+  .P_HomeLetter__form { width: auto; }
+  .P_HomeLetter input { padding: 0 calc(var(--u) * var(--space-2xs)); }
+  .P_HomeLetter .A_Button { padding: 0 calc(var(--u) * var(--space-s)); }
+  .P_HomeLetter__status { padding-left: calc(var(--u) * var(--space-s)); }
+  .P_HomeLetter .A_Cloud { --x: 291.2; --y: 426.4; --w: 196; }
+  .P_HomeLetter .A_Hero { --x: 277; --y: 385; --w: 200; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .P_HomeCard .A_Hero__gesture { transform: none !important; }
+}

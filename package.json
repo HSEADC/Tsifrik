@@ -1,0 +1,12 @@
+{
+  "name": "tsifrik",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.0.0"
+  }
+}

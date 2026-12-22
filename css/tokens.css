@@ -1,0 +1,333 @@
+/**
+ * Файл собран из tokens/*.json командой npm run tokens. Руками не править.
+ */
+
+:root {
+  --neutral-0: #ffffff;
+  --neutral-25: #f9f9f9;
+  --neutral-50: #f7f7f9;
+  --neutral-75: #f6f6f9;
+  --neutral-100: #f0f0f5;
+  --neutral-125: #edf2f7;
+  --neutral-150: #e6e6ee;
+  --neutral-300: #c9cad6;
+  --neutral-500: #9a9ab0;
+  --neutral-700: #4a4a63;
+  --neutral-800: #33334d;
+  --neutral-900: #1b1b2f;
+  --blue-50: #e6edf9;
+  --blue-75: #dcebff;
+  --blue-100: #f0f5fa;
+  --blue-200: #8dbdf6;
+  --blue-250: #a0c9f8;
+  --blue-300: #5ca6f5;
+  --blue-500: #2b87ef;
+  --blue-600: #1f74d6;
+  --blue-700: #1a62b8;
+  --sky-50: #ebf5ff;
+  --sky-75: #ecfaff;
+  --sky-100: #d6f3ff;
+  --sky-150: #e0f6ff;
+  --sky-200: #c1edff;
+  --sky-250: #aae6fe;
+  --sky-300: #9fe3ff;
+  --sky-350: #8cdeff;
+  --sky-400: #7cd9fe;
+  --sky-450: #46c7f9;
+  --sky-475: #2fb9ff;
+  --sky-500: #00b5ff;
+  --sky-700: #0a84c8;
+  --sky-900: #0c1934;
+  --violet-75: #f2f2fa;
+  --violet-100: #dccdff;
+  --violet-150: #d1bcff;
+  --violet-200: #ceb8ff;
+  --violet-250: #c9b2ff;
+  --violet-275: #be9fff;
+  --violet-300: #b796ff;
+  --violet-350: #ba9efa;
+  --violet-400: #b99aff;
+  --violet-450: #a278ff;
+  --violet-500: #986aff;
+  --violet-700: #6b3fd9;
+  --pink-50: #ffe9fa;
+  --pink-75: #ffe4ff;
+  --pink-100: #ffe3ff;
+  --pink-150: #fbc6f4;
+  --pink-200: #ffc3ff;
+  --pink-300: #f9a8ee;
+  --pink-350: #f091e0;
+  --pink-400: #f27be0;
+  --pink-450: #e981d9;
+  --pink-600: #e040cc;
+  --pink-700: #b3209f;
+  --pink-900: #35142d;
+  --green-50: #e2ffdb;
+  --green-100: #cdfbc4;
+  --green-150: #d3fccc;
+  --green-200: #b6f7ad;
+  --green-300: #9df88d;
+  --green-350: #8ff381;
+  --green-400: #7bdf6c;
+  --green-600: #3fbf35;
+  --green-700: #2e9a26;
+  --green-900: #102d14;
+  --yellow-100: #fefdc9;
+  --yellow-150: #fff3b8;
+  --yellow-200: #fefdc5;
+  --yellow-300: #fdfb7f;
+  --yellow-350: #ffeb87;
+  --yellow-400: #ffe560;
+  --orange-500: #ff7a00;
+  --red-50: #ffe3e8;
+  --red-400: #ff4d6a;
+  --red-500: #e5484d;
+  --red-600: #e0344f;
+  --dimension-4: 4;
+  --dimension-6: 6;
+  --dimension-8: 8;
+  --dimension-10: 10;
+  --dimension-11: 11;
+  --dimension-12: 12;
+  --dimension-13: 13;
+  --dimension-14: 14;
+  --dimension-15: 15;
+  --dimension-16: 16;
+  --dimension-17: 17;
+  --dimension-18: 18;
+  --dimension-20: 20;
+  --dimension-21: 21;
+  --dimension-22: 22;
+  --dimension-23: 23;
+  --dimension-24: 24;
+  --dimension-26: 26;
+  --dimension-28: 28;
+  --dimension-30: 30;
+  --dimension-32: 32;
+  --dimension-36: 36;
+  --dimension-40: 40;
+  --dimension-50: 50;
+  --dimension-52: 52;
+  --dimension-60: 60;
+  --dimension-68: 68;
+  --dimension-999: 999;
+  --typeface-onest: "Onest", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --time-90: 90ms;
+  --time-140: 140ms;
+  --time-150: 150ms;
+  --time-160: 160ms;
+  --time-180: 180ms;
+  --time-200: 200ms;
+  --time-240: 240ms;
+  --time-260: 260ms;
+  --time-320: 320ms;
+  --time-360: 360ms;
+  --time-420: 420ms;
+  --curve-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curve-exit: cubic-bezier(0.4, 0, 1, 1);
+  --curve-travel: cubic-bezier(0.45, 0, 0.2, 1);
+  --curve-out: cubic-bezier(0, 0, 0.58, 1);
+  --color-text-primary: var(--neutral-900); /** Основной текст и логотип */
+  --color-text-secondary: var(--neutral-700); /** Пояснения */
+  --color-text-muted: var(--neutral-500); /** Подписи и неактивный текст */
+  --color-text-inverse: var(--neutral-0); /** Текст на цветном фоне */
+  --color-text-accent: var(--sky-500); /** Буквы образца на светло-голубом */
+  --color-text-error: var(--red-600); /** Текст ошибки */
+  --color-text-positive: var(--green-700); /** Зелёный текст на светлом */
+  --color-text-info: var(--sky-700); /** Голубой текст на светлом */
+  --color-text-violet: var(--violet-700); /** Фиолетовый текст на светлом */
+  --color-bg-page: var(--neutral-25); /** Фон страницы */
+  --color-bg-surface: var(--neutral-0); /** Карточки, шапка, окна */
+  --color-bg-subtle: var(--neutral-75); /** Вложенные плашки */
+  --color-bg-field: var(--neutral-50); /** Поле ввода */
+  --color-bg-control: var(--neutral-100); /** Спокойные кнопки и теги */
+  --color-bg-disabled: var(--neutral-150); /** Неактивные элементы */
+  --color-bg-info: var(--sky-50); /** Служебные плашки на телефоне */
+  --color-bg-positive: var(--green-50); /** Пример «можно» */
+  --color-bg-negative: var(--pink-50); /** Пример «нельзя» */
+  --color-bg-error: var(--red-50); /** Плашка ошибки */
+  --color-border-focus: var(--neutral-900); /** Рамка фокуса */
+  --color-border-active: var(--blue-500); /** Поле в фокусе */
+  --color-border-divider: var(--neutral-300); /** Разделитель */
+  --color-action-primary: var(--blue-500); /** Главное действие */
+  --color-action-primary-end: var(--blue-300); /** Конец градиента главного действия */
+  --color-action-primary-hover: var(--blue-600); /** Наведение */
+  --color-action-primary-active: var(--blue-700); /** Нажатие */
+  --color-feedback-error: var(--red-400); /** Состояние ошибки */
+  --color-feedback-strike: var(--red-500); /** Перечёркивание антипримеров */
+  --color-guide: var(--sky-500); /** Направляющие схем */
+  --color-brand-sky: var(--sky-500);
+  --color-brand-blue: var(--blue-500);
+  --color-brand-violet: var(--violet-500);
+  --color-brand-pink: var(--pink-200);
+  --color-brand-yellow: var(--yellow-300);
+  --color-brand-green: var(--green-300);
+  --color-brand-magenta: var(--pink-600);
+  --color-brand-leaf: var(--green-600);
+  --space-3xs: var(--dimension-4);
+  --space-2xs: var(--dimension-6);
+  --space-xs: var(--dimension-8);
+  --space-s: var(--dimension-10);
+  --space-m: var(--dimension-12);
+  --space-l: var(--dimension-14);
+  --space-xl: var(--dimension-16);
+  --space-2xl: var(--dimension-20);
+  --space-3xl: var(--dimension-24);
+  --space-4xl: var(--dimension-28);
+  --space-5xl: var(--dimension-32);
+  --space-6xl: var(--dimension-40);
+  --space-7xl: var(--dimension-50);
+  --radius-card: var(--dimension-28); /** Все плашки и карточки */
+  --radius-pill: var(--dimension-999); /** Капсулы и круги */
+  --radius-inner: var(--dimension-20); /** Вложенные плашки */
+  --radius-cell: var(--dimension-16); /** Мелкие плашки */
+  --radius-field: var(--dimension-15); /** Поле в окне */
+  --radius-hero: var(--dimension-40); /** Обложка */
+  --radius-aside: var(--dimension-32); /** Оглавление */
+  --radius-menu: var(--dimension-36); /** Меню сайта */
+  --font-size-micro: var(--dimension-11);
+  --font-size-note: var(--dimension-12);
+  --font-size-label: var(--dimension-13);
+  --font-size-caption: var(--dimension-14);
+  --font-size-small: var(--dimension-15);
+  --font-size-control: var(--dimension-16);
+  --font-size-body: var(--dimension-17);
+  --font-size-subtitle: var(--dimension-18);
+  --font-size-title-s: var(--dimension-20);
+  --font-size-title-m: var(--dimension-22);
+  --font-size-title-l: var(--dimension-26);
+  --font-size-display: var(--dimension-32);
+  --font-weight-regular: var(--weight-regular);
+  --font-weight-medium: var(--weight-medium);
+  --font-weight-semibold: var(--weight-semibold);
+  --font-weight-bold: var(--weight-bold);
+  --font-family-base: var(--typeface-onest);
+  --motion-duration-tap: var(--time-90); /** Сжатие кнопки */
+  --motion-duration-focus: var(--time-140); /** Обводка поля */
+  --motion-duration-exit: var(--time-150); /** Уход элемента */
+  --motion-duration-feedback: var(--time-160); /** Цвет, обводка, возврат */
+  --motion-duration-close: var(--time-180); /** Закрытие, подложка меню */
+  --motion-duration-lift: var(--time-200); /** Подъём карточки */
+  --motion-duration-open: var(--time-240); /** Раскрытие панели */
+  --motion-duration-peek: var(--time-260); /** Герой выглядывает */
+  --motion-duration-enter: var(--time-320); /** Вход блока */
+  --motion-duration-pop: var(--time-360); /** Появление значка */
+  --motion-duration-travel: var(--time-420); /** Путь предмета */
+  --motion-easing-enter: var(--curve-enter);
+  --motion-easing-exit: var(--curve-exit);
+  --motion-easing-travel: var(--curve-travel);
+  --motion-easing-out: var(--curve-out);
+  --button-secondary-bg-active: var(--blue-50);
+  --button-quiet-bg: var(--neutral-125);
+  --dialog-field-bg: var(--blue-100);
+  --dialog-title-size: var(--dimension-30);
+  --dialog-title-size-compact: var(--dimension-23);
+  --mission-size-compact: var(--dimension-21);
+  --panel-sky-bright-from: var(--sky-500);
+  --panel-sky-bright-to: var(--sky-350);
+  --panel-pink-soft-from: var(--pink-200);
+  --panel-pink-soft-to: var(--pink-75);
+  --panel-yellow-soft-from: var(--yellow-300);
+  --panel-yellow-soft-to: var(--yellow-200);
+  --panel-sky-from: var(--sky-500);
+  --panel-sky-to: var(--sky-300);
+  --panel-sky-soft-from: var(--sky-500);
+  --panel-sky-soft-to: var(--sky-400);
+  --panel-sky-pale-from: var(--sky-100);
+  --panel-sky-pale-to: var(--sky-75);
+  --panel-sky-sign-from: var(--sky-300);
+  --panel-sky-sign-to: var(--sky-500);
+  --panel-blue-from: var(--blue-500);
+  --panel-blue-to: var(--blue-200);
+  --panel-blue-soft-from: var(--blue-500);
+  --panel-blue-soft-to: var(--blue-250);
+  --panel-violet-from: var(--violet-500);
+  --panel-violet-to: var(--violet-300);
+  --panel-violet-deep-from: var(--violet-500);
+  --panel-violet-deep-to: var(--violet-250);
+  --panel-violet-pale-from: var(--violet-500);
+  --panel-violet-pale-to: var(--violet-150);
+  --panel-violet-game-from: var(--violet-400);
+  --panel-violet-game-to: var(--violet-500);
+  --panel-pink-from: var(--pink-400);
+  --panel-pink-to: var(--pink-300);
+  --panel-pink-pale-from: var(--pink-200);
+  --panel-pink-pale-to: var(--pink-100);
+  --panel-green-from: var(--green-400);
+  --panel-green-to: var(--green-350);
+  --panel-green-pale-from: var(--green-300);
+  --panel-green-pale-to: var(--green-100);
+  --panel-green-soft-from: var(--green-300);
+  --panel-green-soft-to: var(--green-150);
+  --panel-yellow-from: var(--yellow-400);
+  --panel-yellow-to: var(--yellow-150);
+  --panel-yellow-pale-from: var(--yellow-300);
+  --panel-yellow-pale-to: var(--yellow-100);
+  --panel-night-from: var(--neutral-900);
+  --panel-night-to: var(--neutral-800);
+  --panel-footer-from: var(--blue-500);
+  --panel-footer-to: var(--sky-475);
+  --panel-cover-from: var(--sky-500);
+  --panel-cover-to: var(--sky-350);
+  --panel-yellow-warm-from: var(--yellow-400);
+  --panel-yellow-warm-to: var(--yellow-350);
+  --panel-violet-test-from: var(--violet-500);
+  --panel-violet-test-to: var(--violet-400);
+  --cloud-cover: var(--sky-450);
+  --cloud-mission: var(--violet-275);
+  --cloud-sky: var(--sky-200);
+  --cloud-pink: var(--pink-450);
+  --cloud-zoya: var(--pink-150);
+  --cloud-hesha: var(--green-200);
+  --cloud-senya: var(--sky-250);
+  --cloud-game: var(--violet-200);
+  --cloud-idea: var(--violet-100);
+  --cloud-home: var(--sky-300);
+  --cloud-letter: var(--yellow-150);
+  --cloud-article: var(--pink-350);
+  --cloud-cover-violet: var(--violet-250);
+  --cloud-cover-green: var(--green-400);
+  --cloud-test-violet: var(--violet-450);
+  --cloud-test-blue: var(--blue-500);
+  --cloud-test-pink: var(--pink-150);
+  --grid-column-violet: var(--violet-350);
+  --grid-bg: var(--violet-75);
+  --teaser-kind: var(--pink-700);
+  --badge-bg: var(--pink-400);
+  --logo-wrong: var(--orange-500);
+  --logo-pale: var(--neutral-0);
+  --ghost-bg: var(--blue-75);
+  --swatch-mist: var(--sky-150);
+  --home-lead-size: var(--dimension-23);
+  --test-battery-current: var(--green-300);
+  --test-battery-wrong: var(--pink-700);
+  --test-title-size: var(--dimension-32);
+  --test-title-size-medium: var(--dimension-28);
+  --test-title-size-compact: var(--dimension-24);
+  --test-score-size: var(--dimension-68);
+  --test-score-size-medium: var(--dimension-60);
+  --test-score-size-compact: var(--dimension-52);
+  --eye-hesha: var(--green-900);
+  --eye-zoya: var(--pink-900);
+  --eye-senya: var(--sky-900);
+  --article-chat-note: var(--pink-450);
+  --article-fake-note: var(--sky-475);
+  --article-fake-marker: var(--yellow-400);
+  --button-primary-text: var(--color-text-inverse);
+  --button-primary-bg-from: var(--color-action-primary);
+  --button-primary-bg-to: var(--color-action-primary-end);
+  --button-primary-bg-hover-from: var(--color-action-primary-hover);
+  --button-primary-bg-hover-to: var(--color-action-primary);
+  --button-primary-bg-active-from: var(--color-action-primary-active);
+  --button-primary-bg-active-to: var(--color-action-primary-hover);
+  --button-secondary-text: var(--color-text-primary);
+  --button-secondary-bg: var(--color-bg-surface);
+  --button-secondary-bg-hover: var(--color-bg-control);
+  --button-quiet-bg-hover: var(--color-bg-control);
+  --button-disabled-bg: var(--color-bg-disabled);
+  --button-disabled-text: var(--color-text-muted);
+}

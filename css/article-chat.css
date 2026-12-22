@@ -1,0 +1,101 @@
+/* цифрик · статья «кто пишет тебе в личку?»: обложка, ответ в чате, баннер теста.
+   Общие стили — css/article.css. Координаты из макета, на каждой ширине свои. */
+
+/* мягкая тень, чтобы Зоя не сливалась с розовой плашкой */
+:is(.P_ArticleCover, .P_ArticleReply, .P_ArticleTest) .A_Hero img {
+  filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 5) color-mix(in srgb, var(--theme-text) 19%, transparent));
+}
+
+.P_ArticleLead { max-width: calc(var(--u) * 504); }
+
+/* ---------- Обложка ---------- */
+.P_ArticleCover, .P_ArticleTest { color: var(--color-text-inverse); }
+.P_ArticleCover__text { top: calc(var(--u) * 95.8); width: calc(var(--u) * 560); }
+.P_ArticleCover__text .A_Text { width: calc(var(--u) * 460); }
+.P_ArticleCover h1 img { width: calc(var(--u) * 539); }
+.P_ArticleCover__hero { --x: 1120.9; --y: 285.2; --w: 542.2; --rot: 0deg; }
+.P_ArticleCover .is-2 { --x: 61.4; --y: 425.4; }
+.P_ArticleCover .is-5 { --x: 1004; --y: 466; }
+.P_ArticleCover .is-6 { --x: 1142.7; --y: 420.6; }
+.P_ArticleCover .is-7 { --x: 1089.5; --y: 474.5; }
+.P_ArticleCover .is-8 { --x: 1192; --y: 375; }
+
+/* ---------- Что ответишь? ---------- */
+.P_ArticleReply__chat { width: 100%; padding: calc(var(--u) * var(--space-2xl)); border-radius: calc(var(--u) * var(--radius-card)); background: var(--color-bg-surface); }
+.P_ArticleReply__from { position: relative; display: flex; flex-direction: column; gap: calc(var(--u) * 2); padding-left: calc(var(--u) * 46); }
+.P_ArticleReply__from::before { content: ""; position: absolute; left: 0; top: 0; width: calc(var(--u) * 36); height: calc(var(--u) * 36); border-radius: 50%; background: var(--color-border-divider); }
+.P_ArticleReply__from b { font-size: calc(var(--u) * var(--font-size-small)); line-height: calc(var(--u) * 19); }
+.P_ArticleReply__from small { font-size: calc(var(--u) * var(--font-size-note)); line-height: calc(var(--u) * 15); color: var(--color-text-muted); }
+.P_ArticleReply__message {
+  width: calc(var(--u) * 456); max-width: 100%; margin-top: calc(var(--u) * var(--space-s)); padding: calc(var(--u) * var(--space-m)) calc(var(--u) * 18); border-radius: calc(var(--u) * 22);
+  font-size: calc(var(--u) * var(--font-size-control)); line-height: calc(var(--u) * 22); background: var(--color-bg-control);
+}
+.P_ArticleReply mark {
+  color: inherit; border-radius: calc(var(--u) * 4); background: linear-gradient(var(--color-brand-yellow) 0 0) no-repeat 0 0 / 0% 100%;
+  transition: background-size var(--motion-duration-close) var(--motion-easing-travel);
+}
+.P_ArticleReply mark.is-on { background-size: 100% 100%; }
+.P_ArticleReply__actions { display: flex; flex-wrap: wrap; gap: calc(var(--u) * var(--space-s)); }
+.P_ArticleReply__actions .A_Button { box-shadow: inset 0 0 0 calc(var(--u) * 3) var(--ring, transparent); }
+.P_ArticleReply__actions .is-right { --ring: var(--color-brand-leaf); }
+.P_ArticleReply__actions .is-wrong { --ring: var(--color-feedback-error); }
+.P_ArticleReply__actions .is-right::after { content: " ✓" / ""; white-space: pre; }
+.P_ArticleReply__actions .is-wrong::after { content: " ✕" / ""; white-space: pre; }
+.P_ArticleReply__note { display: flex; align-items: center; gap: calc(var(--u) * var(--space-m)); }
+.P_ArticleReply__note .P_ArticleTag { flex-shrink: 1; min-width: 0; width: auto; border-radius: calc(var(--u) * 18); font-size: calc(var(--u) * var(--font-size-small)); line-height: calc(var(--u) * 19); white-space: normal; }
+
+/* ---------- Тест ---------- */
+.P_ArticleTest { padding-top: calc(var(--u) * 13.3); }
+.P_ArticleTest .A_Hero { --x: 594.7; --y: 155.5; --w: 386.4; --rot: -18.1deg; }
+.P_ArticleTest .P_ArticleTitle { margin: calc(var(--u) * 21) 0; }
+
+@media (max-width: 1419.98px) {
+  .P_ArticleCover__text { left: 50%; }
+  .P_ArticleCover__hero { --x: 881.8; --y: 343.1; --w: 426.6; }
+  .P_ArticleCover .is-2 { --x: 48.3; --y: 437.3; }
+  .P_ArticleCover .is-5 { --x: 789.9; --y: 478.2; }
+  .P_ArticleCover .is-6 { --x: 899; --y: 441.7; }
+  .P_ArticleCover .is-7 { --x: 857.1; --y: 480.9; }
+  .P_ArticleCover .is-8 { --x: 937.6; --y: 379.2; }
+}
+@media (max-width: 768px) {
+  .P_ArticleCover { height: calc(var(--u) * 546.8); }
+  .P_ArticleCover__text { top: calc(var(--u) * var(--space-5xl)); }
+  .P_ArticleCover h1 img { width: calc(var(--u) * 458.1); }
+  .P_ArticleCover__cloud--left, .P_ArticleCover__cloud--right { --y: 568.8; }
+  .P_ArticleCover__hero { --x: 639; --y: 429.8; --w: 260; }
+  .P_ArticleCover .is-1 { --y: 493.8; }
+  .P_ArticleCover .is-2 { --x: 32.7; --y: 512.1; }
+  .P_ArticleCover .is-3 { --y: 499; }
+  .P_ArticleCover .is-4 { --y: 506.2; }
+  .P_ArticleCover .is-5 { --x: 589; --y: 493.8; }
+  .P_ArticleCover .is-6 { --x: 672.8; --y: 480.9; }
+  .P_ArticleCover .is-7 { --x: 637.7; --y: 513.4; }
+  .P_ArticleCover .is-8 { --x: 685.4; --y: 520.6; }
+  .P_ArticleTest .A_Hero { --x: 441.7; --y: 193.2; --w: 286.9; }
+}
+@media (max-width: 640px) {
+  .P_ArticleLead { max-width: none; }
+  .P_ArticleCover { height: calc(var(--u) * 589.1); }
+  .P_ArticleCover__text { left: calc(var(--u) * var(--space-2xl)); top: calc(var(--u) * 42); width: calc(var(--u) * 303); }
+  .P_ArticleCover__text .A_Text { width: 100%; }
+  .P_ArticleCover h1 img { width: calc(var(--u) * 317); max-width: none; }
+  .P_ArticleCover__cloud--left { --x: -5.3; --y: 545.8; --w: 344.6; }
+  .P_ArticleCover__cloud--right { --x: 309; --y: 594.5; --w: 656.7; }
+  .P_ArticleCover__hero { --x: 166.7; --y: 451.5; --w: 302.3; --rot: -18.8deg; }
+  .P_ArticleCover .is-1 { --x: 23; --y: 499.2; --w: 62.7; --rot: 0deg; }
+  .P_ArticleCover .is-2 { --x: 288.2; --y: 69; --w: 81.4; --rot: 17deg; }
+  .P_ArticleCover .is-3 { --x: 62; --y: 521.2; --w: 42.3; --rot: -15deg; }
+  .P_ArticleCover .is-4 { --x: 311.9; --y: 485.3; --w: 62.5; --rot: -21deg; }
+  .P_ArticleCover .is-5 { --x: 4.4; --y: 564.6; --w: 121.3; }
+  .P_ArticleCover .is-6 { --x: 335.7; --y: 564.6; --w: 81.4; --rot: -17deg; }
+  .P_ArticleCover .is-7 { --x: 295; --y: 20; --w: 42.3; --rot: 15deg; }
+  .P_ArticleCover .is-8 { --x: 246.9; --y: 548.2; --w: 62.5; --rot: 21deg; }
+  .P_ArticleReply .P_ArticleTitle { --title: .765; }
+  .P_ArticleReply__actions, .P_ArticleReply__note { flex-direction: column; align-items: flex-start; }
+  .P_ArticleTest { height: calc(var(--u) * 360.4); padding-top: calc(var(--u) * 13.3); }
+  .P_ArticleTest .P_ArticleTitle { --title: .65; margin: calc(var(--u) * 13) 0; }
+  .P_ArticleTest .A_Cloud { --y: 323.5; }
+  .P_ArticleTest .A_Hero { --x: 223; --y: 234.4; --w: 200; }
+  .P_ArticleTest .A_Button { padding: 0 calc(var(--u) * var(--space-xl)); }
+}

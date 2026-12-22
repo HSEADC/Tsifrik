@@ -1,0 +1,95 @@
+/* цифрик · тест «Кто тебе пишет?»
+   Только то, что отличает этот тест: место Зои и облака, акценты в разборе,
+   раскладка карточки истории. Общие стили — css/test.css. Координаты из макета. */
+.P_Test--who :is(.P_TestStart, .P_TestResult) { --c: var(--cloud-test-violet); }
+.P_Test--who .P_TestStart .A_Cloud { --x: 1031.3; --y: 414; --w: 626.1; --rot: 2.2deg; }
+.P_Test--who .P_TestStart .A_Hero { --x: 771.1; --y: 316; --w: 856.2; z-index: -1; }
+.P_Test--who .P_TestResult .A_Cloud { --x: 1013.4; --y: 401.3; --w: 521; --rot: 2.2deg; }
+.P_Test--who .P_TestResult .A_Hero { --x: 935.3; --y: 190; --w: 552.6; z-index: -1; }
+.P_Test--who .P_TestResult .P_TestTag { color: var(--teaser-kind); }
+
+/* ---------- Акценты в разборе ----------
+   is-ring обводит слово, is-line подчёркивает; без класса — общая подсветка */
+.P_Test--who .P_TestFeedback mark.is-ring {
+  display: inline-block; padding: 0 calc(var(--u) * var(--space-2xs)); border-radius: calc(var(--u) * var(--space-xs)); background: none;
+  box-shadow: inset 0 0 0 calc(var(--u) * 2) currentColor; clip-path: inset(0 100% 0 0); transition: clip-path var(--motion-duration-close) var(--motion-easing-travel);
+}
+.P_Test--who .P_TestFeedback mark.is-ring.is-on { clip-path: inset(0); }
+.P_Test--who .P_TestFeedback mark.is-line {
+  background: linear-gradient(currentColor 0 0) no-repeat 0 100% / 0% calc(var(--u) * 2); border-radius: 0;
+  transition-duration: var(--motion-duration-lift);
+}
+.P_Test--who .P_TestFeedback mark.is-line.is-on { background-size: 100% calc(var(--u) * 2); }
+
+/* ---------- История по теме ---------- */
+.P_Test--who .O_Story__cloud--right { --x: 1021; --y: 449; --w: 555.2; --rot: 134.7deg; }
+.P_Test--who .O_Story__cloud--left { --x: 201.2; --y: 477.2; --w: 547.7; --rot: 45.3deg; }
+.P_Test--who .O_Story__hero { --x: 1124.4; --y: 246.9; --w: 460; --rot: 7deg; }
+.P_Test--who .O_Story__icon--2 { --x: 83.5; --y: 345.2; }
+.P_Test--who .O_Story__icon--5 { --x: 1007.5; --y: 407.2; --rot: 0deg; }
+.P_Test--who .O_Story__icon--6 { --x: 1137.4; --y: 367.9; }
+.P_Test--who .O_Story__icon--7 { --x: 1093; --y: 415.7; }
+.P_Test--who .O_Story__icon--8 { --x: 1195.5; --y: 316.2; --rot: 21deg; }
+.P_Test--who .O_Story__body { top: calc(var(--u) * 38.3); gap: calc(var(--u) * var(--space-xl)); }
+.P_Test--who .O_Story__title img { width: calc(var(--u) * 539); }
+.P_Test--who .O_Story__button { bottom: calc(var(--u) * 38.2); }
+
+@media (max-width: 1419.98px) {
+  .P_Test--who .P_TestStart .A_Cloud { --x: 775.3; }
+  .P_Test--who .P_TestResult .A_Cloud { --x: 757.4; }
+  .P_Test--who .P_TestResult .A_Hero { --x: 679.3; }
+  .P_Test--who .O_Story__cloud--right { --x: 765; }
+  .P_Test--who .O_Story__hero { --x: 868.4; }
+  .P_Test--who .O_Story__icon--5 { --x: 751.5; }
+  .P_Test--who .O_Story__icon--6 { --x: 881.4; }
+  .P_Test--who .O_Story__icon--7 { --x: 837; }
+  .P_Test--who .O_Story__icon--8 { --x: 939.5; }
+}
+@media (max-width: 768px) {
+  .P_Test--who .P_TestStart .A_Cloud { --x: 606; --y: 531.8; --w: 260; }
+  .P_Test--who .P_TestStart .A_Hero { --x: 452.4; --y: 462.8; --w: 260; }
+  .P_Test--who .P_TestResult .A_Cloud { --x: 595; --y: 488.2; --w: 260; }
+  .P_Test--who .P_TestResult .A_Hero { --x: 548.7; --y: 415; --w: 260; }
+  .P_Test--who .P_TestStart .A_Button { padding: 0 calc(var(--u) * var(--space-2xl)); }
+  .P_Test--who .O_Story { height: calc(var(--u) * 598.8); }
+  .P_Test--who .O_Story__title img { width: calc(var(--u) * 458.1); }
+  .P_Test--who .O_Story__cloud--right { --x: 459.5; --y: 620.7; --w: 260; }
+  .P_Test--who .O_Story__cloud--left { --x: 137; --y: 620.7; --w: 260; }
+  .P_Test--who .O_Story__hero { --x: 622.1; --y: 496.7; --w: 260; }
+  .P_Test--who .O_Story__icon--1 { --x: 117; --y: 545.8; --w: 82.1; }
+  .P_Test--who .O_Story__icon--2 { --x: 45.7; --y: 564.1; --w: 106.6; }
+  .P_Test--who .O_Story__icon--3 { --x: 68; --y: 551; --w: 55.4; }
+  .P_Test--who .O_Story__icon--4 { --x: 16; --y: 558.1; --w: 40.3; }
+  .P_Test--who .O_Story__icon--5 { --x: 591.1; --y: 545.8; --w: 82.1; }
+  .P_Test--who .O_Story__icon--6 { --x: 669.7; --y: 532.9; --w: 106.6; }
+  .P_Test--who .O_Story__icon--7 { --x: 639.7; --y: 565.3; --w: 55.4; }
+  .P_Test--who .O_Story__icon--8 { --x: 685.4; --y: 572.5; --w: 40.3; }
+  .P_Test--who .O_Story__body { left: 50%; top: calc(var(--u) * var(--space-5xl)); translate: -50% 0; width: calc(var(--u) * 648); align-items: center; text-align: center; }
+  .P_Test--who .O_Story__button { left: 50%; top: calc(var(--u) * 308.8); bottom: auto; translate: -50% 0; }
+}
+@media (max-width: 640px) {
+  .P_Test--who .P_TestStart .A_Cloud { --x: 261; --y: 418.2; --w: 200; }
+  .P_Test--who .P_TestStart .A_Hero { --x: 174; --y: 361.2; --w: 200; }
+  .P_Test--who .P_TestStart__text { position: static; gap: calc(var(--u) * var(--space-l)); margin-top: calc(var(--u) * 42); }
+  .P_Test--who .P_TestStart .A_Button { position: absolute; left: calc(var(--u) * var(--space-2xl)); top: calc(var(--u) * 482.2); padding: 0 calc(var(--u) * var(--space-xl)); }
+  .P_Test--who .P_TestResult .A_Cloud { --x: 289.3; --y: 452.2; --w: 200; }
+  .P_Test--who .P_TestResult .A_Hero { --x: 267.3; --y: 396; --w: 200; }
+  .P_Test--who :is(.P_TestStart, .P_TestCard) .A_Text { font-size: calc(var(--u) * var(--font-size-body)); }
+  .P_Test--who .O_Story { height: calc(var(--u) * 626.3); }
+  .P_Test--who .O_Story__title img { width: calc(var(--u) * 241.2); }
+  .P_Test--who .O_Story__cloud--right { --x: 154.9; --y: 643.2; --w: 200; }
+  .P_Test--who .O_Story__cloud--left { --x: 44.1; --y: 643.2; --w: 200; }
+  .P_Test--who .O_Story__hero { --x: 280; --y: 547.8; --w: 200; z-index: 0 !important; }
+  .P_Test--who .O_Story__icon:is(.O_Story__icon--4, .O_Story__icon--6, .O_Story__icon--8) { display: block; }
+  .P_Test--who .O_Story__icon--1 { --x: 57; --y: 582.9; --w: 62.7; }
+  .P_Test--who .O_Story__icon--2 { --x: 17.3; --y: 599.8; --w: 81.4; }
+  .P_Test--who .O_Story__icon--3 { --x: 34.9; --y: 586.9; --w: 42.3; }
+  .P_Test--who .O_Story__icon--4 { --x: 12.2; --y: 592.4; --w: 30.8; }
+  .P_Test--who .O_Story__icon--5 { --x: 288; --y: 582.9; --w: 62.7; }
+  .P_Test--who .O_Story__icon--6 { --x: 330; --y: 576; --w: 81.4; }
+  .P_Test--who .O_Story__icon--7 { --x: 309.4; --y: 597.9; --w: 42.3; }
+  .P_Test--who .O_Story__icon--8 { --x: 328.8; --y: 603.4; --w: 30.8; }
+  .P_Test--who .O_Story__body { left: calc(var(--u) * var(--space-2xl)); top: calc(var(--u) * var(--space-3xl)); translate: none; width: calc(var(--u) * 303); }
+  .P_Test--who .O_Story__tags { align-self: flex-start; }
+  .P_Test--who .O_Story__button { left: 50%; top: calc(var(--u) * 384.3); }
+}

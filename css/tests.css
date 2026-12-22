@@ -1,0 +1,16 @@
+/* цифрик · тесты: каталог
+   Карточки — общий блок O_Check (css/check.css), здесь только отличия страницы. */
+.P_TestsList .O_Check__card { background: var(--color-bg-surface); }
+.P_TestsList .O_Check__card:focus-visible .A_Hero__gesture { transform: translateY(calc(var(--px) * -5)); }
+@media (hover: hover) and (pointer: fine) {
+  .P_TestsList .O_Check__card:hover .A_Hero__gesture { transform: translateY(calc(var(--px) * -5)); }
+}
+@media (max-width: 1419.98px) {
+  .P_TestsList { gap: calc(var(--u) * 22); }
+}
+@media (max-width: 768px) {
+  .P_TestsList { gap: calc(var(--u) * 19); }
+}
+@media (max-width: 640px) {
+  .P_TestsList { gap: calc(var(--u) * var(--space-l)); }
+}

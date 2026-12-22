@@ -1,0 +1,300 @@
+/* ==========================================================================
+   цифрик · о нас
+   Порядок: обложка → миссия → как мы учим → для взрослых → команда
+            → для кого → вопросы → Алинка и Каринка → адаптивы → движение
+   Размеры из Figma пишутся как calc(var(--u) * N), всё остальное — токены.
+   --x, --y, --w, --rot — центр, ширина и поворот рисунка внутри плашки.
+   ========================================================================== */
+
+/* между разделами страницы 40, в стайлгайде 32 */
+
+.A_Tag--soft { background: var(--color-bg-control); }
+.P_AboutSection { --title-gap: 24; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * var(--title-gap)); scroll-margin-top: calc(var(--px) * 120); }
+.P_AboutSection > ul { width: 100%; }
+
+/* ---------- Обложка ---------- */
+.P_AboutCover { height: calc(var(--u) * 560); --text-x: 56; }
+.P_AboutCover .A_Cloud { --c: var(--cloud-cover-violet); }
+.P_AboutCover__tag, .P_AboutCover__title, .P_AboutCover__button { position: absolute; left: calc(var(--u) * var(--text-x)); }
+.P_AboutCover__tag { top: calc(var(--u) * 56); color: var(--color-text-violet); }
+.P_AboutCover__title { top: calc(var(--u) * 114); }
+.P_AboutCover__title img { width: calc(var(--u) * 487.5); height: auto; }
+.P_AboutCover__button { top: calc(var(--u) * 312.8); }
+.P_AboutCover .A_Cloud { --x: 875.8; --y: 597.5; --w: 888.1; --rot: 2.2deg; }
+.P_AboutCover .is-zoya { --x: 73.7; --y: 485.7; --w: 478.5; --rot: -15.7deg; }
+.P_AboutCover .is-senya { --x: 1097.4; --y: 241.6; --w: 472.1; --rot: -54.6deg; }
+.P_AboutCover .is-hesha { --x: 690.7; --y: 433.3; --w: 401.7; --rot: -9.3deg; }
+.P_AboutCover .is-chat { --x: 374.3; --y: 526.2; --w: 114; --rot: -42.8deg; }
+.P_AboutCover .is-lock { --x: 250.4; --y: 517.7; --w: 148; --rot: -25.8deg; }
+.P_AboutCover .is-heart { --x: 313.9; --y: 541.4; --w: 77; --rot: -57.8deg; }
+.P_AboutCover .is-cursor { --x: 138.5; --y: 541.5; --w: 56; --rot: -63.8deg; }
+.P_AboutCover .is-lock-low { --x: 1153; --y: 509.9; --w: 114; --rot: -29.2deg; }
+.P_AboutCover .is-lock-top { --x: 1117.9; --y: 22.1; --w: 114; --rot: -29.2deg; }
+.P_AboutCover .is-pin { --x: 1026.4; --y: 521; --w: 148; --rot: -12.2deg; }
+.P_AboutCover .is-battery-low { --x: 1082.5; --y: 559; --w: 77; --rot: -44.2deg; }
+.P_AboutCover .is-battery-top { --x: 1177.4; --y: 36.4; --w: 77; --rot: -44.2deg; }
+.P_AboutCover .is-bulb { --x: 941.4; --y: 515.4; --w: 56; --rot: -50.2deg; }
+.P_AboutTeam__card:nth-child(1) .A_Hero { --x: 650.7; --y: 111.7; --w: 571.8; --rot: -29.4deg; }
+.P_AboutTeam__card:nth-child(2) .A_Hero { --x: 882.7; --y: 90.6; --w: 443.5; --rot: 9.3deg; }
+.P_AboutTeam__card:nth-child(3) .A_Hero { --x: 626.8; --y: 158; --w: 500.5; --rot: -16deg; }
+
+/* ---------- Миссия ---------- */
+.P_AboutMission { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * var(--space-xl)); padding: calc(var(--u) * 56); }
+.P_AboutMission h2 img { width: calc(var(--u) * 775); height: auto; }
+.P_AboutMission .A_Text { width: calc(var(--u) * 514); color: var(--color-text-secondary); }
+
+/* ---------- Как мы учим ---------- */
+.P_AboutValues { display: grid; grid-template-columns: repeat(6, calc(var(--u) * 191.9)); padding: calc(var(--u) * 5.5) 0 calc(var(--u) * 5.5) calc(var(--u) * 5.9); }
+.P_AboutValues__card { width: calc(var(--u) * 214); height: calc(var(--u) * 230); padding: calc(var(--u) * var(--space-3xl)) 0 0 calc(var(--u) * var(--space-3xl)); rotate: var(--tilt); background: var(--color-bg-page); }
+.P_AboutValues__card:nth-child(1) { --tilt: 3deg; }
+.P_AboutValues__card:nth-child(2) { --tilt: -2deg; }
+.P_AboutValues__card:nth-child(3) { --tilt: 1deg; }
+.P_AboutValues__card:nth-child(4) { --tilt: -3deg; }
+.P_AboutValues__card:nth-child(5) { --tilt: 2deg; }
+.P_AboutValues__card:nth-child(6) { --tilt: -1deg; }
+.P_AboutValues__card img, .P_AboutAudience__card img { width: calc(var(--u) * 56); height: calc(var(--u) * 56); }
+.P_AboutValues__card h3 { width: calc(var(--u) * 146); margin-top: calc(var(--u) * var(--space-s)); font-size: calc(var(--u) * var(--font-size-title-s)); font-weight: var(--font-weight-bold); line-height: 1.2; }
+.P_AboutValues__card p { width: calc(var(--u) * 132); margin-top: calc(var(--u) * var(--space-s)); font-size: calc(var(--u) * var(--font-size-small)); line-height: 1.4; color: var(--color-text-secondary); }
+
+/* ---------- Для взрослых ---------- */
+.P_AboutAdults {
+  display: grid; grid-template-columns: calc(var(--u) * 408) auto; align-content: center; justify-content: space-between; justify-items: start; row-gap: calc(var(--u) * 18);
+  min-height: calc(var(--u) * 360); padding: calc(var(--u) * var(--space-xl)) calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-xl)) calc(var(--u) * 56);
+}
+.P_AboutAdults h2 img { width: calc(var(--u) * 336); height: auto; }
+.P_AboutAdults__text { font-size: calc(var(--u) * var(--font-size-subtitle)); line-height: 1.4; color: var(--color-text-secondary); }
+.P_AboutAdults__button { position: relative; }
+.P_AboutAdults__button::after {
+  content: "→"; position: absolute; right: calc(var(--u) * var(--space-2xs)); opacity: 0;
+  transition: transform var(--motion-duration-feedback) var(--motion-easing-out), opacity var(--motion-duration-feedback) var(--motion-easing-out);
+}
+.P_AboutAdults__button:focus-visible::after { opacity: 1; transform: translateX(calc(var(--px) * 3 * -1)); }
+.P_AboutTips {
+  --bg: linear-gradient(var(--panel-yellow-from), var(--panel-yellow-warm-to));
+  grid-column: 2; grid-row: 1 / span 4; align-self: center; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * var(--space-m));
+  width: calc(var(--u) * 468); min-height: calc(var(--u) * 312); padding: calc(var(--u) * var(--space-3xl));
+}
+.P_AboutTips h3 img { width: calc(var(--u) * 336); height: auto; }
+.P_AboutTips ul { display: grid; gap: calc(var(--u) * var(--space-m)); }
+.P_AboutTips li {
+  display: flex; align-items: center; gap: calc(var(--u) * var(--space-m)); min-height: calc(var(--u) * 52); padding: calc(var(--u) * var(--space-2xs)) calc(var(--u) * var(--space-m)); border-radius: calc(var(--u) * var(--radius-cell));
+  font-size: calc(var(--u) * var(--font-size-control)); line-height: 1.3; background: color-mix(in srgb, var(--color-bg-surface) 88%, transparent);
+}
+.P_AboutTips li img { flex: none; width: calc(var(--u) * 34); height: calc(var(--u) * 34); }
+
+/* ---------- Команда ---------- */
+.P_AboutTeam__title { outline-offset: calc(var(--px) * 8); border-radius: calc(var(--u) * var(--radius-cell)); }
+.P_AboutTeam__title:focus:not(:focus-visible) { outline: none; }
+.P_AboutTeam__title img { width: calc(var(--u) * 714); height: auto; }
+.P_AboutTeam { display: grid; gap: calc(var(--u) * var(--space-m)); }
+.P_AboutTeam__card { height: calc(var(--u) * 181); color: var(--color-text-inverse); }
+.P_AboutTeam__text { position: relative; padding: calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-4xl)); }
+.P_AboutTeam__text h3 img { width: auto; height: calc(var(--u) * 33); }
+.P_AboutTeam__text p { margin-top: calc(var(--u) * var(--space-xs)); font-size: calc(var(--u) * var(--font-size-small)); font-weight: var(--font-weight-medium); line-height: 1.275; }
+.P_AboutTeam__actions { display: flex; gap: calc(var(--u) * var(--space-xs)); margin-top: calc(var(--u) * var(--space-xs)); }
+
+/* ---------- Для кого ---------- */
+.P_AboutAudience { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * var(--space-m)); }
+.P_AboutAudience__card { min-height: calc(var(--u) * 204); padding: calc(var(--u) * var(--space-4xl)); background: var(--color-bg-page); }
+.P_AboutAudience__card h3 { margin-top: calc(var(--u) * var(--space-m)); font-size: calc(var(--u) * var(--font-size-title-m)); font-weight: var(--font-weight-bold); line-height: 1.2; }
+.P_AboutAudience__card p { max-width: calc(var(--u) * 336); margin-top: calc(var(--u) * var(--space-m)); font-size: calc(var(--u) * var(--font-size-small)); line-height: 1.4; color: var(--color-text-secondary); }
+
+/* ---------- Частые вопросы ---------- */
+.P_AboutFaq { display: grid; grid-template-columns: calc(var(--u) * 324) 1fr; align-items: start; gap: calc(var(--u) * var(--space-m)); scroll-margin-top: calc(var(--px) * 120); }
+.P_AboutFaq__cover { height: calc(var(--u) * 420); }
+.P_AboutFaq__cover h2 { position: absolute; left: calc(var(--u) * 28); top: calc(var(--u) * 30); }
+.P_AboutFaq__cover h2 img { width: calc(var(--u) * 246); height: auto; }
+.P_AboutFaq__cover .A_Hero { --x: 172; --y: 311.6; --w: 469.2; --rot: -8deg; }
+.P_AboutFaq__cover .A_Icon { --x: 260.2; --y: 180.3; --w: 68; --rot: 12deg; }
+.P_AboutFaq__list { display: grid; gap: calc(var(--u) * var(--space-m)); }
+.P_AboutFaq__item { padding-bottom: calc(var(--u) * var(--space-2xs)); }
+.P_AboutFaq__item button {
+  display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * var(--space-m)); width: 100%; padding: calc(var(--u) * 18) calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-m)); border-radius: calc(var(--u) * var(--radius-card));
+  font-size: calc(var(--u) * var(--font-size-title-s)); font-weight: var(--font-weight-bold); line-height: 1.3; text-align: left;
+}
+.P_AboutFaq__item button:focus-visible { outline: none; }
+.P_AboutFaq__item button:focus-visible .P_AboutFaq__plus { outline: calc(var(--px) * 3) solid var(--color-border-focus); outline-offset: calc(var(--px) * 2); }
+.P_AboutFaq__plus { position: relative; flex: none; width: calc(var(--u) * 48); height: calc(var(--u) * 48); border-radius: 50%; background: linear-gradient(var(--button-primary-bg-from), var(--button-primary-bg-to)); }
+.P_AboutFaq__plus::before, .P_AboutFaq__plus::after { content: ""; position: absolute; inset: 0; margin: auto; width: calc(var(--u) * 10); height: calc(var(--u) * 2.6); background: var(--color-text-inverse); }
+.P_AboutFaq__plus::after { rotate: 90deg; }
+.P_AboutFaq__plus { transition: transform var(--motion-duration-close) var(--motion-easing-exit); }
+.P_AboutFaq__item[data-open] .P_AboutFaq__plus { transform: rotate(45deg); transition: transform var(--motion-duration-open) var(--motion-easing-enter); }
+.P_AboutFaq__answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--motion-duration-close) var(--motion-easing-exit), visibility 0s var(--motion-duration-close); }
+.P_AboutFaq__item[data-open] .P_AboutFaq__answer { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--motion-duration-open) var(--motion-easing-enter); }
+.P_AboutFaq__answer > div { overflow: hidden; min-height: 0; }
+.P_AboutFaq__answer p { padding: 0 calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-m)); font-size: calc(var(--u) * var(--font-size-body)); line-height: 1.45; color: var(--color-text-secondary); opacity: 0; transition: opacity var(--motion-duration-close) var(--motion-easing-exit); }
+.P_AboutFaq__item[data-open] .P_AboutFaq__answer p { opacity: 1; transition: opacity var(--motion-duration-close) var(--motion-easing-out) 60ms; }
+
+/* ---------- Алинка и Каринка ---------- */
+.P_AboutKids { position: relative; width: calc(var(--u) * 912); height: calc(var(--u) * 612.5); margin-inline: auto; }
+.P_AboutKids__item { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); translate: -50% -50%; }
+.P_AboutKids__photo { width: 100%; height: auto; rotate: var(--rot); }
+.P_AboutKids figcaption { position: absolute; left: calc(50% + var(--u) * var(--name-x)); top: calc(50% + var(--u) * var(--name-y)); }
+.P_AboutKids figcaption img { width: calc(var(--u) * var(--name-w)); height: auto; }
+.P_AboutKids .is-alinka { --x: 262.9; --y: 263.3; --w: 426.8; --rot: -4.1deg; --name-x: -104.2; --name-y: 276; --name-w: 208.5; }
+.P_AboutKids .is-karinka { --x: 686.3; --y: 264.8; --w: 426.8; --rot: 8.1deg; --name-x: -122.1; --name-y: 274.5; --name-w: 244.2; }
+.P_AboutKids .is-lock { --x: 502; --y: 136.8; --w: 146.9; --rot: -6.5deg; }
+.P_AboutKids .is-heart-left { --x: 75; --y: 91.4; --w: 82.5; --rot: -27.5deg; }
+.P_AboutKids .is-heart-right { --x: 910.2; --y: 101.5; --w: 76.4; --rot: 26.2deg; }
+.P_AboutKids .is-chat { --x: 489.3; --y: 485.9; --w: 113.2; --rot: 14.5deg; }
+.P_AboutKids .is-cursor { --x: 75; --y: 513.9; --w: 89.4; --rot: 80.4deg; }
+
+/* ---------- Наведение ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .P_AboutAdults__button:hover::after { opacity: 1; transform: translateX(calc(var(--px) * 3 * -1)); }
+  .P_AboutFaq__item button:hover .P_AboutFaq__plus { background: linear-gradient(var(--button-primary-bg-hover-from), var(--button-primary-bg-hover-to)); }
+}
+
+/* ---------- 1024 ---------- */
+@media (max-width: 1419.98px) {
+  .P_AboutSection { --title-gap: 22; }
+  .P_AboutSection .A_Title { --h: 35.9 !important; }
+  .P_AboutCover { --text-x: 44; }
+  .P_AboutCover .A_Cloud { --x: 689; --y: 636.8; --w: 698.6; --rot: 2.2deg; }
+  .P_AboutCover .is-zoya { --x: 66.1; --y: 526.4; --w: 400.3; --rot: -15.7deg; }
+  .P_AboutCover .is-senya { --x: 863.3; --y: 354.2; --w: 371.4; --rot: -54.6deg; }
+  .P_AboutCover .is-hesha { --x: 543.3; --y: 483.6; --w: 316; --rot: -9.3deg; }
+  .P_AboutCover .is-chat { --x: 294.5; --y: 549.8; --w: 89.7; --rot: -42.8deg; }
+  .P_AboutCover .is-lock { --x: 197; --y: 541.9; --w: 116.4; --rot: -25.8deg; }
+  .P_AboutCover .is-heart { --x: 246.9; --y: 560.4; --w: 60.6; --rot: -57.8deg; }
+  .P_AboutCover .is-cursor { --x: 109; --y: 556.2; --w: 44.1; --rot: -63.8deg; }
+  .P_AboutCover .is-lock-low { --x: 907; --y: 529.5; --w: 89.7; --rot: -29.2deg; }
+  .P_AboutCover .is-lock-top { --x: 879.4; --y: 17.4; --w: 89.7; --rot: -29.2deg; }
+  .P_AboutCover .is-pin { --x: 807.4; --y: 540.5; --w: 116.4; --rot: -12.2deg; }
+  .P_AboutCover .is-battery-low { --x: 851.6; --y: 575.2; --w: 60.6; --rot: -44.2deg; }
+  .P_AboutCover .is-battery-top { --x: 926.3; --y: 28.7; --w: 60.6; --rot: -44.2deg; }
+  .P_AboutCover .is-bulb { --x: 740.6; --y: 528.1; --w: 44.1; --rot: -50.2deg; }
+  .P_AboutTeam__card:nth-child(1) .A_Hero { --x: 522.7; --y: 111.7; --w: 571.8; --rot: -29.4deg; }
+  .P_AboutTeam__card:nth-child(2) .A_Hero { --x: 626.7; --y: 90.6; --w: 443.5; --rot: 9.3deg; }
+  .P_AboutTeam__card:nth-child(3) .A_Hero { --x: 498.8; --y: 158; --w: 500.5; --rot: -16deg; }
+  .P_AboutValues { --u: calc(var(--px) * .9302); grid-template-columns: repeat(6, calc(var(--u) * 159.6)); }
+  .P_AboutTeam__title img { width: calc(var(--u) * 656.9); }
+}
+
+/* ---------- 768 ---------- */
+@media (max-width: 768px) {
+  .P_AboutSection { --title-gap: 19; }
+  .P_AboutSection .A_Title { --h: 33.2 !important; }
+  .P_AboutCover { height: calc(var(--u) * 542.5); --text-x: 28; }
+  .P_AboutCover__tag { top: calc(var(--u) * 32); }
+  .P_AboutCover__title { top: calc(var(--u) * 85); }
+  .P_AboutCover__title img { width: calc(var(--u) * 414.4); }
+  .P_AboutCover__button { top: calc(var(--u) * 252.5); padding: 0 calc(var(--u) * var(--space-2xl)); }
+  .P_AboutCover .A_Cloud { --x: 516.2; --y: 494.6; --w: 260; --rot: 2.2deg; }
+  .P_AboutCover .is-zoya { --x: 60.5; --y: 411.3; --w: 367; --rot: -15.7deg; }
+  .P_AboutCover .is-senya { --x: 640.5; --y: 264.9; --w: 260; --rot: -54.6deg; }
+  .P_AboutCover .is-hesha { --x: 407; --y: 402.9; --w: 260; --rot: -9.3deg; }
+  .P_AboutCover .is-chat { --x: 222.8; --y: 450.7; --w: 82.1; --rot: -42.8deg; }
+  .P_AboutCover .is-lock { --x: 150.2; --y: 466.1; --w: 106.6; --rot: -25.8deg; }
+  .P_AboutCover .is-heart { --x: 186.1; --y: 466.4; --w: 55.4; --rot: -57.8deg; }
+  .P_AboutCover .is-cursor { --x: 82.5; --y: 481; --w: 40.3; --rot: -63.8deg; }
+  .P_AboutCover .is-lock-low { --x: 679.2; --y: 464.3; --w: 82.1; --rot: -29.2deg; }
+  .P_AboutCover .is-lock-top { --x: 658.6; --y: 15.9; --w: 82.1; --rot: -29.2deg; }
+  .P_AboutCover .is-pin { --x: 604; --y: 482.2; --w: 106.6; --rot: -12.2deg; }
+  .P_AboutCover .is-battery-low { --x: 637.2; --y: 475.7; --w: 55.4; --rot: -44.2deg; }
+  .P_AboutCover .is-battery-top { --x: 692.9; --y: 26.2; --w: 55.4; --rot: -44.2deg; }
+  .P_AboutCover .is-bulb { --x: 553.8; --y: 487.7; --w: 40.3; --rot: -50.2deg; }
+  .P_AboutTeam__card:nth-child(1) .A_Hero { --x: 434.2; --y: 288.1; --w: 697; --rot: -29.4deg; }
+  .P_AboutTeam__card:nth-child(2) .A_Hero { --x: 467.8; --y: 265.7; --w: 450.7; --rot: 9.3deg; }
+  .P_AboutTeam__card:nth-child(3) .A_Hero { --x: 455.7; --y: 260.6; --w: 528.4; --rot: -16deg; }
+
+  .P_AboutMission h2 img { width: calc(var(--u) * 592); }
+  .P_AboutValues { --u: var(--px); grid-template-columns: repeat(3, calc(var(--u) * 231.9)); row-gap: calc(var(--u) * 22.8); }
+  .P_AboutValues__card { width: calc(var(--u) * 212); }
+
+  .P_AboutAdults { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 18); padding: calc(var(--u) * var(--space-2xl)) calc(var(--u) * var(--space-4xl)) calc(var(--u) * 32); }
+  .P_AboutAdults h2 img { width: calc(var(--u) * 285.6); }
+  .P_AboutAdults__text { order: 1; width: calc(var(--u) * 408); }
+  .P_AboutAdults__button { order: 2; padding: 0 calc(var(--u) * var(--space-2xl)); }
+  .P_AboutTips { width: 100%; }
+
+  .P_AboutTeam__title img { width: calc(var(--u) * 606.9); }
+  .P_AboutTeam__card { height: calc(var(--u) * 377); }
+
+  .P_AboutAudience { grid-template-columns: repeat(2, 1fr); }
+  .P_AboutAudience__card:last-child { grid-column: 1 / -1; }
+
+  .P_AboutFaq { grid-template-columns: 1fr; }
+  .P_AboutFaq__cover { height: calc(var(--u) * 221); }
+  .P_AboutFaq__cover .A_Hero { --x: 467; --y: 180.3; }
+
+  .P_AboutKids { --u: calc(var(--px) * 704 / 912); }
+  .P_AboutKids .is-heart-right { --x: 899; }
+}
+
+/* ---------- 375 ---------- */
+@media (max-width: 640px) {
+  .P_AboutSection { --title-gap: 14; }
+  .P_AboutSection .A_Title { --h: 25.4 !important; }
+  .P_AboutCover { height: calc(var(--u) * 572.2); --text-x: 20; }
+  .P_AboutCover__tag { top: calc(var(--u) * 42); }
+  .P_AboutCover__title { top: calc(var(--u) * 90); }
+  .P_AboutCover__title img { width: calc(var(--u) * 246); }
+  .P_AboutCover__button { top: calc(var(--u) * 488.2); padding: 0 calc(var(--u) * var(--space-xl)); }
+  .P_AboutCover .A_Hero { z-index: 1; }
+  .P_AboutCover .A_Cloud { --x: 271.5; --y: 581.2; --w: 717; --rot: 2.2deg; }
+  .P_AboutCover .is-zoya { --x: 72; --y: 345.6; --w: 208.9; --rot: -15.7deg; }
+  .P_AboutCover .is-senya { --x: 260.4; --y: 336.6; --w: 153; --rot: -18.8deg; }
+  .P_AboutCover .is-hesha { --x: 156; --y: 411.5; --w: 158; --rot: -9.3deg; }
+  .P_AboutCover .is-chat { --x: 23; --y: 397.5; --w: 87.8; --rot: -42.8deg; }
+  .P_AboutCover .is-lock { --x: 318; --y: 317.5; --w: 81.4; --rot: 18.2deg; }
+  .P_AboutCover .is-heart { --x: 247.6; --y: 238.6; --w: 42.3; --rot: -13.8deg; }
+  .P_AboutCover .is-cursor { --x: 297; --y: 421.5; --w: 30.8; --rot: -19.8deg; }
+  .P_AboutCover .is-lock-low { --x: 12; --y: 454.5; --w: 62.7; --rot: -29.2deg; }
+  .P_AboutCover .is-lock-top { --x: 331; --y: 363.5; --w: 62.7; --rot: -29.2deg; }
+  .P_AboutCover .is-pin { --x: 308.4; --y: 242.4; --w: 81.4; --rot: -12.2deg; }
+  .P_AboutCover .is-battery-low { --x: 265; --y: 452.5; --w: 42.3; --rot: -44.2deg; }
+  .P_AboutCover .is-battery-top { --x: 15; --y: 352.5; --w: 42.3; --rot: -44.2deg; }
+  .P_AboutCover .is-bulb { --x: 333; --y: 230.8; --w: 30.8; --rot: -50.2deg; }
+  .P_AboutTeam__card:nth-child(1) .A_Hero { --x: 174.7; --y: 268.9; --w: 400; --rot: -18.5deg; }
+  .P_AboutTeam__card:nth-child(2) .A_Hero { --x: 242.4; --y: 223; --w: 329.6; --rot: -7.4deg; }
+  .P_AboutTeam__card:nth-child(3) .A_Hero { --x: 219.1; --y: 232.2; --w: 304.2; --rot: -16deg; }
+
+  .P_AboutMission { padding: calc(var(--u) * 56) calc(var(--u) * 18); }
+  .P_AboutMission h2 img { width: calc(var(--u) * 248); }
+  .P_AboutMission .A_Text { width: auto; font-size: calc(var(--u) * var(--font-size-body)); }
+
+  .P_AboutValues { grid-template-columns: repeat(2, calc(var(--u) * 170.5)); row-gap: calc(var(--u) * var(--space-xl)); }
+  .P_AboutValues__card { width: calc(var(--u) * 153); padding-left: calc(var(--u) * var(--space-2xl)); }
+  .P_AboutValues__card h3 { width: calc(var(--u) * 124); font-size: calc(var(--u) * var(--font-size-subtitle)); }
+  .P_AboutValues__card p { width: calc(var(--u) * 124); }
+
+  .P_AboutAdults { padding: calc(var(--u) * var(--space-2xl)); }
+  .P_AboutAdults h2 img { width: calc(var(--u) * 218.4); }
+  .P_AboutAdults__text { order: 0; width: auto; }
+  .P_AboutAdults__button { order: 0; padding: 0 calc(var(--u) * var(--space-xl)); }
+  .P_AboutTips { min-height: 0; padding: calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-2xl)); }
+  .P_AboutTips h3 img { width: calc(var(--u) * 218.4); }
+  .P_AboutTips li { padding: calc(var(--u) * var(--space-m)); }
+  .P_AboutTips li img { display: none; }
+
+  .P_AboutTeam__title img { width: calc(var(--u) * 230.1); }
+  .P_AboutTeam__card { height: calc(var(--u) * 325); }
+  .P_AboutTeam__text { padding: calc(var(--u) * var(--space-3xl)) calc(var(--u) * var(--space-2xl)); }
+
+  .P_AboutAudience { grid-template-columns: 1fr; }
+
+  .P_AboutFaq__cover { height: calc(var(--u) * 420); }
+  .P_AboutFaq__cover .A_Hero { --x: 172; --y: 311.6; }
+
+  .P_AboutFaq__item button { gap: 0; }
+
+  .P_AboutKids { --u: var(--px); width: 100%; height: calc(var(--u) * 730); }
+  .P_AboutKids .is-karinka { --x: 175.5; --y: 158.6; --w: 231.9; --name-x: -66.4; --name-y: 149.2; --name-w: 132.7; }
+  .P_AboutKids .is-alinka { --x: 169; --y: 544.1; --w: 233; --name-x: -57; --name-y: 150.7; --name-w: 113.8; }
+  .P_AboutKids .is-heart-left { --x: 30.7; --y: 50.3; --w: 45.4; }
+  .P_AboutKids .is-heart-right { --x: 297.1; --y: 69.9; --w: 41.5; }
+  .P_AboutKids .is-chat { --x: 68.4; --y: 278.8; --w: 61.5; }
+  .P_AboutKids .is-lock { --x: 279; --y: 475; --w: 80.8; }
+  .P_AboutKids .is-cursor { --x: 52; --y: 640; --w: 49.2; }
+}
+
+/* ---------- Движение ---------- */
+/* до первого показа ждут своего сценария из js/about.js */
+.js .P_AboutMission:not(.is-in) > *, .js .P_AboutTeam:not(.is-in) > *, .js .P_AboutAudience__card:not(.is-in), .js .P_AboutKids:not(.is-in) > .P_AboutKids__item { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js .P_AboutMission > *, .js .P_AboutTeam > *, .js .P_AboutAudience__card, .js .P_AboutKids > .P_AboutKids__item { opacity: 1 !important; }
+}
+@media print {
+  .js .P_AboutMission > *, .js .P_AboutTeam > *, .js .P_AboutAudience__card, .js .P_AboutKids > .P_AboutKids__item { opacity: 1 !important; }
+}

@@ -1,377 +1,675 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>стайлгайд · цифрик</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/styleguide.css">
-</head>
-<body class="SG_Page">
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 38 21">
-      <path fill="currentColor" d="M24.3748 20.7393C23.5566 20.7393 22.8928 20.4465 22.8928 19.6283C22.8928 18.8102 23.1857 17.7766 24.0038 17.7766C24.8219 17.7766 25.8555 17.4837 25.8555 16.6655C25.8555 15.8474 26.1484 14.8138 26.9666 14.8138C27.7847 14.8138 28.8183 14.5209 28.8183 13.7028C28.8183 12.8846 29.1112 11.8511 29.9293 11.8511C30.7475 11.8511 31.7811 11.5582 31.7811 10.74C31.7811 9.92188 31.4882 8.88829 30.67 8.88829C29.8519 8.88829 28.8183 8.5954 28.8183 7.77726C28.8183 6.95911 28.5254 5.92553 27.7073 5.92553C26.8891 5.92553 25.8555 5.63264 25.8555 4.81449C25.8555 3.99635 25.5626 2.96276 24.7445 2.96276C23.9263 2.96276 22.8928 2.66987 22.8928 1.85173C22.8928 1.03358 23.5554 0 24.3735 0C25.155 0 26.1425 0 27.3363 0C28.1544 0 28.8183 0.292892 28.8183 1.11104C28.8183 1.92918 29.1112 2.96276 29.9293 2.96276C30.7475 2.96276 31.7811 3.25566 31.7811 4.0738C31.7811 4.89195 32.0739 5.92553 32.8921 5.92553C33.7102 5.92553 34.7438 6.21842 34.7438 7.03656C34.7438 7.85471 35.0367 8.88829 35.8549 8.88829C36.673 8.88829 37.7066 9.18119 37.7066 9.99933C37.7066 10.8175 37.4137 11.8511 36.5955 11.8511C35.7774 11.8511 34.7438 12.144 34.7438 12.9621C34.7438 13.7802 34.4509 14.8138 33.6328 14.8138C32.8146 14.8138 31.7811 15.1067 31.7811 15.9249C31.7811 16.743 31.4882 17.7766 30.67 17.7766C29.8519 17.7766 28.8183 18.0695 28.8183 18.8876C28.8183 19.7058 28.1557 20.7393 27.3375 20.7393C26.5561 20.7393 25.5685 20.7393 24.3748 20.7393Z"/>
-      <path fill="currentColor" d="M1.48389 11.8514C0.665743 11.8514 0 11.5585 0 10.7404C0 9.92225 0.662704 8.88867 1.48085 8.88867C5.05439 8.88867 10.9793 8.88867 19.2555 8.88867C20.0736 8.88867 20.7394 9.18156 20.7394 9.99971C20.7394 10.8179 20.0766 11.8514 19.2585 11.8514C15.685 11.8514 9.76009 11.8514 1.48389 11.8514Z"/>
-    </symbol>
-  </svg>
-
-  <header class="SG_Header">
-    <a class="A_Logo" href="index.html" aria-label="цифрик — на главную"><img src="assets/img/logo.svg" alt="цифрик" width="125" height="35"></a>
-    <span class="SG_Header__title">стайлгайд · UI-кит по UDF</span>
-    <label class="SG_Switch">
-      <input type="checkbox" id="udf-outline">
-      <span>показать уровни UDF</span>
-    </label>
-    <a class="A_Button A_Button--dark A_Button--s" href="index.html">← на главную</a>
-  </header>
-
-  <div class="SG_Layout">
-    <nav class="SG_Sidebar" aria-label="Разделы стайлгайда">
-      <a class="SG_Sidebar__link" href="#udf">как устроено</a>
-      <a class="SG_Sidebar__link" href="#tokens">T · токены</a>
-      <a class="SG_Sidebar__link" href="#atoms">A · атомы</a>
-      <a class="SG_Sidebar__link" href="#molecules">M · молекулы</a>
-      <a class="SG_Sidebar__link" href="#organisms">O · организмы</a>
-      <a class="SG_Sidebar__link" href="#wrappers">W · обёртки</a>
-      <a class="SG_Sidebar__link" href="#sections">P · секции</a>
-    </nav>
-
-    <main class="SG_Main">
-
-      <!-- Как устроено -->
-      <section class="SG_Section" id="udf">
-        <h1 class="A_PixelTitle A_PixelTitle--section">стайлгайд</h1>
-        <p class="SG_Lead">Каждый элемент интерфейса цифрика относится к одному уровню UDF. Имя слоя в Figma совпадает с классом в вёрстке — так дизайн и код говорят на одном языке.</p>
-        <div class="SG_Levels">
-          <div class="SG_Level"><b>T</b><span>токены</span><p>цвета, шрифты, радиусы, отступы — CSS-переменные</p></div>
-          <div class="SG_Level SG_Level--a"><b>A_</b><span>атом</span><p>неделимый элемент с одной задачей: кнопка, метка, поле</p></div>
-          <div class="SG_Level SG_Level--m"><b>M_</b><span>молекула</span><p>группа атомов с общей функцией и контентом: карточка, меню, поле с кнопкой</p></div>
-          <div class="SG_Level SG_Level--o"><b>O_</b><span>организм</span><p>самостоятельный блок: шапка, футер, форма, список карточек</p></div>
-          <div class="SG_Level SG_Level--w"><b>W_</b><span>обёртка</span><p>форма, сетка или фон без собственного смысла: окно, ряд, контейнер</p></div>
-          <div class="SG_Level"><b>P_</b><span>секция</span><p>кусок конкретной страницы из организмов и декора</p></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Стайлгайд · цифрик</title>
+    <meta name="description" content="Стайлгайд цифрика: логотип, цвета, шрифты, персонажи, иконки, сетка и компоненты.">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <svg class="visually-hidden" aria-hidden="true">
+      <defs>
+        <path id="logo-shape" d="M380.52 81.7143C378.655 81.7143 377.143 80.2021 377.143 78.3367V15.949C377.143 14.0836 378.655 12.5714 380.52 12.5714H386.337C388.202 12.5714 389.714 14.0836 389.714 15.949V34.3367C389.714 36.2021 391.226 37.7143 393.092 37.7143H405.429C407.164 37.7143 408.571 36.3072 408.571 34.5714C408.571 32.8357 409.978 31.4286 411.714 31.4286C413.45 31.4286 414.857 30.0215 414.857 28.2857C414.857 26.55 416.264 25.1429 418 25.1429C419.736 25.1429 421.143 23.7357 421.143 22C421.143 20.2642 422.55 18.8571 424.286 18.8571C426.021 18.8571 427.429 17.45 427.429 15.7143C427.429 13.9785 428.836 12.5714 430.571 12.5714H436.622C438.488 12.5714 440 14.0836 440 15.949V22C440 23.7357 438.593 25.1429 436.857 25.1429C435.121 25.1429 433.714 26.55 433.714 28.2857C433.714 30.0215 432.307 31.4286 430.571 31.4286C428.836 31.4286 427.429 32.8357 427.429 34.5714C427.429 36.3072 426.021 37.7143 424.286 37.7143C422.55 37.7143 421.143 39.1214 421.143 40.8571V47.1428C421.143 48.8786 422.55 50.2857 424.286 50.2857C426.021 50.2857 427.429 51.6928 427.429 53.4286C427.429 55.1643 428.836 56.5714 430.571 56.5714C432.307 56.5714 433.714 57.9785 433.714 59.7143C433.714 61.45 435.121 62.8571 436.857 62.8571C438.593 62.8571 440 64.2642 440 66V78.3367C440 80.2021 438.488 81.7143 436.622 81.7143H430.806C428.941 81.7143 427.429 80.2021 427.429 78.3367V72.2857C427.429 70.55 426.021 69.1429 424.286 69.1429C422.55 69.1429 421.143 67.7357 421.143 66C421.143 64.2642 419.736 62.8571 418 62.8571C416.264 62.8571 414.857 61.45 414.857 59.7143C414.857 57.9785 413.45 56.5714 411.714 56.5714C409.978 56.5714 408.571 55.1643 408.571 53.4286C408.571 51.6928 407.164 50.2857 405.429 50.2857H393.092C391.226 50.2857 389.714 51.7979 389.714 53.6633V78.3367C389.714 80.2021 388.202 81.7143 386.337 81.7143H380.52Z M311.138 81.7143C309.402 81.7143 307.995 80.3072 307.995 78.5714C307.995 76.8357 306.588 75.4286 304.853 75.4286C303.117 75.4286 301.71 74.0215 301.71 72.2857V15.949C301.71 14.0836 303.222 12.5714 305.087 12.5714H310.904C312.769 12.5714 314.281 14.0836 314.281 15.949V65.7653C314.281 67.6307 315.793 69.1429 317.659 69.1429H329.995C331.731 69.1429 333.138 67.7357 333.138 66C333.138 64.2642 334.545 62.8571 336.281 62.8571C338.017 62.8571 339.424 61.45 339.424 59.7143C339.424 57.9785 340.831 56.5714 342.567 56.5714C344.303 56.5714 345.71 55.1643 345.71 53.4286C345.71 51.6928 347.117 50.2857 348.853 50.2857C350.588 50.2857 351.995 48.8786 351.995 47.1428V15.949C351.995 14.0836 353.508 12.5714 355.373 12.5714H361.189C363.055 12.5714 364.567 14.0836 364.567 15.949V78.3367C364.567 80.2021 363.055 81.7143 361.189 81.7143H355.373C353.508 81.7143 351.995 80.2021 351.995 78.3367V72.2857C351.995 70.55 350.588 69.1429 348.853 69.1429C347.117 69.1429 345.71 70.55 345.71 72.2857C345.71 74.0215 344.303 75.4286 342.567 75.4286C340.831 75.4286 339.424 76.8357 339.424 78.5714C339.424 80.3072 338.017 81.7143 336.281 81.7143H311.138Z M267.145 69.1429C268.881 69.1429 270.288 67.7357 270.288 66C270.288 64.2642 271.695 62.8571 273.431 62.8571C275.167 62.8571 276.574 61.45 276.574 59.7143V34.5714C276.574 32.8357 275.167 31.4286 273.431 31.4286C271.695 31.4286 270.288 30.0215 270.288 28.2857C270.288 26.55 268.881 25.1429 267.145 25.1429H248.288C246.552 25.1429 245.145 26.55 245.145 28.2857C245.145 30.0215 243.738 31.4286 242.002 31.4286C240.267 31.4286 238.859 32.8357 238.859 34.5714V59.7143C238.859 61.45 240.267 62.8571 242.002 62.8571C243.738 62.8571 245.145 64.2642 245.145 66C245.145 67.7357 246.552 69.1429 248.288 69.1429H267.145ZM229.666 94.2857C227.8 94.2857 226.288 92.7735 226.288 90.9082V15.949C226.288 14.0836 227.8 12.5714 229.666 12.5714H235.717C237.452 12.5714 238.859 13.9785 238.859 15.7143C238.859 17.45 240.267 18.8571 242.002 18.8571C243.738 18.8571 245.145 17.45 245.145 15.7143C245.145 13.9785 246.552 12.5714 248.288 12.5714H273.431C275.167 12.5714 276.574 13.9785 276.574 15.7143C276.574 17.45 277.981 18.8571 279.717 18.8571C281.452 18.8571 282.859 20.2642 282.859 22C282.859 23.7357 284.267 25.1429 286.002 25.1429C287.738 25.1429 289.145 26.55 289.145 28.2857V66C289.145 67.7357 287.738 69.1429 286.002 69.1429C284.267 69.1429 282.859 70.55 282.859 72.2857C282.859 74.0215 281.452 75.4286 279.717 75.4286C277.981 75.4286 276.574 76.8357 276.574 78.5714C276.574 80.3072 275.167 81.7143 273.431 81.7143H248.288C246.552 81.7143 245.145 80.3072 245.145 78.5714C245.145 76.8357 243.738 75.4286 242.002 75.4286C240.267 75.4286 238.859 76.8357 238.859 78.5714V90.9081C238.859 92.7735 237.347 94.2857 235.482 94.2857H229.666Z M172.855 69.1429C174.591 69.1429 175.998 67.7357 175.998 66V28.2857C175.998 26.55 174.591 25.1429 172.855 25.1429C171.119 25.1429 169.712 26.55 169.712 28.2857C169.712 30.0215 168.305 31.4286 166.569 31.4286C164.833 31.4286 163.426 32.8357 163.426 34.5714V59.7143C163.426 61.45 164.833 62.8571 166.569 62.8571C168.305 62.8571 169.712 64.2642 169.712 66C169.712 67.7357 171.119 69.1429 172.855 69.1429ZM191.712 69.1429C193.448 69.1429 194.855 67.7357 194.855 66C194.855 64.2642 196.262 62.8571 197.998 62.8571C199.733 62.8571 201.141 61.45 201.141 59.7143V34.5714C201.141 32.8357 199.733 31.4286 197.998 31.4286C196.262 31.4286 194.855 30.0215 194.855 28.2857C194.855 26.55 193.448 25.1429 191.712 25.1429C189.976 25.1429 188.569 26.55 188.569 28.2857V66C188.569 67.7357 189.976 69.1429 191.712 69.1429ZM179.375 94.2857C177.51 94.2857 175.998 92.7735 175.998 90.9081V85.0918C175.998 83.2265 174.485 81.7143 172.62 81.7143H166.569C164.833 81.7143 163.426 80.3072 163.426 78.5714C163.426 76.8357 162.019 75.4286 160.283 75.4286C158.548 75.4286 157.141 74.0215 157.141 72.2857C157.141 70.55 155.733 69.1429 153.998 69.1429C152.262 69.1429 150.855 67.7357 150.855 66V28.2857C150.855 26.55 152.262 25.1429 153.998 25.1429C155.733 25.1429 157.141 23.7357 157.141 22C157.141 20.2642 158.548 18.8571 160.283 18.8571C162.019 18.8571 163.426 17.45 163.426 15.7143C163.426 13.9785 164.833 12.5714 166.569 12.5714H172.62C174.485 12.5714 175.998 11.0592 175.998 9.19387V3.37755C175.998 1.51218 177.51 0 179.375 0H185.192C187.057 0 188.569 1.51218 188.569 3.37756V9.19387C188.569 11.0592 190.081 12.5714 191.947 12.5714H197.998C199.733 12.5714 201.141 13.9785 201.141 15.7143C201.141 17.45 202.548 18.8571 204.283 18.8571C206.019 18.8571 207.426 20.2642 207.426 22C207.426 23.7357 208.833 25.1429 210.569 25.1429C212.305 25.1429 213.712 26.55 213.712 28.2857V66C213.712 67.7357 212.305 69.1429 210.569 69.1429C208.833 69.1429 207.426 70.55 207.426 72.2857C207.426 74.0215 206.019 75.4286 204.283 75.4286C202.548 75.4286 201.141 76.8357 201.141 78.5714C201.141 80.3072 199.733 81.7143 197.998 81.7143H191.947C190.081 81.7143 188.569 83.2265 188.569 85.0918V90.9081C188.569 92.7735 187.057 94.2857 185.192 94.2857H179.375Z M84.8617 81.7143C83.126 81.7143 81.7189 80.3072 81.7189 78.5714C81.7189 76.8357 80.3118 75.4286 78.576 75.4286C76.8403 75.4286 75.4332 74.0215 75.4332 72.2857V15.949C75.4332 14.0836 76.9454 12.5714 78.8107 12.5714H84.627C86.4924 12.5714 88.0046 14.0836 88.0046 15.949V65.7653C88.0046 67.6307 89.5168 69.1429 91.3822 69.1429H103.719C105.455 69.1429 106.862 67.7357 106.862 66C106.862 64.2642 108.269 62.8571 110.005 62.8571C111.74 62.8571 113.147 61.45 113.147 59.7143C113.147 57.9785 114.555 56.5714 116.29 56.5714C118.026 56.5714 119.433 55.1643 119.433 53.4286C119.433 51.6928 120.84 50.2857 122.576 50.2857C124.312 50.2857 125.719 48.8786 125.719 47.1428V15.949C125.719 14.0836 127.231 12.5714 129.096 12.5714H134.913C136.778 12.5714 138.29 14.0836 138.29 15.949V78.3367C138.29 80.2021 136.778 81.7143 134.913 81.7143H129.096C127.231 81.7143 125.719 80.2021 125.719 78.3367V72.2857C125.719 70.55 124.312 69.1429 122.576 69.1429C120.84 69.1429 119.433 70.55 119.433 72.2857C119.433 74.0215 118.026 75.4286 116.29 75.4286C114.555 75.4286 113.147 76.8357 113.147 78.5714C113.147 80.3072 111.74 81.7143 110.005 81.7143H84.8617Z M53.6632 94.2857C51.7979 94.2857 50.2857 92.7735 50.2857 90.9082V85.0919C50.2857 83.2265 48.7735 81.7143 46.9081 81.7143H9.42856C7.69281 81.7143 6.28571 80.3072 6.28571 78.5714C6.28571 76.8357 4.87861 75.4286 3.14285 75.4286C1.4071 75.4286 0 74.0215 0 72.2857V15.949C0 14.0836 1.51218 12.5714 3.37756 12.5714H9.19386C11.0592 12.5714 12.5714 14.0836 12.5714 15.949V65.7653C12.5714 67.6307 14.0836 69.1429 15.949 69.1429H40.6224C42.4878 69.1429 44 67.6307 44 65.7653V15.949C44 14.0836 45.5122 12.5714 47.3775 12.5714H53.1938C55.0592 12.5714 56.5714 14.0836 56.5714 15.949V66C56.5714 67.7358 57.9785 69.1429 59.7142 69.1429C61.45 69.1429 62.8571 70.55 62.8571 72.2857V90.9082C62.8571 92.7736 61.3449 94.2857 59.4795 94.2857H53.6632Z"/>
+        <path id="sign-shape" d="M124.777 190C120.439 190 116.923 186.484 116.923 182.147V168.623C116.923 164.285 113.407 160.769 109.07 160.769H21.9231C17.8872 160.769 14.6154 157.497 14.6154 153.462C14.6154 149.426 11.3436 146.154 7.30769 146.154C3.27177 146.154 0 142.882 0 138.846V7.85341C0 3.51609 3.51609 0 7.85342 0H21.3774C25.7147 0 29.2308 3.51609 29.2308 7.85342V123.685C29.2308 128.022 32.7469 131.538 37.0842 131.538H94.4543C98.7916 131.538 102.308 128.022 102.308 123.685V7.85342C102.308 3.5161 105.824 0 110.161 0H123.685C128.022 0 131.539 3.51609 131.539 7.85342V124.231C131.539 128.267 134.81 131.538 138.846 131.538C142.882 131.538 146.154 134.81 146.154 138.846V182.147C146.154 186.484 142.638 190 138.3 190H124.777Z"/>
+        <g id="cloud-shape" transform="translate(-51.0 -51.0) scale(1.0000 0.9998)"><path d="M62.8919 269.234L51.001 147.203L152.099 225.072L123.853 90.7281L247.959 205.591L227.443 51.0001L357.133 145.198L354.173 64.2991L436.761 95.6972L520.549 90.3704L532.603 114.05" fill="none" stroke="currentColor" stroke-width="102" stroke-linejoin="round"/></g>
+      </defs>
+    </svg>
+    <header class="O_Header">
+      <div class="O_Header__bar">
+        <a class="O_Header__logo" href="index.html" aria-label="цифрик, на главную"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg></a>
+        <nav aria-label="Разделы сайта"><ul class="O_Header__nav">
+            <li><a class="O_Header__link" href="index.html">главная</a></li>
+            <li><a class="O_Header__link" href="about.html">о нас</a></li>
+            <li><a class="O_Header__link" href="articles.html">статьи</a></li>
+            <li><a class="O_Header__link" href="tests.html">тесты</a></li>
+        </ul></nav>
+        <div class="O_Header__actions">
+          <button class="A_Button A_Button--px" type="button" data-dialog="subscribe">подписаться</button>
+          <button class="O_Header__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><span></span><span></span><span></span></button>
         </div>
-        <div class="SG_Note">
-          <p><b>Модификатор</b> — через два дефиса: <code class="SG_Code">.A_Button--dark</code>. <b>Часть компонента</b> — через два подчёркивания: <code class="SG_Code">.M_FeatureCard__title</code>. Обёртку можно повесить на тот же тег, что и организм: <code class="SG_Code">ul.O_FeatureList.W_Row</code> — организм отвечает за смысл, обёртка за раскладку.</p>
+      </div>
+      <div class="O_Menu" id="menu" hidden>
+        <ul>
+          <li><a href="index.html">главная</a></li>
+          <li><a href="about.html">о нас</a></li>
+          <li><a href="articles.html">статьи</a></li>
+          <li><a href="tests.html">тесты</a></li>
+        </ul>
+        <button class="A_Button A_Button--px" type="button" data-dialog="subscribe">подписаться</button>
+      </div>
+    </header>
+    <main class="O_Body">
+      <section class="P_Cover M_Panel M_Panel--cover" id="top" data-scene="cover">
+        <svg class="A_Cloud A_Cloud--left" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 190.6; --y: 367.8; --w: 481.6; --rot: 45.31deg; --c: var(--cloud-cover)"><use href="#cloud-shape"/></svg>
+        <svg class="A_Cloud A_Cloud--right" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 1032.9; --y: 380.7; --w: 481.6; --rot: 134.69deg; --flip: -1; --c: var(--cloud-cover)"><use href="#cloud-shape"/></svg>
+        <h1 class="P_Cover__title" data-reveal><img src="assets/img/title-cover.svg" alt="стайлгайд" width="398" height="56"></h1>
+        <div class="P_Cover__left" aria-hidden="true">
+          <span class="A_Icon" style="--x: 195.7; --y: 336.1; --w: 113.9; --rot: 0deg"><img src="assets/img/icon-chat-blue.svg" alt="" width="56" height="56"></span>
+          <span class="A_Icon is-float" style="--x: 55.3; --y: 302; --w: 148.1; --rot: 16.78deg; --period: 8.4s; --phase: -2s; --lift: -5; --sway: 1deg"><img src="assets/img/icon-lock-darkblue.svg" alt="" width="56" height="56"></span>
+          <span class="A_Icon" style="--x: 119.2; --y: 333.5; --w: 77.1; --rot: -14.93deg"><img src="assets/img/icon-battery-full-green.svg" alt="" width="56" height="56"></span>
+          <span class="A_Icon is-float" style="--x: 16.1; --y: 233.2; --w: 56; --rot: -21.02deg; --period: 7.2s; --phase: -1s; --lift: -5; --sway: 2deg"><img src="assets/img/icon-cursor-purple.svg" alt="" width="56" height="56"></span>
+        </div>
+        <div class="A_Hero A_Hero--cover is-float" data-hero="senya" style="--x: 1069.3; --y: 237; --w: 446.9; --rot: -20.57deg; --period: 6.8s; --phase: 0s">
+          <div class="A_Hero__pose">
+            <div class="A_Hero__gesture"><img src="assets/img/hero-senya-joy.webp" alt="Сеня радуется" width="1120" height="1120"></div>
+            <span class="A_Icon" style="--x: 105.2; --y: 305.7; --w: 113.9; --rot: -159.43deg; --flip: -1"><img src="assets/img/icon-chat-blue.svg" alt="" width="56" height="56"></span>
+            <span class="A_Icon" style="--x: 248.6; --y: 323; --w: 148.1; --rot: -176.21deg; --flip: -1"><img src="assets/img/icon-lock-darkblue.svg" alt="" width="56" height="56"></span>
+            <span class="A_Icon" style="--x: 177.7; --y: 330.1; --w: 77.1; --rot: -144.5deg; --flip: -1"><img src="assets/img/icon-battery-full-green.svg" alt="" width="56" height="56"></span>
+            <span class="A_Icon is-float" style="--x: 309.5; --y: 272.4; --w: 56; --rot: -138.41deg; --flip: -1; --period: 9.6s; --phase: -3s; --lift: -5; --sway: 1deg"><img src="assets/img/icon-cursor-purple.svg" alt="" width="56" height="56"></span>
+          </div>
         </div>
       </section>
-
-      <!-- T · Токены -->
-      <section class="SG_Section" id="tokens">
-        <h2 class="SG_Title">T · токены</h2>
-        <h3 class="SG_Subtitle">цвета</h3>
-        <p class="SG_Hint">Нажми на образец, чтобы скопировать переменную.</p>
-        <div class="SG_Swatches" data-tokens="ink paper milk gray field sky sky-deep sky-soft sky-light sky-pale blue pink pink-band pink-deep green green-deep violet violet-soft"></div>
-
-        <h3 class="SG_Subtitle">типографика</h3>
-        <table class="SG_Table">
-          <thead><tr><th>образец</th><th>шрифт</th><th>где</th></tr></thead>
-          <tbody>
-            <tr><td><span class="A_PixelTitle A_PixelTitle--section">интерактивы</span></td><td>Pixel Ultima Bold 96/74</td><td>заголовок секции</td></tr>
-            <tr><td><span class="A_PixelTitle A_PixelTitle--card">истории</span></td><td>Pixel Ultima Bold 40/35</td><td>заголовок карточки</td></tr>
-            <tr><td><span style="font-size:52px;line-height:60px;font-weight:300">давай дружить!</span></td><td>Onest Light 52/60</td><td>заголовок окна</td></tr>
-            <tr><td><span style="font-size:36px;line-height:39px;font-weight:400">медиа цифровой безопасности</span></td><td>Onest Regular 36/39</td><td>подзаголовок первого экрана</td></tr>
-            <tr><td>научим проверять информацию</td><td>Onest Light 22/30</td><td>основной текст</td></tr>
-            <tr><td><span style="font-size:16px;line-height:22px;font-weight:400">ссылки футера, подписи</span></td><td>Onest Regular 16/22</td><td>мелкий текст</td></tr>
-            <tr><td><span style="font-size:14px;line-height:18px;font-weight:400">читать</span></td><td>Onest Regular 14/18</td><td>кнопка S</td></tr>
-          </tbody>
-        </table>
-        <p class="SG_Hint">Если файла Pixel Ultima нет в папке <code class="SG_Code">fonts/</code>, пиксельные надписи показываются запасным Pixelify Sans.</p>
-
-        <h3 class="SG_Subtitle">радиусы и отступы</h3>
-        <div class="SG_Radii" data-radii="s m l xl pill"></div>
-        <div class="SG_Spaces" data-spaces="2xs xs s m l xl 2xl 3xl"></div>
-      </section>
-
-      <!-- A · Атомы -->
-      <section class="SG_Section" id="atoms">
-        <h2 class="SG_Title">A · атомы</h2>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.A_Button</code><span>кнопка-«пилюля»</span></header>
-          <div class="SG_Demo">
-            <a class="A_Button A_Button--dark" href="#atoms">в список ожидания</a>
-            <a class="A_Button A_Button--light A_Button--l" href="#atoms">войти</a>
-            <a class="A_Button A_Button--dark A_Button--s" href="#atoms">читать</a>
+      <div class="O_Layout">
+        <nav class="O_Aside" aria-label="Разделы стайлгайда">
+          <p class="O_Aside__title" style="--h: 22.5"><img src="assets/img/menu-title.svg" alt="стайлгайд" width="159" height="22.5"></p>
+          <div class="O_Aside__list">
+            <span class="O_Aside__marker" aria-hidden="true"></span>
+            <p class="O_Aside__group" style="--h: 13"><img src="assets/img/menu-brand.svg" alt="бренд" width="47" height="13"></p>
+            <a class="O_Aside__link" href="#about"><img src="assets/img/icon-heart-pink.svg" alt="" width="32" height="32">о цифрике и тон</a>
+            <p class="O_Aside__group" style="--h: 8.9"><img src="assets/img/menu-const.svg" alt="константы" width="86" height="8.9"></p>
+            <a class="O_Aside__link" href="#logo"><img src="assets/img/icon-pin-pink.svg" alt="" width="32" height="32">логотип</a>
+            <a class="O_Aside__link" href="#colors"><img src="assets/img/icon-heart-darkblue.svg" alt="" width="32" height="32">цвета</a>
+            <a class="O_Aside__link" href="#fonts"><img src="assets/img/icon-pencil-purple.svg" alt="" width="32" height="32">шрифты</a>
+            <a class="O_Aside__link" href="#heroes"><img src="assets/img/icon-bulb-yellow.svg" alt="" width="32" height="32">персонажи</a>
+            <a class="O_Aside__link" href="#graphics"><img src="assets/img/icon-bulb-yellow.svg" alt="" width="32" height="32">графика и эффекты</a>
+            <a class="O_Aside__link" href="#icons"><img src="assets/img/icon-globe-blue.svg" alt="" width="32" height="32">иконки</a>
+            <a class="O_Aside__link" href="#photo"><img src="assets/img/icon-expand-purple.svg" alt="" width="32" height="32">фотостиль</a>
+            <p class="O_Aside__group" style="--h: 10.6"><img src="assets/img/menu-vars.svg" alt="переменные" width="96" height="10.6"></p>
+            <a class="O_Aside__link" href="#grid"><img src="assets/img/icon-expand-green.svg" alt="" width="32" height="32">сетка и радиусы</a>
+            <p class="O_Aside__group" style="--h: 8.9"><img src="assets/img/menu-atoms.svg" alt="атомы" width="47" height="8.9"></p>
+            <a class="O_Aside__link" href="#buttons"><img src="assets/img/icon-cursor-darkblue.svg" alt="" width="32" height="32">кнопки и капсулы</a>
+            <p class="O_Aside__group" style="--h: 10.6"><img src="assets/img/menu-molecules.svg" alt="молекулы" width="76" height="10.6"></p>
+            <a class="O_Aside__link" href="#cards"><img src="assets/img/icon-collapse-pink.svg" alt="" width="32" height="32">карточки</a>
+            <a class="O_Aside__link" href="#cards-tests"><img src="assets/img/icon-battery-mid-pink.svg" alt="" width="32" height="32">компоненты тестов</a>
+            <p class="O_Aside__group" style="--h: 10.6"><img src="assets/img/menu-motion.svg" alt="движение" width="76" height="10.6"></p>
+            <button class="O_Aside__link" type="button" data-pause aria-pressed="false" title="Остановить анимацию"><img src="assets/img/icon-alarm-purple.svg" alt="" width="32" height="32">анимации<span class="O_Aside__state">вкл</span></button>
+            <p class="O_Aside__group" style="--h: 10.6"><img src="assets/img/menu-usage.svg" alt="применение" width="96" height="10.6"></p>
+            <a class="O_Aside__link" href="#media"><img src="assets/img/icon-globe-green.svg" alt="" width="32" height="32">носители</a>
           </div>
-          <div class="SG_Demo SG_Demo--sky">
-            <a class="A_Button A_Button--white" href="#atoms">давай дружить! →</a>
-          </div>
-          <p class="SG_Mods">модификаторы: <code class="SG_Code">--dark</code> <code class="SG_Code">--light</code> <code class="SG_Code">--white</code> <code class="SG_Code">--s</code> <code class="SG_Code">--l</code></p>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.A_NavItem</code><span>пункт меню</span></header>
-          <div class="SG_Demo">
-            <a class="A_NavItem A_NavItem--active" href="#atoms">главная</a>
-            <a class="A_NavItem" href="#atoms">о нас</a>
-          </div>
-          <p class="SG_Mods">модификатор: <code class="SG_Code">--active</code></p>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.A_IconButton</code> <code class="SG_Code">.A_Arrow</code><span>кнопки-иконки и пиксельная стрелка</span></header>
-          <div class="SG_Demo">
-            <button class="A_IconButton A_IconButton--plus" type="button" aria-label="плюс">+</button>
-            <button class="A_IconButton A_IconButton--send" type="button" aria-label="отправить"><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <svg class="A_Arrow" aria-hidden="true" style="height:21px"><use href="#arrow"/></svg>
-          </div>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.A_Tag</code><span>метка-хэштег, цвет = цвет раздела</span></header>
-          <div class="SG_Demo">
-            <span class="A_Tag A_Tag--sky">#мошенники_в_играх</span>
-            <span class="A_Tag A_Tag--violet">#фейки</span>
-            <span class="A_Tag A_Tag--pink">#5_минут</span>
-            <span class="A_Tag A_Tag--green">#найди_фишинг</span>
-          </div>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.A_Sticker</code><span>наклейка поверх графики</span></header>
-          <div class="SG_Demo SG_Demo--sky">
-            <span class="A_Sticker">#твой_друг</span>
-            <span class="A_Sticker A_Sticker--l">#тесты</span>
-            <span class="A_Sticker A_Sticker--l A_Sticker--pink">#форма</span>
-            <span class="A_Sticker A_Sticker--l A_Sticker--violet">#игры</span>
-          </div>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.A_Input</code> <code class="SG_Code">.A_WindowDots</code> <code class="SG_Code">.A_SocialIcon</code></header>
-          <div class="SG_Demo">
-            <span style="background:var(--color-field);border-radius:999px;padding:16px 28px;width:320px"><input class="A_Input" placeholder="почта" aria-label="почта"></span>
-            <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-          </div>
-          <div class="SG_Demo SG_Demo--sky">
-            <a class="A_SocialIcon" href="#atoms" aria-label="вконтакте"><img src="assets/img/vk.svg" alt=""></a>
-            <a class="A_SocialIcon" href="#atoms" aria-label="телеграм"><img src="assets/img/tg.svg" alt=""></a>
-            <span class="A_WindowDots" style="color:#fff" aria-hidden="true"><span></span><span></span><span></span></span>
-          </div>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.A_Character</code> <code class="SG_Code">.A_Decor</code> <code class="SG_Code">.A_Wordmark</code><span>фирменная графика, всегда alt=""</span></header>
-          <div class="SG_Demo SG_Demo--gallery">
-            <img src="assets/img/char-pink.png" alt="" height="160">
-            <img src="assets/img/char-blue.png" alt="" height="160">
-            <img src="assets/img/char-green.png" alt="" height="160">
-            <img src="assets/img/arrow-violet.svg" alt="" height="60">
-            <img src="assets/img/arrow-blue.svg" alt="" height="60">
-            <img src="assets/img/exclaim.svg" alt="" height="80">
-            <img src="assets/img/quotes.svg" alt="" height="40">
-            <img src="assets/img/cursor-pink.svg" alt="" height="50">
-            <img src="assets/img/squares-green.svg" alt="" height="80">
-          </div>
-          <div class="SG_Demo"><img src="assets/img/wordmark.svg" alt="цифрик" width="400"></div>
-        </article>
-      </section>
-
-      <!-- M · Молекулы -->
-      <section class="SG_Section" id="molecules">
-        <h2 class="SG_Title">M · молекулы</h2>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.M_Nav</code><span>A_NavItem × 5</span></header>
-          <div class="SG_Demo">
-            <nav class="M_Nav" aria-label="пример меню"><ul class="M_Nav__list">
-              <li><a class="A_NavItem A_NavItem--active" href="#molecules">главная</a></li>
-              <li><a class="A_NavItem" href="#molecules">о нас</a></li>
-              <li><a class="A_NavItem" href="#molecules">истории</a></li>
-              <li><a class="A_NavItem" href="#molecules">тесты</a></li>
-              <li><a class="A_NavItem" href="#molecules">игры</a></li>
-            </ul></nav>
-          </div>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.M_WindowBar</code><span>A_WindowDots + адрес + A_Arrow</span></header>
-          <div class="SG_Demo SG_Demo--column">
-            <div class="M_WindowBar W_Window" style="width:420px">
-              <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="M_WindowBar__address">tsifrik.media.adc</span>
-              <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
-            </div>
-          </div>
-          <div class="SG_Demo SG_Demo--sky">
-            <div class="M_WindowBar M_WindowBar--on-sky" style="width:420px">
-              <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="M_WindowBar__address">tsifrik.media.adc</span>
-            </div>
-          </div>
-          <p class="SG_Mods">модификатор: <code class="SG_Code">--on-sky</code></p>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.M_SubscribeField</code><span>A_Input + A_IconButton--send</span></header>
-          <div class="SG_Demo">
-            <div class="M_SubscribeField" style="width:480px">
-              <input class="A_Input" type="email" placeholder="почта" aria-label="почта">
-              <button class="A_IconButton A_IconButton--send" type="button" aria-label="отправить"><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-            </div>
-          </div>
-          <p class="SG_Mods">состояние ошибки: <code class="SG_Code">--error</code></p>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.M_FeatureCard</code><span>внутри обёртки W_Window</span></header>
-          <div class="SG_Demo">
-            <article class="M_FeatureCard W_Window" style="width:396px">
-              <div class="M_WindowBar">
-                <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="M_WindowBar__address">tsifrik.media.adc</span>
-                <svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg>
-              </div>
-              <h3 class="M_FeatureCard__title">
-                <span class="M_FeatureCard__line">реальные<svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
-                <span class="M_FeatureCard__line M_FeatureCard__line--indent"><span class="M_FeatureCard__pixel">(</span>ситуации<span class="M_FeatureCard__pixel">)</span></span>
-              </h3>
-              <p class="M_FeatureCard__text">разбираем то, что правда может встретиться в играх, чатах и соцсетях</p>
-            </article>
-          </div>
-          <p class="SG_Mods">части: <code class="SG_Code">__title</code> <code class="SG_Code">__line</code> <code class="SG_Code">__pixel</code> <code class="SG_Code">__text</code></p>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.M_InteractiveCard</code><span>A_PixelTitle + A_IconButton + A_Tag + A_Button</span></header>
-          <div class="SG_Demo">
-            <article class="M_InteractiveCard" style="width:616px">
-              <div class="M_InteractiveCard__head">
-                <h3 class="A_PixelTitle A_PixelTitle--card">тесты</h3>
-                <button class="A_IconButton A_IconButton--plus" type="button" aria-expanded="false" aria-controls="sg-more" aria-label="подробнее">+</button>
-              </div>
-              <p class="M_InteractiveCard__text">короткие вопросы про знакомые ситуации: переписки, личные данные</p>
-              <div class="M_InteractiveCard__more" id="sg-more"><div><ul><li>какой пароль надёжный</li><li>что безопасно рассказывать о себе</li></ul></div></div>
-              <div class="M_InteractiveCard__footer">
-                <ul class="M_InteractiveCard__tags"><li class="A_Tag A_Tag--pink">#5_минут</li><li class="A_Tag A_Tag--pink">#10_вопросов</li></ul>
-                <a class="A_Button A_Button--dark A_Button--s" href="#molecules">пройти</a>
-              </div>
-            </article>
-          </div>
-          <p class="SG_Mods">состояние: <code class="SG_Code">--open</code> (включается кнопкой «+»)</p>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">.M_FooterLinks</code> <code class="SG_Code">.M_Socials</code></header>
-          <div class="SG_Demo SG_Demo--sky" style="color:#fff">
-            <div class="M_FooterLinks">
-              <p class="M_FooterLinks__title">навигация</p>
-              <a class="M_FooterLinks__link" href="#molecules">о нас</a>
-              <a class="M_FooterLinks__link" href="#molecules">истории</a>
-              <a class="M_FooterLinks__link M_FooterLinks__link--accent" href="styleguide.html">стайлгайд</a>
-            </div>
-            <ul class="M_Socials">
-              <li><a class="A_SocialIcon" href="#molecules" aria-label="вконтакте"><img src="assets/img/vk.svg" alt=""></a></li>
-              <li><a class="A_SocialIcon" href="#molecules" aria-label="телеграм"><img src="assets/img/tg.svg" alt=""></a></li>
+        </nav>
+        <nav class="O_Sections" id="sections" aria-label="Разделы стайлгайда">
+          <button class="O_Sections__bar" type="button" aria-expanded="false" aria-controls="sections-list"><i aria-hidden="true"></i><span>Разделы стайлгайда</span></button>
+          <div class="O_Sections__list" id="sections-list" hidden>
+            <ul>
+              <li><a href="#about">О цифрике и тон</a></li>
+              <li><a href="#logo">Логотип</a></li>
+              <li><a href="#colors">Цвета</a></li>
+              <li><a href="#fonts">Шрифты</a></li>
+              <li><a href="#heroes">Персонажи</a></li>
+              <li><a href="#graphics">Графика и эффекты</a></li>
+              <li><a href="#icons">Иконки</a></li>
+              <li><a href="#photo">Фотостиль</a></li>
+              <li><a href="#grid">Сетка и радиусы</a></li>
+              <li><a href="#buttons">Кнопки и капсулы</a></li>
+              <li><a href="#cards">Карточки</a></li>
+              <li><a href="#rules">Можно и нельзя</a></li>
+              <li><a href="#media">Носители</a></li>
+              <li><button type="button" data-pause aria-pressed="false">Анимации<span class="O_Aside__state">вкл</span></button></li>
             </ul>
           </div>
-        </article>
-      </section>
-
-      <!-- O · Организмы -->
-      <section class="SG_Section" id="organisms">
-        <h2 class="SG_Title">O · организмы</h2>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">header.O_Header</code><span>A_Logo + M_Nav + A_Button</span></header>
-          <div class="SG_Demo SG_Demo--wide">
-            <div class="O_Header" style="width:100%">
-              <div class="O_Header__inner" style="padding-inline:24px">
-                <a class="A_Logo" href="index.html"><img src="assets/img/logo.svg" alt="цифрик" width="125" height="35"></a>
-                <nav class="M_Nav" aria-label="пример шапки"><ul class="M_Nav__list">
-                  <li><a class="A_NavItem A_NavItem--active" href="#organisms">главная</a></li>
-                  <li><a class="A_NavItem" href="#organisms">о нас</a></li>
-                  <li><a class="A_NavItem" href="#organisms">истории</a></li>
-                </ul></nav>
-                <a class="A_Button A_Button--dark" href="#organisms">в список ожидания</a>
+        </nav>
+        <div class="O_Content">
+          <section class="P_Section" id="about" aria-label="О цифрике и тон" data-scene="about">
+            <header class="W_Head" data-enter>
+              <span class="A_Tag">бренд</span>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 37.5"><img src="assets/img/title-about.svg" alt="о цифрике" width="265" height="37.5" loading="lazy"></span><span class="for-mobile">О цифрике и тон</span></h2>
+              <p class="A_Text A_Text--lead">медиа цифровой безопасности для детей. не ограждаем от интернета — учим безопасно действовать в нём.</p>
+            </header>
+            <article class="P_Mission M_Panel M_Panel--violet for-desktop" data-enter>
+              <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 785.5; --y: 255.4; --w: 481.6; --rot: 2.24deg; --c: var(--cloud-mission)"><use href="#cloud-shape"/></svg>
+              <h3 class="A_Tag A_Tag--card">миссия</h3>
+              <p class="P_Mission__text"><img src="assets/img/text-mission.svg" alt="стремимся помочь детям чувствовать себя уверенно и безопасно в интернете без запугивания" width="465" height="104" loading="lazy"></p>
+              <div class="A_Hero is-float" data-hero="zoya" style="--x: 773.2; --y: 184; --w: 388.3; --rot: 0deg; --period: 5.6s; --phase: -1s">
+                <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-joy.webp" alt="Зоя радуется" width="1120" height="1120" loading="lazy"></div></div>
+              </div>
+            </article>
+            <article class="M_MissionM for-mobile">
+              <h3>Миссия</h3>
+              <p>Стремимся помочь детям чувствовать себя уверенно и безопасно в интернете без запугивания</p>
+            </article>
+            <div class="for-mobile W_Thumb"><div class="P_Essence M_Card"><span class="A_Tag A_Tag--sky">суть</span><img src="assets/img/text-essence.svg" alt="учиться цифровой грамотности через собственный выбор" width="501" height="53.5" loading="lazy"></div></div>
+            <ul class="P_Traits for-desktop" data-enter>
+              <li style="--w: 131.4; --c: var(--color-bg-surface)">характер</li>
+              <li style="--w: 182.6; --c: var(--color-brand-blue)">внимательный</li>
+              <li style="--w: 166.9; --c: var(--color-brand-violet)">любопытный</li>
+              <li style="--w: 94; --c: var(--color-brand-leaf)">честный</li>
+              <li style="--w: 139.3; --c: var(--color-brand-magenta)">с юмором</li>
+              <li style="--w: 149.8; --c: var(--color-brand-sky)">спокойный</li>
+            </ul>
+            <h3 class="A_Heading for-mobile">Характер</h3>
+            <p class="A_Text for-mobile">Внимательный, любопытный, честный, с юмором и спокойный.</p>
+            <ul class="P_Values" data-enter>
+              <li class="P_Values__item" style="--rot: 3deg"><article class="P_Values__card M_Card M_Lift"><img src="assets/img/icon-cursor-blue.svg" alt="" width="56" height="56" loading="lazy"><h3>практика</h3><p>учим действовать в интернете, а не прятаться от него</p></article></li>
+              <li class="P_Values__item" style="--rot: -2deg"><article class="P_Values__card M_Card M_Lift"><img src="assets/img/icon-heart-pink.svg" alt="" width="56" height="56" loading="lazy"><h3>уважение к ребёнку</h3><p>говорим на равных. ребёнок сам делает выбор</p></article></li>
+              <li class="P_Values__item" style="--rot: 1deg"><article class="P_Values__card M_Card M_Lift"><img src="assets/img/icon-expand-purple.svg" alt="" width="56" height="56" loading="lazy"><h3>внимательность</h3><p>замечать детали, задавать вопросы, проверять</p></article></li>
+              <li class="P_Values__item" style="--rot: -3deg"><article class="P_Values__card M_Card M_Lift"><img src="assets/img/icon-lock-darkblue.svg" alt="" width="56" height="56" loading="lazy"><h3>доверие</h3><p>честность и прозрачность между ребёнком, семьёй и нами</p></article></li>
+              <li class="P_Values__item" style="--rot: 2deg"><article class="P_Values__card M_Card M_Lift"><img src="assets/img/icon-bulb-yellow.svg" alt="" width="56" height="56" loading="lazy"><h3>право на ошибку</h3><p>ошибка в игре — нормально. объясняем, не стыдим</p></article></li>
+              <li class="P_Values__item" style="--rot: -1deg"><article class="P_Values__card M_Card M_Lift"><img src="assets/img/icon-globe-green.svg" alt="" width="56" height="56" loading="lazy"><h3>открытость</h3><p>бесплатно и доступно каждому ребёнку и школе</p></article></li>
+            </ul>
+            <article class="P_Essence M_Card for-desktop" data-enter><h3 class="A_Tag A_Tag--sky">суть</h3><p><img src="assets/img/text-essence.svg" alt="учиться цифровой грамотности через собственный выбор" width="501" height="53.5" loading="lazy"></p></article>
+            <h3 class="A_Heading for-mobile">Тон голоса</h3>
+            <article class="P_Tone M_Panel M_Panel--green" data-enter>
+              <h3 class="A_Tag A_Tag--card for-desktop">тон голоса</h3>
+              <p class="P_Tone__text A_Text">говорим на «ты», коротко и живо, как старший брат. задаём вопросы вместо готовых правил, хвалим за внимательность, не пугаем и не стыдим.</p>
+              <p class="P_Tone__sample" data-step>✓&nbsp; заметил подвох? круто! что тебя насторожило?</p>
+              <p class="P_Tone__sample P_Tone__sample--bad" data-step>✕&nbsp; никогда не переходи по ссылкам! это очень опасно.</p>
+              <div class="A_Hero is-float" data-hero="hesha" style="--x: 706.4; --y: 222.1; --w: 402.1; --rot: -5.1deg; --period: 6.8s; --phase: -2s">
+                <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-wink.webp" alt="Хеша подмигивает" width="1120" height="1120" loading="lazy"></div></div>
+              </div>
+            </article>
+            <article class="P_Persona M_Card W_Thumb" data-enter>
+              <h3 class="A_Tag A_Tag--sky">личность бренда</h3>
+              <p><img class="P_Persona__text" src="assets/img/text-persona.svg" alt="Цифрик — студент 19 лет, старший брат, который разбирается в интернете. Архетип: мудрец-детектив + славный малый." width="465" height="181" loading="lazy"></p>
+              <ul>
+                <li><img src="assets/img/persona-1.webp" alt="Студент на улице с телефоном" width="277" height="265" loading="lazy"></li>
+                <li><img src="assets/img/persona-2.webp" alt="Студент в дороге" width="277" height="265" loading="lazy"></li>
+                <li><img src="assets/img/persona-3.webp" alt="Студент за работой" width="277" height="265" loading="lazy"></li>
+              </ul>
+            </article>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="logo" aria-label="Логотип" data-scene="logo">
+            <header class="W_Head" data-enter>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 27.5"><img src="assets/img/title-logo.svg" alt="логотип" width="205" height="27.5" loading="lazy"></span><span class="for-mobile">Логотип</span></h2>
+            </header>
+            <div class="M_Columns">
+              <p class="A_Text">логотип цифрика — слово, собранное из пикселей, как надпись на экране старой игры. полный вариант используем на сайте, в документах и на крупных носителях.</p>
+              <p class="A_Text">знак — пиксельная буква «ц». он работает там, где мало места: аватар, иконка вкладки, стикер, значок.</p>
+            </div>
+            <div class="W_Thumb W_Stack" data-enter>
+              <div class="P_LogoMain M_Panel M_Panel--sky M_Center" data-pixels><svg class="A_Logo" viewBox="0 0 440 94.3" role="img" aria-label="цифрик"><use href="#logo-shape"/></svg></div>
+              <div class="M_Row M_Row--wide">
+                <div class="P_LogoSign M_Panel M_Panel--sky-sign M_Center"><svg class="A_Sign" viewBox="0 0 146.2 190" aria-hidden="true"><use href="#sign-shape"/></svg></div>
+                <div class="P_LogoUse M_Panel M_Panel--violet-deep"><div class="P_LogoUse__card"><span class="P_LogoUse__avatar M_Center"><svg class="A_Sign" viewBox="0 0 146.2 190" aria-hidden="true"><use href="#sign-shape"/></svg></span><span><b class="P_LogoUse__name">цифрик</b><span class="P_LogoUse__sub">12 тыс. подписчиков</span></span></div></div>
               </div>
             </div>
-          </div>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">form.O_SubscribeForm.W_Window</code><span>M_WindowBar + текст + M_SubscribeField</span></header>
-          <div class="SG_Demo SG_Demo--pink">
-            <form class="O_SubscribeForm W_Window" novalidate>
-              <div class="M_WindowBar">
-                <span class="A_WindowDots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="M_WindowBar__address">tsifrik.media.adc</span>
-              </div>
-              <div class="O_SubscribeForm__body">
-                <h3 class="O_SubscribeForm__title">давай дружить!</h3>
-                <p class="O_SubscribeForm__text">оставь почту, чтобы получать новости о нашем медиа!</p>
-                <div class="M_SubscribeField">
-                  <input class="A_Input" type="email" placeholder="почта" aria-label="почта">
-                  <button class="A_IconButton A_IconButton--send" type="button" aria-label="отправить"><svg class="A_Arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <h3 class="A_Heading">построение и охранное поле</h3>
+            <div class="M_Columns">
+              <p class="A_Text">знак собран по сетке из пяти равных модулей: каждая линия — целый пиксель, без полутонов и скруглений. логотип строится по тому же модулю.</p>
+              <p class="A_Text">охранное поле — свободная зона вокруг логотипа. x — высота буквы «ц»: поле логотипа x/2, у отдельного знака — x/3 его высоты.</p>
+            </div>
+            <div class="W_Thumb W_Stack" data-enter>
+              <div class="M_Row M_Row--wide">
+                <figure class="P_Construct M_Card">
+                  <svg class="P_Construct__grid W_Guide" viewBox="0 0 216 270" role="img" aria-label="Знак на сетке 12 на 15 модулей"><use href="#sign-shape" transform="translate(18 18) scale(1.2312 1.2316)"/><line x1="0" y1="0" x2="0" y2="270"/><line x1="18" y1="0" x2="18" y2="270"/><line x1="36" y1="0" x2="36" y2="270"/><line x1="54" y1="0" x2="54" y2="270"/><line x1="72" y1="0" x2="72" y2="270"/><line x1="90" y1="0" x2="90" y2="270"/><line x1="108" y1="0" x2="108" y2="270"/><line x1="126" y1="0" x2="126" y2="270"/><line x1="144" y1="0" x2="144" y2="270"/><line x1="162" y1="0" x2="162" y2="270"/><line x1="180" y1="0" x2="180" y2="270"/><line x1="198" y1="0" x2="198" y2="270"/><line x1="216" y1="0" x2="216" y2="270"/><line x1="0" y1="0" x2="216" y2="0"/><line x1="0" y1="18" x2="216" y2="18"/><line x1="0" y1="36" x2="216" y2="36"/><line x1="0" y1="54" x2="216" y2="54"/><line x1="0" y1="72" x2="216" y2="72"/><line x1="0" y1="90" x2="216" y2="90"/><line x1="0" y1="108" x2="216" y2="108"/><line x1="0" y1="126" x2="216" y2="126"/><line x1="0" y1="144" x2="216" y2="144"/><line x1="0" y1="162" x2="216" y2="162"/><line x1="0" y1="180" x2="216" y2="180"/><line x1="0" y1="198" x2="216" y2="198"/><line x1="0" y1="216" x2="216" y2="216"/><line x1="0" y1="234" x2="216" y2="234"/><line x1="0" y1="252" x2="216" y2="252"/><line x1="0" y1="270" x2="216" y2="270"/></svg>
+                  <figcaption class="A_Caption">модуль m = толщина пикселя. знак — 10 × 13 m, штрих — 2 m</figcaption>
+                </figure>
+                <div class="P_Construct M_Card">
+                  <svg class="P_Construct__zone W_Guide" viewBox="0 0 282.2 95.2" role="img" aria-label="Охранное поле логотипа: x пополам с каждой стороны"><g class="W_Ghost"><use href="#sign-shape" transform="translate(2.5 0) scale(0.1163 0.1163)"/><use href="#sign-shape" transform="translate(2.5 73.1) scale(0.1163 0.1163)"/><use href="#sign-shape" transform="translate(262.7 0) scale(0.1163 0.1163)"/><use href="#sign-shape" transform="translate(262.7 73.1) scale(0.1163 0.1163)"/></g><use href="#logo-shape" transform="translate(22.1 22.1) scale(0.5409)"/><line x1="0" y1="0" x2="0" y2="95.2"/><line x1="22.1" y1="0" x2="22.1" y2="95.2"/><line x1="260.1" y1="0" x2="260.1" y2="95.2"/><line x1="282.2" y1="0" x2="282.2" y2="95.2"/><line x1="0" y1="0" x2="282.2" y2="0"/><line x1="0" y1="22.1" x2="282.2" y2="22.1"/><line x1="0" y1="73.1" x2="282.2" y2="73.1"/><line x1="0" y1="95.2" x2="282.2" y2="95.2"/><text x="0" y="-7">x/2</text><text x="291" y="52">x</text><text x="260" y="112">x/2</text></svg>
                 </div>
               </div>
-            </form>
-          </div>
-        </article>
-
-        <article class="SG_Item">
-          <header class="SG_Item__head"><code class="SG_Code">ul.O_FeatureList.W_Row</code> <code class="SG_Code">ul.O_InteractiveList.W_Stack</code> <code class="SG_Code">footer.O_Footer</code> <code class="SG_Code">.O_Marquee</code></header>
-          <p class="SG_Hint">Эти организмы целиком живут на <a href="index.html">главной</a>: включи «показать уровни UDF» там же — переключатель запоминается.</p>
-        </article>
-      </section>
-
-      <!-- W · Обёртки -->
-      <section class="SG_Section" id="wrappers">
-        <h2 class="SG_Title">W · обёртки</h2>
-        <p class="SG_Lead">Обёртка не несёт контента: она даёт форму, сетку, отступы или фон. Её можно убрать, и смысл останется — поменяется только раскладка.</p>
-
-        <div class="SG_Grid">
-          <article class="SG_Item">
-            <header class="SG_Item__head"><code class="SG_Code">.W_Window</code><span>белое окно: обводка 2px, радиус 30</span></header>
-            <div class="SG_Demo"><div class="W_Window SG_Slot" style="width:280px;height:140px">слот</div></div>
-          </article>
-          <article class="SG_Item">
-            <header class="SG_Item__head"><code class="SG_Code">.W_Band</code><span>градиентная полоса за секцией</span></header>
-            <div class="SG_Demo SG_Demo--column">
-              <div class="SG_BandDemo"><div class="W_Band W_Band--sky"></div></div>
-              <div class="SG_BandDemo"><div class="W_Band W_Band--pink"></div></div>
+              <div class="P_SignZone M_Panel M_Panel--sky-pale">
+                <svg class="W_Guide" viewBox="0 0 224 260" role="img" aria-label="Охранное поле знака: x на три с каждой стороны"><g class="W_Ghost W_Ghost--white"><use href="#sign-shape" transform="translate(6 0) scale(0.2736 0.2737)"/><use href="#sign-shape" transform="translate(178 0) scale(0.2736 0.2737)"/><use href="#sign-shape" transform="translate(6 208) scale(0.2736 0.2737)"/><use href="#sign-shape" transform="translate(178 208) scale(0.2736 0.2737)"/></g><use class="P_SignZone__sign" href="#sign-shape" transform="translate(52 52) scale(0.8208 0.8211)"/><line x1="0" y1="0" x2="0" y2="260"/><line x1="52" y1="0" x2="52" y2="260"/><line x1="172" y1="0" x2="172" y2="260"/><line x1="224" y1="0" x2="224" y2="260"/><line x1="0" y1="0" x2="224" y2="0"/><line x1="0" y1="52" x2="224" y2="52"/><line x1="0" y1="208" x2="224" y2="208"/><line x1="0" y1="260" x2="224" y2="260"/><text x="15" y="-7">x/3</text><text x="233" y="134">x</text><text x="187" y="277">x/3</text></svg>
+              </div>
             </div>
-          </article>
-          <article class="SG_Item">
-            <header class="SG_Item__head"><code class="SG_Code">.W_Row</code><span>ряд, gap 40</span></header>
-            <div class="SG_Demo"><div class="W_Row" style="width:100%"><div class="SG_Slot">1</div><div class="SG_Slot">2</div><div class="SG_Slot">3</div></div></div>
-          </article>
-          <article class="SG_Item">
-            <header class="SG_Item__head"><code class="SG_Code">.W_Stack</code><span>столбик, gap 16</span></header>
-            <div class="SG_Demo"><div class="W_Stack" style="width:100%"><div class="SG_Slot">1</div><div class="SG_Slot">2</div><div class="SG_Slot">3</div></div></div>
-          </article>
-          <article class="SG_Item">
-            <header class="SG_Item__head"><code class="SG_Code">.W_Container</code> <code class="SG_Code">.W_Section</code><span>1280 по центру + поля; отступы секции 120/80</span></header>
-            <div class="SG_Demo"><div class="SG_Slot" style="width:100%">контент 1280</div></div>
-          </article>
+            <p class="A_Text A_Small for-mobile">модуль m = толщина пикселя. знак — 10 × 13 m, штрих — 2 m</p>
+            <h3 class="A_Heading">минимальный размер</h3>
+            <div class="P_MinSize M_Card W_Thumb">
+              <figure style="--x: 128; --w: 200"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><figcaption class="A_Caption">200 px</figcaption></figure>
+              <figure style="--x: 356; --w: 120"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><figcaption class="A_Caption is-muted">120 px</figcaption></figure>
+              <figure style="--x: 504; --w: 72"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><figcaption class="A_Caption">72 px</figcaption></figure>
+              <figure style="--x: 648; --w: 56"><svg class="A_Sign" viewBox="0 0 146.2 190" aria-hidden="true"><use href="#sign-shape"/></svg><figcaption class="A_Caption">56 px</figcaption></figure>
+              <figure style="--x: 726; --w: 36"><svg class="A_Sign" viewBox="0 0 146.2 190" aria-hidden="true"><use href="#sign-shape"/></svg><figcaption class="A_Caption is-muted">36 px</figcaption></figure>
+              <figure style="--x: 784; --w: 24"><svg class="A_Sign" viewBox="0 0 146.2 190" aria-hidden="true"><use href="#sign-shape"/></svg><figcaption class="A_Caption">24 px</figcaption></figure>
+              <hr>
+            </div>
+            <p class="A_Text A_Small for-mobile">Логотип — 200, 120 и 72 px. Знак — 56, 36 и 24 px.</p>
+            <h3 class="A_Heading">цветовые версии</h3>
+            <div class="W_Thumb" data-enter>
+              <div class="P_Versions M_Row"><div class="M_Card M_Card--solid M_Center"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg></div><div class="M_Panel M_Panel--night M_Center is-light"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg></div><div class="M_Panel M_Panel--sky M_Center is-light"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg></div></div>
+              <p class="M_Labels A_Caption"><span>основная · тёмная</span><span>инверсия · белая</span><span>на фирменном цвете</span></p>
+            </div>
+            <p class="A_Text P_LogoMono">для одноцветной печати, гравировки и тиснения есть монохромная версия — чистый чёрный или чистый белый, без градиентов и текстуры.</p>
+            <h3 class="A_Heading"><span class="for-desktop">логотип на фирменных цветах</span><span class="for-mobile">На фирменных цветах</span></h3>
+            <ul class="P_Brand W_Full W_Thumb" data-enter>
+              <li class="M_Panel M_Panel--sky is-light"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><span>#00b5ff</span></li>
+              <li class="M_Panel M_Panel--blue is-light"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><span>#2b87ef</span></li>
+              <li class="M_Panel M_Panel--violet-deep is-light"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><span>#986aff</span></li>
+              <li class="M_Panel M_Panel--pink-pale"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><span>#ffc3ff</span></li>
+              <li class="M_Panel M_Panel--yellow-pale"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><span>#fdfb7f</span></li>
+              <li class="M_Panel M_Panel--green-pale"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><span>#9df88d</span></li>
+            </ul>
+            <h3 class="A_Heading">не одобряем</h3>
+            <div class="P_No W_Full W_Thumb">
+              <figure><div class="P_No__stretch M_Card M_Center"><svg class="A_Logo" preserveAspectRatio="none" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">растягивать</figcaption></figure>
+              <figure><div class="P_No__paint M_Panel M_Panel--sky M_Center"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">перекрашивать</figcaption></figure>
+              <figure><div class="P_No__pale M_Panel M_Panel--yellow-pale M_Center"><svg class="A_Sign" viewBox="0 0 146.2 190" aria-hidden="true"><use href="#sign-shape"/></svg><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">светлое на светлом</figcaption></figure>
+              <figure><div class="P_No__turn M_Panel M_Panel--night M_Center"><svg class="A_Sign" viewBox="0 0 146.2 190" aria-hidden="true"><use href="#sign-shape"/></svg><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">поворачивать</figcaption></figure>
+              <figure><div class="P_No__shadow M_Card M_Center"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">тени и обводки</figcaption></figure>
+              <figure><div class="P_No__font M_Card M_Center"><span>цифрик</span><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">набирать шрифтом</figcaption></figure>
+              <figure><div class="M_Card M_Center"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><span class="P_No__badge">−50%</span><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">заходить в поле</figcaption></figure>
+              <figure><div class="P_No__mess M_Panel M_Panel--mess M_Center"><svg class="A_Logo" viewBox="0 0 440 94.3" aria-hidden="true"><use href="#logo-shape"/></svg><svg class="A_Strike" viewBox="0 0 223 177" aria-hidden="true"><line x1="28" y1="149" x2="148.2" y2="28.8"/></svg></div><figcaption class="A_Caption">пёстрый фон</figcaption></figure>
+            </div>
+            <p class="A_Text A_Small for-mobile">Не растягиваем, не перекрашиваем и не поворачиваем логотип. Сохраняем контраст и охранное поле. Не добавляем тени и обводки.</p>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="colors" aria-label="Цвета" data-scene="colors">
+            <header class="W_Head" data-enter>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 32.5"><img src="assets/img/title-colors.svg" alt="цвета" width="145" height="32.5" loading="lazy"></span><span class="for-mobile">Цвета</span></h2>
+            </header>
+            <ul class="P_Colors" data-enter>
+              <li class="M_Panel M_Panel--sky-bright" style="--c: var(--color-brand-sky)"><button class="A_Tag A_Copy" type="button" data-copy="#00B5FF" aria-label="Скопировать #00B5FF">#00B5FF</button></li>
+              <li class="M_Panel M_Panel--blue-soft" style="--c: var(--color-brand-blue)"><button class="A_Tag A_Copy" type="button" data-copy="#2B87EF" aria-label="Скопировать #2B87EF">#2B87EF</button></li>
+              <li class="M_Panel M_Panel--violet-pale" style="--c: var(--color-brand-violet)"><button class="A_Tag A_Copy" type="button" data-copy="#986AFF" aria-label="Скопировать #986AFF">#986AFF</button></li>
+              <li class="M_Panel M_Panel--pink-soft" style="--c: var(--color-brand-pink)"><button class="A_Tag A_Copy" type="button" data-copy="#FFC3FF" aria-label="Скопировать #FFC3FF">#FFC3FF</button></li>
+              <li class="M_Panel M_Panel--yellow-soft" style="--c: var(--color-brand-yellow)"><button class="A_Tag A_Copy" type="button" data-copy="#FDFB7F" aria-label="Скопировать #FDFB7F">#FDFB7F</button></li>
+              <li class="M_Panel M_Panel--green-soft" style="--c: var(--color-brand-green)"><button class="A_Tag A_Copy" type="button" data-copy="#9DF88D" aria-label="Скопировать #9DF88D">#9DF88D</button></li>
+            </ul>
+            <h3 class="A_Heading A_Heading--m">одобряемые сочетания</h3>
+            <ul class="P_Pairs W_Full W_Thumb">
+              <li class="P_Pair P_Pair--sky is-inv M_Panel M_Panel--flat"><b>Аа</b><span class="A_Tag A_Tag--accent is-ink" style="--c: var(--color-brand-yellow)">акцент</span></li>
+              <li class="P_Pair P_Pair--violet is-inv M_Panel M_Panel--flat"><b>Аа</b><span class="A_Tag A_Tag--accent is-ink" style="--c: var(--color-brand-pink)">акцент</span></li>
+              <li class="P_Pair P_Pair--blue is-inv M_Panel M_Panel--flat"><b>Аа</b><span class="A_Tag A_Tag--accent is-ink" style="--c: var(--color-brand-green)">акцент</span></li>
+              <li class="P_Pair P_Pair--pink is-ink M_Panel M_Panel--flat"><b>Аа</b><span class="A_Tag A_Tag--accent is-inv" style="--c: var(--color-brand-violet)">акцент</span></li>
+              <li class="P_Pair P_Pair--yellow is-ink M_Panel M_Panel--flat"><b>Аа</b><span class="A_Tag A_Tag--accent is-inv" style="--c: var(--color-brand-blue)">акцент</span></li>
+              <li class="P_Pair P_Pair--green is-ink M_Panel M_Panel--flat"><b>Аа</b><span class="A_Tag A_Tag--accent is-inv" style="--c: var(--color-brand-sky)">акцент</span></li>
+              <li class="P_Pair P_Pair--mist is-sky M_Panel M_Panel--flat"><b>Аа</b><span class="A_Tag A_Tag--accent is-inv" style="--c: var(--color-brand-sky)">акцент</span></li>
+              <li class="P_Pair P_Pair--surface is-ink M_Card M_Card--solid"><b>Аа</b><span class="A_Tag A_Tag--accent is-inv" style="--c: var(--color-brand-violet)">акцент</span></li>
+            </ul>
+            <h3 class="A_Heading A_Heading--m"><span class="for-desktop">а такое осуждаем</span><span class="for-mobile">Не одобряем</span></h3>
+            <div class="P_Pairs W_Full W_Thumb">
+              <figure><div class="M_Card M_Card--solid is-yellow"><b>Аа</b><svg class="A_Strike" viewBox="0 0 223 140" aria-hidden="true"><line x1="28" y1="112" x2="149" y2="28"/></svg></div><figcaption class="A_Caption">жёлтое на белом</figcaption></figure>
+              <figure><div class="M_Panel M_Panel--flat P_Pair--pink is-inv"><b>Аа</b><svg class="A_Strike" viewBox="0 0 223 140" aria-hidden="true"><line x1="28" y1="112" x2="149" y2="28"/></svg></div><figcaption class="A_Caption">белое на светлом</figcaption></figure>
+              <figure><div class="M_Panel M_Panel--rainbow is-violet"><b>Аа</b><span class="A_Tag A_Tag--accent is-inv" style="--c: var(--color-brand-blue)">акцент</span><svg class="A_Strike" viewBox="0 0 223 140" aria-hidden="true"><line x1="28" y1="112" x2="149" y2="28"/></svg></div><figcaption class="A_Caption">больше двух цветов</figcaption></figure>
+              <figure><div class="M_Panel M_Panel--flat P_Pair--ink is-inv"><b>Аа</b><svg class="A_Strike" viewBox="0 0 223 140" aria-hidden="true"><line x1="28" y1="112" x2="149" y2="28"/></svg></div><figcaption class="A_Caption">тёмные плашки</figcaption></figure>
+            </div>
+            <p class="A_Text A_Small for-mobile">Жёлтое на белом, белое на светлом, больше двух цветов и тёмные плашки.</p>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="fonts" aria-label="Шрифты" data-scene="fonts">
+            <header class="W_Head" data-enter>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 37.5"><img src="assets/img/title-fonts.svg" alt="шрифты" width="175" height="37.5" loading="lazy"></span><span class="for-mobile">Шрифты</span></h2>
+            </header>
+            <div class="M_Columns">
+              <p class="A_Text">better vcr — пиксельный шрифт заголовков, голос цифрика. он похож на надпись на экране старой приставки и связывает текст с логотипом и героями.</p>
+              <p class="A_Text">onest — спокойный и легко читается детьми 7–13 лет на любом экране. Интонация мягче и ближе к переписке с другом, чем к школьным правилам.</p>
+            </div>
+            <div class="P_FontRow M_Row">
+              <div class="P_Font P_Font--pixel M_Panel M_Panel--violet"><img src="assets/img/font-vcr.svg" alt="Аа" width="165" height="105" loading="lazy"><span class="P_Font__name">better vcr</span></div>
+              <div class="P_Font M_Card"><span class="P_Font__sample">аа</span><span class="P_Font__name">onest</span></div>
+            </div>
+            <ul class="P_ScaleM for-mobile"><li>h1 · 64 / 105%</li><li>h2 · 40–48 / 105%</li><li>h3 · onest bold 32 / 120%</li><li>текст · onest 17 / 140%</li><li>подпись · onest medium 14</li></ul>
+            <dl class="P_Scale M_Card W_Full W_Thumb">
+              <div><dt>h1 · 64 / 105%</dt><dd style="--h: 119"><img src="assets/img/font-h1.svg" alt="образец заголовка h1" width="424" height="119" loading="lazy"></dd></div>
+              <div><dt>h2 · 40–48 / 105%</dt><dd style="--h: 74.5"><img src="assets/img/font-h2.svg" alt="образец заголовка h2" width="265" height="75" loading="lazy"></dd></div>
+              <div><dt>h3 · onest bold 32 / 120%</dt><dd class="A_Heading P_Scale__h3">заголовок карточки</dd></div>
+              <div><dt>текст · onest 17 / 140%</dt><dd class="P_Scale__text">основной текст статьи читается спокойно и без пестроты</dd></div>
+              <div><dt>подпись · onest medium 14</dt><dd class="A_Caption">6 минут · для 7–13 лет</dd></div>
+            </dl>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="heroes" aria-label="Персонажи" data-scene="heroes">
+            <header class="W_Head" data-enter>
+              <span class="A_Tag">константы</span>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 32.5"><img src="assets/img/title-heroes.svg" alt="персонажи" width="265" height="32.5" loading="lazy"></span><span class="for-mobile">Персонажи</span></h2>
+            </header>
+            <div class="M_Columns">
+              <p class="A_Text">зоя, хеша и сеня — герои цифрика. каждый отвечает за свою тему: обман, пароли или фейки</p>
+              <p class="A_Text">герой выходит за край плашки. его эмоция отвечает на действие ребёнка</p>
+            </div>
+            <ul class="P_HeroRow M_Row W_Full" data-enter>
+              <li><button class="P_Hero M_Panel M_Panel--pink" type="button" data-gesture="zoya" aria-label="Зоя, показать жест">
+                  <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 258.9; --y: 337.9; --w: 323; --rot: 2.2deg; --c: var(--cloud-zoya)"><use href="#cloud-shape"/></svg>
+                  <div class="A_Hero" data-hero="zoya" style="--x: 150.6; --y: 132.6; --w: 236; --rot: 8.3deg">
+                    <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-calm.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+                  </div>
+                  <img style="--nx: 105.1" class="P_Hero__name" src="assets/img/name-zoya.svg" alt="" width="90.6" height="29.3" loading="lazy">
+              </button></li>
+              <li><button class="P_Hero M_Panel M_Panel--green" type="button" data-gesture="hesha" aria-label="Хеша, показать жест">
+                  <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 258.9; --y: 331.6; --w: 323; --rot: 2.2deg; --c: var(--cloud-hesha)"><use href="#cloud-shape"/></svg>
+                  <div class="A_Hero" data-hero="hesha" style="--x: 150.7; --y: 134.1; --w: 236; --rot: -12.1deg">
+                    <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-calm.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+                  </div>
+                  <img style="--nx: 89.4" class="P_Hero__name" src="assets/img/name-hesha.svg" alt="" width="122.5" height="29.3" loading="lazy">
+              </button></li>
+              <li><button class="P_Hero M_Panel M_Panel--sky-soft" type="button" data-gesture="senya" aria-label="Сеня, показать жест">
+                  <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 267; --y: 319; --w: 323; --rot: 2.2deg; --c: var(--cloud-senya)"><use href="#cloud-shape"/></svg>
+                  <div class="A_Hero" data-hero="senya" style="--x: 150.7; --y: 134.2; --w: 236; --rot: 7.9deg">
+                    <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-senya-calm.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+                  </div>
+                  <img style="--nx: 89.4" class="P_Hero__name" src="assets/img/name-senya.svg" alt="" width="122.5" height="29.3" loading="lazy">
+              </button></li>
+            </ul>
+            <h3 class="A_Heading A_Heading--s">эмоции героев</h3>
+            <ul class="P_Emotions W_Full" data-enter>
+              <li class="M_Card"><div class="A_Hero" style="--x: 150.7; --y: 96; --w: 198; --rot: 0deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-calm.webp" alt="Зоя" width="1120" height="1120" loading="lazy"></div></div>
+              </div><span class="A_Emotion">спокойствие</span></li>
+              <li class="M_Card"><div class="A_Hero" style="--x: 150.7; --y: 89; --w: 176; --rot: 0deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-surprise.webp" alt="Хеша" width="1120" height="1120" loading="lazy"></div></div>
+              </div><span class="A_Emotion">удивление</span></li>
+              <li class="M_Card"><div class="A_Hero" style="--x: 150.7; --y: 89; --w: 176; --rot: 0deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-senya-joy.webp" alt="Сеня" width="1120" height="1120" loading="lazy"></div></div>
+              </div><span class="A_Emotion">радость</span></li>
+              <li class="M_Card"><div class="A_Hero" style="--x: 150.7; --y: 89; --w: 176; --rot: 0deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-sad.webp" alt="Хеша" width="1120" height="1120" loading="lazy"></div></div>
+              </div><span class="A_Emotion">грусть</span></li>
+              <li class="M_Card"><div class="A_Hero" style="--x: 150.7; --y: 89; --w: 176; --rot: 0deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-senya-wink.webp" alt="Сеня" width="1120" height="1120" loading="lazy"></div></div>
+              </div><span class="A_Emotion">подмигивание</span></li>
+              <li class="M_Card"><div class="A_Hero" style="--x: 150.7; --y: 89; --w: 176; --rot: 0deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-thoughtful.webp" alt="Хеша" width="1120" height="1120" loading="lazy"></div></div>
+              </div><span class="A_Emotion">задумчивость</span></li>
+            </ul>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="graphics" aria-label="Графика и эффекты" data-scene="graphics">
+            <header class="W_Head" data-enter>
+              <span class="A_Tag">константы</span>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 37.5"><img src="assets/img/title-graphics.svg" alt="графика" width="205" height="37.5" loading="lazy"></span><span class="for-mobile">Графика и эффекты</span></h2>
+            </header>
+            <p class="A_Text W_Narrow">главный графический элемент — облако: мягкая форма светлого оттенка плашки. оно лежит под персонажем и уходит за край.</p>
+            <div class="W_Stack W_Full" data-enter>
+              <div class="P_Clouds M_Panel M_Panel--sky W_Thumb">
+                <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 325.5; --y: 323.4; --w: 529.8; --rot: 12.2deg; --c: var(--cloud-sky)"><use href="#cloud-shape"/></svg>
+                <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 763.5; --y: 292.2; --w: 481.6; --rot: 11.8deg; --c: var(--cloud-sky)"><use href="#cloud-shape"/></svg>
+                <span class="A_Tag A_Tag--l">облако</span>
+              </div>
+              <div class="P_CloudHero M_Panel M_Panel--pink W_Thumb">
+                <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 525.2; --y: 388.2; --w: 837.3; --rot: 10.5deg; --c: var(--cloud-pink)"><use href="#cloud-shape"/></svg>
+                <div class="A_Hero" style="--x: 485.3; --y: 304.4; --w: 833.7; --rot: -15.9deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-joy.webp" alt="Зоя выглядывает из-за облака" width="1120" height="1120" loading="lazy"></div></div>
+                </div>
+                <span class="A_Tag A_Tag--l">облако под персонажем</span>
+              </div>
+            </div>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="icons" aria-label="Иконки" data-scene="icons">
+            <header class="W_Head" data-enter>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 27.5"><img src="assets/img/title-icons.svg" alt="иконки" width="175" height="27.5" loading="lazy"></span><span class="for-mobile">Иконки</span></h2>
+            </header>
+            <ul class="P_Icons M_Card W_Full W_Thumb" data-enter>
+              <li><img src="assets/img/icon-chat-blue.svg" alt="" width="56" height="56" loading="lazy">chat</li>
+              <li><img src="assets/img/icon-lock-darkblue.svg" alt="" width="56" height="56" loading="lazy">lock</li>
+              <li><img src="assets/img/icon-alarm-purple.svg" alt="" width="56" height="56" loading="lazy">alarm</li>
+              <li><img src="assets/img/icon-trophy-pink.svg" alt="" width="56" height="56" loading="lazy">trophy</li>
+              <li><img src="assets/img/icon-heart-circle-yellow.svg" alt="" width="56" height="56" loading="lazy">heart-circle</li>
+              <li><img src="assets/img/icon-battery-full-green.svg" alt="" width="56" height="56" loading="lazy">battery-full</li>
+              <li><img src="assets/img/icon-battery-mid-blue.svg" alt="" width="56" height="56" loading="lazy">battery-mid</li>
+              <li><img src="assets/img/icon-battery-low-darkblue.svg" alt="" width="56" height="56" loading="lazy">battery-low</li>
+              <li><img src="assets/img/icon-cursor-purple.svg" alt="" width="56" height="56" loading="lazy">cursor</li>
+              <li><img src="assets/img/icon-expand-pink.svg" alt="" width="56" height="56" loading="lazy">expand</li>
+              <li><img src="assets/img/icon-collapse-yellow.svg" alt="" width="56" height="56" loading="lazy">collapse</li>
+              <li><img src="assets/img/icon-globe-green.svg" alt="" width="56" height="56" loading="lazy">globe</li>
+              <li><img src="assets/img/icon-pencil-blue.svg" alt="" width="56" height="56" loading="lazy">pencil</li>
+              <li><img src="assets/img/icon-pin-darkblue.svg" alt="" width="56" height="56" loading="lazy">pin</li>
+              <li><img src="assets/img/icon-bulb-purple.svg" alt="" width="56" height="56" loading="lazy">bulb</li>
+              <li><img src="assets/img/icon-skull-pink.svg" alt="" width="56" height="56" loading="lazy">skull</li>
+            </ul>
+            <article class="P_IconZone M_Card W_Full" data-enter>
+              <div class="P_IconZone__scheme">
+                <img src="assets/img/icon-chat-blue.svg" alt="Иконка с чатом" width="144" height="144" loading="lazy">
+                <svg viewBox="0 0 324 264" role="img" aria-label="Диаметр круга D, значок две трети D, отступ одна шестая D"><rect x="64" y="32" width="192" height="192"/><rect x="88" y="56" width="144" height="144"/><rect x="112" y="80" width="96" height="96"/>
+                <path d="M64 24v-8M88 24v-8M64 20h24M88 240v-8M232 240v-8M88 236h144"/><text x="76" y="12">D/6</text><text x="160" y="256">D</text><text class="is-inside" x="160" y="73">2D/3</text></svg>
+              </div>
+              <div class="P_IconZone__rules">
+                <h3>охранное поле иконки</h3>
+                <p>белые пиксельные значки на круге с мягким градиентом сверху вниз. модульная сетка общая для логотипа, героев и иконок.</p>
+                <ul><li>D — диаметр круга</li><li>2D/3 — модульное поле значка</li><li>D/6 — отступ до края круга и минимальное свободное поле снаружи</li></ul>
+              </div>
+            </article>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="photo" aria-label="Фотостиль" data-scene="photo">
+            <header class="W_Head" data-enter>
+              <span class="A_Tag">константы</span>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 37.5"><img src="assets/img/title-photo.svg" alt="фотостиль" width="265" height="37.5" loading="lazy"></span><span class="for-mobile">Фотостиль</span></h2>
+            </header>
+            <div class="M_Columns">
+              <p class="A_Text">фото берём живые, сгенерированные с помощью ИИ и без фильтров: экраны, руки с телефоном, счастливые дети и тд. фото всегда в скруглённой рамке или в круге.</p>
+              <p class="A_Text">персонаж может выглядывать из-за фото — так снимок становится частью истории. текст на фото не ставим: только на плашке рядом.</p>
+            </div>
+            <div class="P_Photos M_Row W_Full" data-enter>
+              <figure><div class="P_Photos__frame"><img src="assets/img/photo-frame.webp" alt="Смеющийся мальчик на улице" width="603" height="600" loading="lazy"></div><figcaption class="A_Caption">в рамке 28 px</figcaption></figure>
+              <figure><div class="P_Photos__frame P_Photos__frame--shape"><img src="assets/img/photo-shape.webp" alt="Девочка с телефоном на розовом овале" width="603" height="630" loading="lazy"></div><figcaption class="A_Caption">в форме</figcaption></figure>
+              <figure><div class="P_Photos__frame"><img src="assets/img/photo-hero.webp" alt="Двое детей с планшетами на диване" width="603" height="600" loading="lazy"><div class="A_Hero" data-hero="hesha" style="--x: 56.1; --y: 102; --w: 215.3; --rot: 22.4deg">
+                    <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-hesha-wink.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+                  </div><div class="A_Hero" data-hero="senya" style="--x: 262.5; --y: 197.1; --w: 201.1; --rot: -21.9deg">
+                    <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-senya-calm.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+              </div></div><figcaption class="A_Caption">персонаж выглядывает</figcaption></figure>
+            </div>
+            <div class="P_Prompts M_Card W_Full" data-accordion data-open>
+              <h3><button class="P_Prompts__head" type="button" aria-expanded="true" aria-controls="prompts"><span><img src="assets/img/icon-bulb-darkblue.svg" alt="" width="44" height="44" loading="lazy"><span class="P_Prompts__title">промпты для создания фото</span></span><span class="P_Prompts__toggle" aria-hidden="true"></span></button></h3>
+              <div class="P_Prompts__body" id="prompts"><div class="P_Prompts__inner">
+                  <p>Единая основа: естественный дневной свет, реалистичный снимок на смартфон, живые эмоции, натуральная кожа, фирменные голубые, лаймовые и розовые акценты; без логотипов, артефактов и лишних надписей.</p>
+                  <article class="P_Prompts__item"><h4>01 · в скруглённой рамке</h4><p>Вертикальное фото: ребёнок 10–12 лет в светлой современной квартире держит телефон, естественная улыбка, мягкое окно сбоку, спокойный светлый фон, лёгкое зерно, свободные поля, фокус на лице и руках; без текста и интерфейса поверх фото.</p></article>
+                  <article class="P_Prompts__item"><h4>02 · фото в форме</h4><p>Квадратное фото: крупный план рук ребёнка с планшетом, экран с простыми абстрактными карточками, голубой рукав, дневной свет, чистый светлый фон, объект в центре, запас для круглой маски, естественная анатомия.</p></article>
+                  <article class="P_Prompts__item"><h4>03 · персонаж выглядывает</h4><p>Вертикальное лайфстайл-фото: двое детей 9–12 лет обсуждают что-то на планшете, разные позы и внешность, современная светлая комната, свободное пространство справа и снизу под векторного героя; не генерировать маскота в самом кадре.</p></article>
+                  <article class="P_Prompts__item"><h4>04 · антипример: фильтры</h4><p>Тот же естественный портрет ребёнка с телефоном, но намеренно чрезмерно насыщенная обработка, жёсткий контраст, неестественно тёплый оттенок кожи. Демонстрация недопустимого фильтра; без текста.</p></article>
+                  <article class="P_Prompts__item"><h4>05 · антипример: текст поверх фото</h4><p>Фото ребёнка с планшетом в светлой комнате, нейтральный дневной свет, свободное место для размещения демонстрационного текста в Figma. Не генерировать надписи; текст накладывается отдельно как пример ошибки.</p></article>
+                  <article class="P_Prompts__item"><h4>06 · антипример: обводки</h4><p>Крупный план смартфона в руках на фоне современной квартиры, естественный свет и реалистичные детали. Оставить запас по краям для добавления жёсткой прямоугольной рамки в Figma; не генерировать рамку или надписи.</p></article>
+              </div></div>
+            </div>
+            <h3 class="A_Heading">не одобряем</h3>
+            <div class="P_PhotoNo M_Row W_Full W_Thumb">
+              <figure><img src="assets/img/photo-no-filter.webp" alt="Тот же портрет с жёстким фильтром" width="603" height="400" loading="lazy"><figcaption class="A_Caption">фильтры и цветокоррекция</figcaption></figure>
+              <figure><img src="assets/img/photo-no-text.webp" alt="Фото с надписью «Читай скорее!!!»" width="603" height="400" loading="lazy"><figcaption class="A_Caption">текст поверх фото</figcaption></figure>
+              <figure><img src="assets/img/photo-no-stroke.webp" alt="Дети на диване, фото в прямоугольной рамке" width="603" height="400" loading="lazy"><figcaption class="A_Caption">обводки и острые углы</figcaption></figure>
+            </div>
+            <ul class="for-mobile W_List A_Small"><li>фильтры и цветокоррекция</li><li>текст поверх фото</li><li>обводки и острые углы</li></ul>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="grid" aria-label="Сетка и радиусы" data-scene="grid">
+            <header class="W_Head" data-enter>
+              <span class="A_Tag">переменные</span>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 32.5"><img src="assets/img/title-grid.svg" alt="сетка и радиусы" width="445" height="32.5" loading="lazy"></span><span class="for-mobile">Сетка и радиусы</span></h2>
+            </header>
+            <div class="P_GridRow M_Row M_Row--wide W_Full" data-grid>
+              <div class="M_Grid M_Panel M_Panel--violet-deep">
+                <div class="M_Grid__cols M_Grid__cols--white" style="--x: 78; --y: 0; --w: 296; --h: 360; --col: 52.8; --step: 60.8"></div>
+                <div class="M_Grid__block" style="--x: 78; --y: 48; --w: 235.2; --h: 64; --c: var(--color-bg-surface)"></div>
+                <div class="M_Grid__block" style="--x: 199.6; --y: 170; --w: 174.4; --h: 150; --c: var(--color-brand-pink)"></div>
+                <span class="A_Tag A_Tag--accent" style="--x: 78; --y: 320">5 колонок · поля 64 px</span>
+              </div>
+              <div class="M_Grid M_Card">
+                <div class="M_Grid__cols M_Grid__cols--sky" style="--x: 70; --y: 0; --w: 312; --h: 360; --col: 9.4; --step: 13.15"></div>
+                <div class="M_Grid__block" style="--x: 70; --y: 40; --w: 312; --h: 50; --c: var(--color-brand-sky)"></div>
+                <div class="M_Grid__block" style="--x: 70; --y: 100; --w: 206.7; --h: 100; --c: var(--color-brand-violet)"></div>
+                <div class="M_Grid__block" style="--x: 280.5; --y: 100; --w: 101.5; --h: 100; --c: var(--color-brand-pink)"></div>
+                <div class="M_Grid__block" style="--x: 70; --y: 210; --w: 101.5; --h: 80; --c: var(--color-brand-yellow)"></div>
+                <div class="M_Grid__block" style="--x: 175.3; --y: 210; --w: 101.5; --h: 80; --c: var(--color-brand-green)"></div>
+                <div class="M_Grid__block" style="--x: 280.5; --y: 210; --w: 101.5; --h: 80; --c: var(--color-brand-blue)"></div>
+                <span class="A_Tag A_Tag--accent" style="--x: 70; --y: 316">сетка сайта · десктоп</span>
+              </div>
+            </div>
+            <div class="P_GridRow M_Row M_Row--wide W_Full" data-grid>
+              <div class="M_Grid M_Grid--s M_Card">
+                <h3>Две равные колонки</h3>
+                <div class="M_Grid__cols M_Grid__cols--sky" style="--x: 70; --y: 55; --w: 312; --h: 160; --col: 9.4; --step: 13.15"></div>
+                <div class="M_Grid__block" style="--x: 70; --y: 55; --w: 312; --h: 32; --c: var(--color-brand-sky)">24 колонки</div>
+                <div class="M_Grid__block" style="--x: 70; --y: 97; --w: 154.1; --h: 76; --c: var(--color-brand-violet)">12 колонок</div>
+                <div class="M_Grid__block" style="--x: 227.9; --y: 97; --w: 154.1; --h: 76; --c: var(--color-brand-pink)">12 колонок</div>
+                <div class="M_Grid__block" style="--x: 70; --y: 183; --w: 312; --h: 32; --c: var(--color-brand-blue)">24 колонки</div>
+              </div>
+              <div class="M_Grid M_Grid--s M_Card">
+                <h3>Разная ширина карточек</h3>
+                <div class="M_Grid__cols M_Grid__cols--sky" style="--x: 70; --y: 55; --w: 312; --h: 160; --col: 9.4; --step: 13.15"></div>
+                <div class="M_Grid__block" style="--x: 70; --y: 55; --w: 206.7; --h: 74; --c: var(--color-brand-violet)">16 колонок</div>
+                <div class="M_Grid__block" style="--x: 280.5; --y: 55; --w: 101.5; --h: 74; --c: var(--color-brand-pink)">8 кол.</div>
+                <div class="M_Grid__block" style="--x: 70; --y: 139; --w: 101.5; --h: 76; --c: var(--color-brand-yellow)">8 кол.</div>
+                <div class="M_Grid__block" style="--x: 175.3; --y: 139; --w: 101.5; --h: 76; --c: var(--color-brand-green)">8 кол.</div>
+                <div class="M_Grid__block" style="--x: 280.5; --y: 139; --w: 101.5; --h: 76; --c: var(--color-brand-blue)">8 кол.</div>
+              </div>
+            </div>
+            <h3 class="A_Heading for-mobile">Адаптивные сетки</h3>
+            <ul class="P_Adaptive M_Row W_Full" data-grid>
+              <li>десктоп · 24 кол.<div class="M_Grid__cols M_Grid__cols--violet" style="--x: 42.7; --y: 43; --w: 216; --h: 102; --col: 6.9; --step: 9.09"></div><small>1200 px</small></li>
+              <li>планшет · 18 кол.<div class="M_Grid__cols M_Grid__cols--violet" style="--x: 42.7; --y: 43; --w: 216; --h: 102; --col: 10.1; --step: 12.11"></div><small>744 px</small></li>
+              <li>мобильный · 4 кол.<div class="M_Grid__cols M_Grid__cols--violet" style="--x: 42.7; --y: 43; --w: 216; --h: 102; --col: 50.3; --step: 55.23"></div><small>414 px</small></li>
+            </ul>
+            <h3 class="A_Heading for-mobile">Главная · реальный экран</h3>
+            <p class="A_Text for-mobile">1440 px · контейнер 1200 px · поля 120 px · 24 колонки по 38,5 px · отступ 12 px</p>
+            <figure class="P_Screen W_Full W_Thumb"><img src="assets/img/screen-home.webp" alt="Главная на модульной сетке: 1440 px, контейнер 1200 px, поля 120 px, 24 колонки по 38,5 px, отступ 12 px" width="1856" height="1261" loading="lazy"></figure>
+            <h3 class="A_Heading for-mobile">Радиусы</h3>
+            <ul class="P_Radii"><li><div class="M_Panel M_Panel--yellow M_Center">28</div><p>28 · все плашки и карточки</p></li><li><div class="M_Panel M_Panel--yellow M_Panel--pill M_Center">999</div><p>999 · капсулы и круги</p></li></ul>
+            <ul class="for-mobile W_List A_Text"><li>28 · все плашки и карточки</li><li>999 · капсулы и круги</li></ul>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="buttons" aria-label="Кнопки и капсулы" data-scene="buttons">
+            <header class="W_Head" data-enter>
+              <span class="A_Tag">атомы</span>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 32.5"><img src="assets/img/title-buttons.svg" alt="кнопки и капсулы" width="475" height="32.5" loading="lazy"></span><span class="for-mobile">Кнопки и капсулы</span></h2>
+            </header>
+            <p class="A_Text for-mobile">Обычное состояние, наведение, нажатие, фокус и неактивное состояние на светлом и цветном фоне.</p>
+            <div class="P_States M_Card W_Full W_Thumb" data-enter>
+              <table>
+                <thead><tr><th scope="col">состояние</th><th scope="col">на светлом фоне</th><th scope="col">на цветном фоне</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">обычное</th><td><div class="M_Center"><span class="A_Button">читать статью</span></div></td><td><div class="M_Center"><span class="A_Button A_Button--white">читать статью</span></div></td></tr>
+                  <tr><th scope="row">наведение</th><td><div class="M_Center"><span class="A_Button is-hover">читать статью</span></div></td><td><div class="M_Center"><span class="A_Button A_Button--white is-hover">читать статью</span></div></td></tr>
+                  <tr><th scope="row">нажатие</th><td><div class="M_Center"><span class="A_Button is-active">читать статью</span></div></td><td><div class="M_Center"><span class="A_Button A_Button--white is-active">читать статью</span></div></td></tr>
+                  <tr><th scope="row">фокус</th><td><div class="M_Center"><span class="A_Button is-focus">читать статью</span></div></td><td><div class="M_Center"><span class="A_Button A_Button--white is-focus">читать статью</span></div></td></tr>
+                  <tr><th scope="row">неактивное</th><td><div class="M_Center"><span class="A_Button is-disabled">читать статью</span></div></td><td><div class="M_Center"><span class="A_Button A_Button--white is-disabled">читать статью</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="P_Kit M_Card W_Full W_Thumb">
+              <div class="M_Sample"><span class="A_Button">подписаться</span><span class="A_Note">кнопка</span></div>
+              <div class="M_Sample"><span class="P_Kit__pager"><span class="A_Button A_Button--round">←</span><span class="A_Button A_Button--round">→</span></span><span class="A_Note">листалка</span></div>
+              <div class="M_Sample"><div class="M_Field"><span>e-mail</span><span class="A_Button">подписаться</span></div><span class="A_Note">поле ввода</span></div>
+            </div>
+            <h3 class="A_Heading for-mobile">Поле ввода</h3>
+            <div class="P_Fields M_Card W_Full W_Thumb">
+              <h3 class="A_Heading--s">поле ввода</h3>
+              <ul><li><div class="M_Field"><span>почта родителя</span><span class="A_Button">подписаться</span></div><p>default</p></li><li><div class="M_Field M_Field--focus"><span>parent@mail.ru</span><span class="A_Button">подписаться</span></div><p>focus</p></li><li><div class="M_Field M_Field--error"><span>parent@mail</span><span class="A_Button A_Button--red">подписаться</span></div><p class="is-error">error</p></li></ul>
+            </div>
+            <h3 class="A_Heading for-mobile">Капсулы</h3>
+            <ul class="P_Capsules M_Card W_Full W_Thumb">
+              <li class="M_Sample"><span class="A_Tag A_Tag--grey">6 минут</span><span class="A_Note">тег</span></li>
+              <li class="M_Sample"><span class="A_Tag A_Tag--phrase A_Tag--green">без спама, честно</span><span class="A_Note">фраза</span></li>
+              <li class="M_Sample"><span class="A_Tag A_Tag--phrase">привет! я зоя</span><span class="A_Note">реплика героя</span></li>
+              <li class="M_Sample"><span class="A_Tag A_Tag--grey A_Tag--topic"><img src="assets/img/icon-lock-green.svg" alt="" width="28" height="28" loading="lazy">пароли</span><span class="A_Note">тема с иконкой</span></li>
+            </ul>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="cards" aria-label="Карточки" data-scene="cards">
+            <header class="W_Head" data-enter>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 40"><img src="assets/img/title-cards.svg" alt="карточки" width="235" height="40" loading="lazy"></span><span class="for-mobile">Карточки</span></h2>
+            </header>
+            <div class="P_CardsStage M_Panel M_Panel--sky-soft W_Full" id="cards-tests" data-enter>
+              <a class="M_Teaser M_Teaser--article M_Panel M_Panel--pink M_Lift" href="articles.html">
+                <div class="A_Hero" style="--x: 198.2; --y: 162.8; --w: 207.2; --rot: 4.3deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-wink.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+                </div>
+                <img class="M_Teaser__icon" src="assets/img/icon-chat-pink.svg" alt="" width="36" height="36" loading="lazy">
+                <span class="M_Teaser__tag for-mobile">5 минут</span>
+                <img style="--x: 16.5; --y: 69; --th: 33" class="M_Teaser__name" src="assets/img/card-article.svg" alt="статья" width="161.5" height="33" loading="lazy">
+                <span class="M_Teaser__button">читать</span>
+              </a>
+              <a class="M_Teaser M_Teaser--game M_Panel M_Panel--violet-game M_Lift" href="games.html" data-soon>
+                <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 114.7; --y: 302.3; --w: 563.2; --rot: 2.2deg; --c: var(--cloud-game)"><use href="#cloud-shape"/></svg>
+                <div class="A_Hero" style="--x: 109.7; --y: 81.2; --w: 200.1; --rot: -18.7deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-joy.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+                </div>
+                <span class="M_Teaser__tag">игра · 3 ловушки</span>
+                <img style="--x: 16.7; --y: 167.7; --th: 37.5" class="M_Teaser__name" src="assets/img/card-game.svg" alt="игра" width="86.6" height="37.5" loading="lazy">
+                <span class="M_Teaser__text">в сообщении спрятаны три ловушки мошенника. найди их все</span>
+                <span class="M_Teaser__button">играть</span>
+              </a>
+              <a class="M_Teaser M_Teaser--test M_Lift" href="tests.html">
+                <div class="A_Hero" style="--x: 178.7; --y: 74.5; --w: 197.1; --rot: -9.1deg">
+                  <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-zoya-joy.webp" alt="" width="1120" height="1120" loading="lazy"></div></div>
+                </div>
+                <span class="M_Teaser__tag">5 вопросов</span>
+                <span class="M_Teaser__kind">тест</span>
+                <img style="--x: 16.5; --y: 57.7; --th: 31.6" class="M_Teaser__name" src="assets/img/card-test.svg" alt="тест" width="91" height="31.6" loading="lazy">
+                <span class="M_Teaser__button">начать</span>
+              </a>
+            </div>
+            <ol class="P_Steps W_Full" data-enter>
+              <li class="M_Panel M_Panel--violet is-light"><img src="assets/img/num-01.svg" alt="" width="72" height="63" loading="lazy"><h3>заметь</h3><p>странная ссылка или срочная просьба — повод остановиться.</p></li>
+              <li class="M_Card"><img src="assets/img/num-02.svg" alt="" width="72" height="63" loading="lazy"><h3>проверь</h3><p>спроси взрослого или посмотри адрес отправителя.</p></li>
+              <li class="M_Panel M_Panel--yellow"><img src="assets/img/num-03.svg" alt="" width="72" height="63" loading="lazy"><h3>расскажи</h3><p>поделись с друзьями — так интернет станет безопаснее.</p></li>
+            </ol>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section for-mobile" id="rules" aria-label="Можно и нельзя" data-scene="rules">
+            <h2 class="A_Title">Можно и нельзя</h2>
+            <p class="A_Text">цифрик недавно сменил стиль. здесь собраны приёмы нового стиля и старые, от которых мы отказались: окна браузера, чёрные обводки с жёсткой тенью, наклонные хэштеги и пиксельные глифы.</p>
+            <p class="A_Text">если сомневаешься, подходит ли приём, проверь его тремя вопросами: выглядит ли это мягко, не пугает ли ребёнка и узнаётся ли в нём цифрик. если на все три — «да», приём можно брать.</p>
+            <article class="P_Rule"><h3 class="A_Heading">Можно</h3><ul><li>мягкие градиентные плашки без обводок</li><li>карточки наезжают друг на друга</li><li>герой выглядывает из своей плашки</li><li>белые иконки в цветных кругах</li><li>фразы — в капсулах</li></ul></article>
+            <article class="P_Rule P_Rule--no"><h3 class="A_Heading">Нельзя</h3><ul><li>окна браузера с точками</li><li>чёрные обводки и жёсткие тени</li><li>полосы на всю ширину</li><li>наклонённые хэштег-стикеры</li><li>глифы «&lt;--&gt;», «}», «;» и сетка на фоне</li></ul></article>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_Section" id="media" aria-label="Носители" data-scene="media">
+            <header class="W_Head" data-enter>
+              <span class="A_Tag">применение</span>
+              <h2 class="A_Title"><span class="for-desktop" style="--h: 35"><img src="assets/img/title-media.svg" alt="носители" width="235" height="35" loading="lazy"></span><span class="for-mobile">Носители</span></h2>
+            </header>
+            <figure class="P_Media" data-enter><img src="assets/img/media-1.webp" alt="Девочка в шарфе с логотипом и чехол для планшета со стикерами" width="1856" height="840" loading="lazy"></figure>
+            <figure class="P_Media" data-enter><img src="assets/img/media-2.webp" alt="Школьник с рюкзаком в виде Хеши" width="1856" height="840" loading="lazy"></figure>
+            <figure class="P_Media" data-enter><img src="assets/img/media-3.webp" alt="Брелок с Зоей и шнурок для очков с героями" width="1856" height="840" loading="lazy"></figure>
+            <p class="W_Back for-mobile"><a href="#sections">↑&nbsp; К разделам стайлгайда</a></p>
+          </section>
+          <section class="P_IdeaWrap" id="idea" data-scene="idea">
+            <div class="P_Idea M_Panel M_Panel--violet-deep" data-peek>
+              <svg class="A_Cloud" viewBox="0 0 481.6 218.2" aria-hidden="true" style="--x: 800.4; --y: 288.5; --w: 481.6; --rot: 2.2deg; --c: var(--cloud-idea)"><use href="#cloud-shape"/></svg>
+              <div class="A_Hero" data-hero="senya" style="--x: 789; --y: 175; --w: 330; --rot: 0deg">
+                <div class="A_Hero__pose"><div class="A_Hero__gesture"><img src="assets/img/hero-senya-joy.webp" alt="Сеня радуется" width="1120" height="1120" loading="lazy"></div></div>
+              </div>
+              <h2><img src="assets/img/title-idea.svg" alt="есть идея?" width="354" height="48" loading="lazy"></h2>
+              <p class="A_Text">напиши нам в телеграм — разберём вместе <br>и, может быть, сделаем новую историю.</p>
+              <button class="A_Button A_Button--white" type="button" data-dialog="idea-form">написать</button>
+            </div>
+            <p class="P_Chips"><a class="A_Tag A_Tag--l" href="index.html">главная</a>
+              <a class="A_Tag A_Tag--l" href="about.html">о нас</a>
+              <a class="A_Tag A_Tag--l" href="articles.html">статьи</a>
+              <a class="A_Tag A_Tag--l" href="tests.html">тесты</a>
+              <a class="A_Tag A_Tag--l" href="#top">стайлгайд</a>
+              <a class="A_Tag A_Tag--l" href="#" data-soon>телеграм</a>
+            <small>цифрик · 2026</small></p>
+          </section>
         </div>
-      </section>
-
-      <!-- P · Секции -->
-      <section class="SG_Section" id="sections">
-        <h2 class="SG_Title">P · секции главной</h2>
-        <table class="SG_Table">
-          <thead><tr><th>секция</th><th>из чего собрана</th></tr></thead>
-          <tbody>
-            <tr><td><code class="SG_Code">.P_Hero</code></td><td>W_Band--sky + A_Wordmark + A_Character ×2 + A_Decor + A_Button--light--l</td></tr>
-            <tr><td><code class="SG_Code">.P_Features</code></td><td>O_FeatureList.W_Row (3 × M_FeatureCard.W_Window) + A_Decor</td></tr>
-            <tr><td><code class="SG_Code">.P_Interactives</code></td><td>A_PixelTitle + текст + A_Character + O_InteractiveList.W_Stack (3 × M_InteractiveCard)</td></tr>
-            <tr><td><code class="SG_Code">.P_Subscribe</code></td><td>W_Band--pink + O_SubscribeForm.W_Window + A_Sticker + A_Character + A_Decor</td></tr>
-            <tr><td><code class="SG_Code">.O_Marquee</code></td><td>бегущая строка «цифрик медиа»</td></tr>
-            <tr><td><code class="SG_Code">.O_Footer</code></td><td>M_WindowBar--on-sky + M_Socials + M_FooterLinks ×2 + A_Button--white + A_Wordmark + A_Sticker ×5</td></tr>
-          </tbody>
-        </table>
-      </section>
-
+      </div>
+      <footer class="O_Footer M_Panel M_Panel--footer">
+        <div class="O_Footer__cols">
+          <div><h2>разделы</h2><ul>
+              <li><a class="A_Link" href="index.html">главная</a></li>
+              <li><a class="A_Link" href="about.html">о нас</a></li>
+              <li><a class="A_Link" href="articles.html">статьи</a></li>
+              <li><a class="A_Link" href="tests.html">тесты</a></li>
+          </ul></div>
+          <div><h2>на связи</h2><ul>
+              <li><a class="A_Link" href="https://vk.ru/club242552787" target="_blank" rel="noopener">вконтакте</a></li>
+              <li><button class="A_Link" type="button" data-dialog="subscribe">рассылка</button></li>
+          </ul></div>
+          <div><h2>взрослым</h2><ul>
+              <li><a class="A_Link" href="#top">стайлгайд</a></li>
+          </ul></div>
+        </div>
+        <div class="O_Footer__friend">
+          <span class="O_Footer__icons" aria-hidden="true"><span class="A_Icon" style="--x: 39.95; --y: 39.95; --w: 64; --rot: 17deg"><img src="assets/img/icon-chat-pink.svg" alt="" width="56" height="56"></span><span class="A_Icon" style="--x: 95.1; --y: 39.15; --w: 64; --rot: -14.9deg"><img src="assets/img/icon-battery-full-green.svg" alt="" width="56" height="56"></span></span>
+          <button class="A_Button A_Button--white" type="button" data-dialog="idea-form">давай дружить</button>
+        </div>
+        <div class="O_Footer__logo"><svg class="A_Logo" viewBox="0 0 440 94.3" role="img" aria-label="цифрик"><use href="#logo-shape"/></svg></div>
+      </footer>
     </main>
-  </div>
-
-  <div class="SG_Toast" role="status" aria-live="polite"></div>
-
-  <script src="js/styleguide.js"></script>
-</body>
+    <dialog class="O_Dialog" id="subscribe" aria-labelledby="subscribe-title">
+      <form novalidate>
+        <h2 id="subscribe-title">Подписаться</h2>
+        <p>Новые статьи и короткие советы для родителей</p>
+        <input class="O_Dialog__field" type="email" name="email" placeholder="почта родителя" aria-label="Почта родителя" aria-describedby="subscribe-status" autocomplete="email" required>
+        <p class="O_Dialog__status" id="subscribe-status" role="status"></p>
+        <button class="A_Button A_Button--px" type="submit">подписаться</button>
+        <button class="A_Button A_Button--px A_Button--quiet" type="button" data-close>закрыть</button>
+      </form>
+    </dialog>
+    <dialog class="O_Dialog" id="idea-form" aria-labelledby="idea-form-title">
+      <form novalidate>
+        <h2 id="idea-form-title">Есть идея?</h2>
+        <p>Расскажи, какую тему стоит разобрать вместе с героями</p>
+        <textarea class="O_Dialog__field" name="message" placeholder="сообщение" aria-label="Сообщение" aria-describedby="idea-form-status" required></textarea>
+        <p class="O_Dialog__status" id="idea-form-status" role="status"></p>
+        <button class="A_Button A_Button--px" type="submit">отправить</button>
+        <button class="A_Button A_Button--px A_Button--quiet" type="button" data-close>закрыть</button>
+      </form>
+    </dialog>
+    <p class="O_Toast" role="status"></p>
+  </body>
 </html>

@@ -1,0 +1,442 @@
+{
+  "color": {
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{neutral.900}",
+        "$description": "Основной текст и логотип"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{neutral.700}",
+        "$description": "Пояснения"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{neutral.500}",
+        "$description": "Подписи и неактивный текст"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "Текст на цветном фоне"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{sky.500}",
+        "$description": "Буквы образца на светло-голубом"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{red.600}",
+        "$description": "Текст ошибки"
+      },
+      "positive": {
+        "$type": "color",
+        "$value": "{green.700}",
+        "$description": "Зелёный текст на светлом"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{sky.700}",
+        "$description": "Голубой текст на светлом"
+      },
+      "violet": {
+        "$type": "color",
+        "$value": "{violet.700}",
+        "$description": "Фиолетовый текст на светлом"
+      }
+    },
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "{neutral.25}",
+        "$description": "Фон страницы"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{neutral.0}",
+        "$description": "Карточки, шапка, окна"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{neutral.75}",
+        "$description": "Вложенные плашки"
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{neutral.50}",
+        "$description": "Поле ввода"
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{neutral.100}",
+        "$description": "Спокойные кнопки и теги"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{neutral.150}",
+        "$description": "Неактивные элементы"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{sky.50}",
+        "$description": "Служебные плашки на телефоне"
+      },
+      "positive": {
+        "$type": "color",
+        "$value": "{green.50}",
+        "$description": "Пример «можно»"
+      },
+      "negative": {
+        "$type": "color",
+        "$value": "{pink.50}",
+        "$description": "Пример «нельзя»"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{red.50}",
+        "$description": "Плашка ошибки"
+      }
+    },
+    "border": {
+      "focus": {
+        "$type": "color",
+        "$value": "{neutral.900}",
+        "$description": "Рамка фокуса"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{blue.500}",
+        "$description": "Поле в фокусе"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{neutral.300}",
+        "$description": "Разделитель"
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{blue.500}",
+        "$description": "Главное действие"
+      },
+      "primary-end": {
+        "$type": "color",
+        "$value": "{blue.300}",
+        "$description": "Конец градиента главного действия"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{blue.600}",
+        "$description": "Наведение"
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{blue.700}",
+        "$description": "Нажатие"
+      }
+    },
+    "feedback": {
+      "error": {
+        "$type": "color",
+        "$value": "{red.400}",
+        "$description": "Состояние ошибки"
+      },
+      "strike": {
+        "$type": "color",
+        "$value": "{red.500}",
+        "$description": "Перечёркивание антипримеров"
+      }
+    },
+    "guide": {
+      "$type": "color",
+      "$value": "{sky.500}",
+      "$description": "Направляющие схем"
+    },
+    "brand": {
+      "sky": {
+        "$type": "color",
+        "$value": "{sky.500}"
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "{blue.500}"
+      },
+      "violet": {
+        "$type": "color",
+        "$value": "{violet.500}"
+      },
+      "pink": {
+        "$type": "color",
+        "$value": "{pink.200}"
+      },
+      "yellow": {
+        "$type": "color",
+        "$value": "{yellow.300}"
+      },
+      "green": {
+        "$type": "color",
+        "$value": "{green.300}"
+      },
+      "magenta": {
+        "$type": "color",
+        "$value": "{pink.600}"
+      },
+      "leaf": {
+        "$type": "color",
+        "$value": "{green.600}"
+      }
+    }
+  },
+  "space": {
+    "3xs": {
+      "$type": "dimension",
+      "$value": "{dimension.4}"
+    },
+    "2xs": {
+      "$type": "dimension",
+      "$value": "{dimension.6}"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{dimension.8}"
+    },
+    "s": {
+      "$type": "dimension",
+      "$value": "{dimension.10}"
+    },
+    "m": {
+      "$type": "dimension",
+      "$value": "{dimension.12}"
+    },
+    "l": {
+      "$type": "dimension",
+      "$value": "{dimension.14}"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{dimension.16}"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{dimension.20}"
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "{dimension.24}"
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": "{dimension.28}"
+    },
+    "5xl": {
+      "$type": "dimension",
+      "$value": "{dimension.32}"
+    },
+    "6xl": {
+      "$type": "dimension",
+      "$value": "{dimension.40}"
+    },
+    "7xl": {
+      "$type": "dimension",
+      "$value": "{dimension.50}"
+    }
+  },
+  "radius": {
+    "card": {
+      "$type": "dimension",
+      "$value": "{dimension.28}",
+      "$description": "Все плашки и карточки"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{dimension.999}",
+      "$description": "Капсулы и круги"
+    },
+    "inner": {
+      "$type": "dimension",
+      "$value": "{dimension.20}",
+      "$description": "Вложенные плашки"
+    },
+    "cell": {
+      "$type": "dimension",
+      "$value": "{dimension.16}",
+      "$description": "Мелкие плашки"
+    },
+    "field": {
+      "$type": "dimension",
+      "$value": "{dimension.15}",
+      "$description": "Поле в окне"
+    },
+    "hero": {
+      "$type": "dimension",
+      "$value": "{dimension.40}",
+      "$description": "Обложка"
+    },
+    "aside": {
+      "$type": "dimension",
+      "$value": "{dimension.32}",
+      "$description": "Оглавление"
+    },
+    "menu": {
+      "$type": "dimension",
+      "$value": "{dimension.36}",
+      "$description": "Меню сайта"
+    }
+  },
+  "font": {
+    "size": {
+      "micro": {
+        "$type": "dimension",
+        "$value": "{dimension.11}"
+      },
+      "note": {
+        "$type": "dimension",
+        "$value": "{dimension.12}"
+      },
+      "label": {
+        "$type": "dimension",
+        "$value": "{dimension.13}"
+      },
+      "caption": {
+        "$type": "dimension",
+        "$value": "{dimension.14}"
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": "{dimension.15}"
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": "{dimension.16}"
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": "{dimension.17}"
+      },
+      "subtitle": {
+        "$type": "dimension",
+        "$value": "{dimension.18}"
+      },
+      "title-s": {
+        "$type": "dimension",
+        "$value": "{dimension.20}"
+      },
+      "title-m": {
+        "$type": "dimension",
+        "$value": "{dimension.22}"
+      },
+      "title-l": {
+        "$type": "dimension",
+        "$value": "{dimension.26}"
+      },
+      "display": {
+        "$type": "dimension",
+        "$value": "{dimension.32}"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": "{weight.regular}"
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": "{weight.medium}"
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": "{weight.semibold}"
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": "{weight.bold}"
+      }
+    },
+    "family": {
+      "base": {
+        "$type": "fontFamily",
+        "$value": "{typeface.onest}"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "tap": {
+        "$type": "duration",
+        "$value": "{time.90}",
+        "$description": "Сжатие кнопки"
+      },
+      "focus": {
+        "$type": "duration",
+        "$value": "{time.140}",
+        "$description": "Обводка поля"
+      },
+      "exit": {
+        "$type": "duration",
+        "$value": "{time.150}",
+        "$description": "Уход элемента"
+      },
+      "feedback": {
+        "$type": "duration",
+        "$value": "{time.160}",
+        "$description": "Цвет, обводка, возврат"
+      },
+      "close": {
+        "$type": "duration",
+        "$value": "{time.180}",
+        "$description": "Закрытие, подложка меню"
+      },
+      "lift": {
+        "$type": "duration",
+        "$value": "{time.200}",
+        "$description": "Подъём карточки"
+      },
+      "open": {
+        "$type": "duration",
+        "$value": "{time.240}",
+        "$description": "Раскрытие панели"
+      },
+      "peek": {
+        "$type": "duration",
+        "$value": "{time.260}",
+        "$description": "Герой выглядывает"
+      },
+      "enter": {
+        "$type": "duration",
+        "$value": "{time.320}",
+        "$description": "Вход блока"
+      },
+      "pop": {
+        "$type": "duration",
+        "$value": "{time.360}",
+        "$description": "Появление значка"
+      },
+      "travel": {
+        "$type": "duration",
+        "$value": "{time.420}",
+        "$description": "Путь предмета"
+      }
+    },
+    "easing": {
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": "{curve.enter}"
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": "{curve.exit}"
+      },
+      "travel": {
+        "$type": "cubicBezier",
+        "$value": "{curve.travel}"
+      },
+      "out": {
+        "$type": "cubicBezier",
+        "$value": "{curve.out}"
+      }
+    }
+  }
+}

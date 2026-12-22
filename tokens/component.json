@@ -1,0 +1,549 @@
+{
+  "button": {
+    "primary": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.inverse}"
+      },
+      "bg": {
+        "from": {
+          "$type": "color",
+          "$value": "{color.action.primary}"
+        },
+        "to": {
+          "$type": "color",
+          "$value": "{color.action.primary-end}"
+        }
+      },
+      "bg-hover": {
+        "from": {
+          "$type": "color",
+          "$value": "{color.action.primary-hover}"
+        },
+        "to": {
+          "$type": "color",
+          "$value": "{color.action.primary}"
+        }
+      },
+      "bg-active": {
+        "from": {
+          "$type": "color",
+          "$value": "{color.action.primary-active}"
+        },
+        "to": {
+          "$type": "color",
+          "$value": "{color.action.primary-hover}"
+        }
+      }
+    },
+    "secondary": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.surface}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.bg.control}"
+      },
+      "bg-active": {
+        "$type": "color",
+        "$value": "{blue.50}"
+      }
+    },
+    "quiet": {
+      "bg": {
+        "$type": "color",
+        "$value": "{neutral.125}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.bg.control}"
+      }
+    },
+    "disabled": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg.disabled}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.muted}"
+      }
+    }
+  },
+  "dialog": {
+    "field": {
+      "bg": {
+        "$type": "color",
+        "$value": "{blue.100}"
+      }
+    },
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{dimension.30}"
+      },
+      "size-compact": {
+        "$type": "dimension",
+        "$value": "{dimension.23}"
+      }
+    }
+  },
+  "mission": {
+    "size-compact": {
+      "$type": "dimension",
+      "$value": "{dimension.21}"
+    }
+  },
+  "panel": {
+    "sky-bright": {
+      "from": {
+        "$type": "color",
+        "$value": "{sky.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{sky.350}"
+      }
+    },
+    "pink-soft": {
+      "from": {
+        "$type": "color",
+        "$value": "{pink.200}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{pink.75}"
+      }
+    },
+    "yellow-soft": {
+      "from": {
+        "$type": "color",
+        "$value": "{yellow.300}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{yellow.200}"
+      }
+    },
+    "sky": {
+      "from": {
+        "$type": "color",
+        "$value": "{sky.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{sky.300}"
+      }
+    },
+    "sky-soft": {
+      "from": {
+        "$type": "color",
+        "$value": "{sky.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{sky.400}"
+      }
+    },
+    "sky-pale": {
+      "from": {
+        "$type": "color",
+        "$value": "{sky.100}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{sky.75}"
+      }
+    },
+    "sky-sign": {
+      "from": {
+        "$type": "color",
+        "$value": "{sky.300}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{sky.500}"
+      }
+    },
+    "blue": {
+      "from": {
+        "$type": "color",
+        "$value": "{blue.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{blue.200}"
+      }
+    },
+    "blue-soft": {
+      "from": {
+        "$type": "color",
+        "$value": "{blue.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{blue.250}"
+      }
+    },
+    "violet": {
+      "from": {
+        "$type": "color",
+        "$value": "{violet.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{violet.300}"
+      }
+    },
+    "violet-deep": {
+      "from": {
+        "$type": "color",
+        "$value": "{violet.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{violet.250}"
+      }
+    },
+    "violet-pale": {
+      "from": {
+        "$type": "color",
+        "$value": "{violet.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{violet.150}"
+      }
+    },
+    "violet-game": {
+      "from": {
+        "$type": "color",
+        "$value": "{violet.400}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{violet.500}"
+      }
+    },
+    "pink": {
+      "from": {
+        "$type": "color",
+        "$value": "{pink.400}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{pink.300}"
+      }
+    },
+    "pink-pale": {
+      "from": {
+        "$type": "color",
+        "$value": "{pink.200}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{pink.100}"
+      }
+    },
+    "green": {
+      "from": {
+        "$type": "color",
+        "$value": "{green.400}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{green.350}"
+      }
+    },
+    "green-pale": {
+      "from": {
+        "$type": "color",
+        "$value": "{green.300}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{green.100}"
+      }
+    },
+    "green-soft": {
+      "from": {
+        "$type": "color",
+        "$value": "{green.300}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{green.150}"
+      }
+    },
+    "yellow": {
+      "from": {
+        "$type": "color",
+        "$value": "{yellow.400}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{yellow.150}"
+      }
+    },
+    "yellow-pale": {
+      "from": {
+        "$type": "color",
+        "$value": "{yellow.300}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{yellow.100}"
+      }
+    },
+    "night": {
+      "from": {
+        "$type": "color",
+        "$value": "{neutral.900}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{neutral.800}"
+      }
+    },
+    "footer": {
+      "from": {
+        "$type": "color",
+        "$value": "{blue.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{sky.475}"
+      }
+    },
+    "cover": {
+      "from": {
+        "$type": "color",
+        "$value": "{sky.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{sky.350}"
+      }
+    },
+    "$description": "Градиенты плашек: своя пара цветов у каждой, общей роли недостаточно.",
+    "yellow-warm": {
+      "from": {
+        "$type": "color",
+        "$value": "{yellow.400}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{yellow.350}"
+      }
+    },
+    "violet-test": {
+      "from": {
+        "$type": "color",
+        "$value": "{violet.500}"
+      },
+      "to": {
+        "$type": "color",
+        "$value": "{violet.400}"
+      }
+    }
+  },
+  "cloud": {
+    "cover": {
+      "$type": "color",
+      "$value": "{sky.450}"
+    },
+    "mission": {
+      "$type": "color",
+      "$value": "{violet.275}"
+    },
+    "sky": {
+      "$type": "color",
+      "$value": "{sky.200}"
+    },
+    "pink": {
+      "$type": "color",
+      "$value": "{pink.450}"
+    },
+    "zoya": {
+      "$type": "color",
+      "$value": "{pink.150}"
+    },
+    "hesha": {
+      "$type": "color",
+      "$value": "{green.200}"
+    },
+    "senya": {
+      "$type": "color",
+      "$value": "{sky.250}"
+    },
+    "game": {
+      "$type": "color",
+      "$value": "{violet.200}"
+    },
+    "idea": {
+      "$type": "color",
+      "$value": "{violet.100}"
+    },
+    "home": {
+      "$type": "color",
+      "$value": "{sky.300}"
+    },
+    "letter": {
+      "$type": "color",
+      "$value": "{yellow.150}"
+    },
+    "article": {
+      "$type": "color",
+      "$value": "{pink.350}"
+    },
+    "cover-violet": {
+      "$type": "color",
+      "$value": "{violet.250}"
+    },
+    "cover-green": {
+      "$type": "color",
+      "$value": "{green.400}"
+    },
+    "test-violet": {
+      "$type": "color",
+      "$value": "{violet.450}"
+    },
+    "test-blue": {
+      "$type": "color",
+      "$value": "{blue.500}"
+    },
+    "test-pink": {
+      "$type": "color",
+      "$value": "{pink.150}"
+    }
+  },
+  "grid": {
+    "column-violet": {
+      "$type": "color",
+      "$value": "{violet.350}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{violet.75}"
+    }
+  },
+  "teaser": {
+    "kind": {
+      "$type": "color",
+      "$value": "{pink.700}"
+    }
+  },
+  "badge": {
+    "bg": {
+      "$type": "color",
+      "$value": "{pink.400}"
+    }
+  },
+  "logo": {
+    "wrong": {
+      "$type": "color",
+      "$value": "{orange.500}"
+    },
+    "pale": {
+      "$type": "color",
+      "$value": "{neutral.0}"
+    }
+  },
+  "ghost": {
+    "bg": {
+      "$type": "color",
+      "$value": "{blue.75}"
+    }
+  },
+  "swatch": {
+    "mist": {
+      "$type": "color",
+      "$value": "{sky.150}"
+    }
+  },
+  "home": {
+    "lead": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{dimension.23}"
+      }
+    }
+  },
+  "test": {
+    "battery": {
+      "current": {
+        "$type": "color",
+        "$value": "{green.300}"
+      },
+      "wrong": {
+        "$type": "color",
+        "$value": "{pink.700}"
+      }
+    },
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{dimension.32}"
+      },
+      "size-medium": {
+        "$type": "dimension",
+        "$value": "{dimension.28}"
+      },
+      "size-compact": {
+        "$type": "dimension",
+        "$value": "{dimension.24}"
+      }
+    },
+    "score": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{dimension.68}"
+      },
+      "size-medium": {
+        "$type": "dimension",
+        "$value": "{dimension.60}"
+      },
+      "size-compact": {
+        "$type": "dimension",
+        "$value": "{dimension.52}"
+      }
+    }
+  },
+  "eye": {
+    "hesha": {
+      "$type": "color",
+      "$value": "{green.900}"
+    },
+    "zoya": {
+      "$type": "color",
+      "$value": "{pink.900}"
+    },
+    "senya": {
+      "$type": "color",
+      "$value": "{sky.900}"
+    }
+  },
+  "article": {
+    "chat": {
+      "note": {
+        "$type": "color",
+        "$value": "{pink.450}"
+      }
+    },
+    "fake": {
+      "note": {
+        "$type": "color",
+        "$value": "{sky.475}"
+      },
+      "marker": {
+        "$type": "color",
+        "$value": "{yellow.400}"
+      }
+    }
+  }
+}
