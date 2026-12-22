@@ -107,7 +107,16 @@
   .P_ArticlesLead__icon--7 { --x: 837; }
   .P_ArticlesLead__icon--8 { --x: 931.2; }
   .P_ArticlesMosaic { gap: calc(var(--u) * 22); }
-  .P_ArticlesMosaic__row { grid-template-columns: minmax(0, 1fr); }
+}
+/* две карточки в ряд до 1024 включительно: карточка уже, герой сдвинут к правому краю */
+@media (min-width: 1024px) and (max-width: 1419.98px) {
+  .P_ArticlesCard--password .A_Hero { --x: 316; --y: 205.6; --w: 330; }
+  .P_ArticlesCard--fake .A_Hero { --x: 330; --y: 214.2; --w: 380; }
+  .P_ArticlesCard__time { left: auto; right: calc(var(--u) * var(--space-3xl)); top: calc(var(--u) * var(--space-3xl)); }
+}
+/* уже 1024 — каждая карточка во всю ширину */
+@media (max-width: 1023.98px) {
+  .P_ArticlesMosaic__row, .P_ArticlesMosaic__row--more { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- 768 ---------- */

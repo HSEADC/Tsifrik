@@ -253,7 +253,6 @@
   .P_Article { --title: .92; --part-gap: calc(var(--u) * 29); }
   .P_ArticleBody { grid-template-columns: minmax(0, 1fr); }
   .P_ArticleToc { display: none; }
-  .P_ArticleNext__cards { grid-template-columns: minmax(0, 1fr); }
   .P_ArticleCover__cloud--left { --x: 150; --y: 481.4; --w: 378.4; }
   .P_ArticleCover__cloud--right { --x: 812.5; --y: 494.3; --w: 378.4; }
   .P_ArticleCover__hero { --x: 831.5; --y: 345.6; --w: 361.6; }
@@ -266,6 +265,11 @@
   .P_ArticleCover .is-6 { --x: 886.1; --y: 432.5; --w: 116.5; }
   .P_ArticleCover .is-7 { --x: 841.1; --y: 466.5; --w: 60.6; }
   .P_ArticleCover .is-8 { --x: 934.7; --y: 361.4; --w: 44; }
+}
+
+/* уже 1024 — карточки «читать дальше» во всю ширину */
+@media (max-width: 1023.98px) {
+  .P_ArticleNext__cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- 768 ---------- */
